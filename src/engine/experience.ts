@@ -54,7 +54,18 @@ export function createExperience(): void {
   const liteRequested = new URLSearchParams(window.location.search).has('lite');
   const startFallback = (): FallbackController => createCanvasFallback();
 
-  if (liteRequested || reducedMotion || !canvas || !('WebGL2RenderingContext' in window)) {
+  if (liteRequested || reducedMotion || !canvas) {
+    startFallback();
+    return;
+  }
+  const gl = canvas.getContext('webgl2', {
+    alpha: true,
+    antialias: false,
+    powerPreference: 'high-performance',
+    stencil: false,
+    depth: true,
+  });
+  if (!gl) {
     startFallback();
     return;
   }
@@ -66,7 +77,7 @@ export function createExperience(): void {
 
   try {
     renderer = new WebGLRenderer({
-      canvas, alpha: true, antialias: false, powerPreference: 'high-performance', stencil: false, depth: true,
+      canvas, context: gl, alpha: true, antialias: false, powerPreference: 'high-performance', stencil: false, depth: true,
     });
   } catch {
     startFallback();

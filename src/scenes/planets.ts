@@ -29,7 +29,6 @@ export function createPlanetScene(scene: Scene): PlanetSceneController {
   const meshes = new Map<string, Mesh>();
   const materials: ShaderMaterial[] = [];
   const cards = [...document.querySelectorAll<HTMLElement>('.planet-card[data-planet]')];
-  const handlers = new Map<HTMLElement, (event: Event) => void>();
   const localPositions = new Map<string, number>();
 
   PLANETS.forEach((planet, index) => {
@@ -97,17 +96,14 @@ export function createPlanetScene(scene: Scene): PlanetSceneController {
     updateInfo(planet);
   };
 
-  for (const card of cards) {
-    const activate = (event: Event): void => {
-      if (event instanceof KeyboardEvent && event.key !== 'Enter' && event.key !== ' ') return;
-      if (event instanceof KeyboardEvent) event.preventDefault();
-      const planet = PLANETS.find((item) => item.id === card.dataset.planet);
-      if (planet) select(planet);
-    };
-    handlers.set(card, activate);
-    card.addEventListener('click', activate);
-    card.addEventListener('keydown', activate);
-  }
+
+  const handlePlanetSelect = (event: Event): void => {
+    const id = (event as CustomEvent<string>).detail;
+    const planet = PLANETS.find((item) => item.id === id);
+    if (planet) select(planet);
+  };
+  document.addEventListener('navigator-planet-change', handlePlanetSelect);
+
 
   const observer = new IntersectionObserver(([entry]) => {
     group.visible = entry.isIntersecting;
@@ -121,9 +117,7 @@ export function createPlanetScene(scene: Scene): PlanetSceneController {
       meshes.forEach((mesh) => { mesh.rotation.y += delta * 0.045; });
       materials.forEach((material) => {
         if (material.uniforms.uTime) material.uniforms.uTime.value = elapsed;
-        if (material.uniforms.uAccent) {
 
-        }
       });
     },
     setAccent(colour) {
@@ -134,12 +128,7 @@ export function createPlanetScene(scene: Scene): PlanetSceneController {
     resize() {},
     dispose() {
       observer.disconnect();
-      cards.forEach((card) => {
-        const handler = handlers.get(card);
-        if (!handler) return;
-        card.removeEventListener('click', handler);
-        card.removeEventListener('keydown', handler);
-      });
+      document.removeEventListener('navigator-planet-change', handlePlanetSelect);
       scene.remove(group);
       group.traverse((object) => {
         if (object instanceof Mesh) object.geometry.dispose();

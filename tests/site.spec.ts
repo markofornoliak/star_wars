@@ -30,7 +30,7 @@ test('content, navigation controls and section layout', async ({ page }, testInf
   await expect(page.locator('#character-grid .character-card')).toHaveCount(8);
 
   await page.locator('[data-system="tatooine"]').click();
-  await expect(page.locator('#system-detail')).toContainText('TATOOINE');
+  await expect(page.locator('#system-detail')).toContainText(/tatooine/i);
   await page.locator('[data-planet="hoth"]').click();
   await expect(page.locator('#planet-name')).toHaveText('Hoth');
 

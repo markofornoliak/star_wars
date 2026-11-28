@@ -5,6 +5,7 @@ import '@fontsource/unbounded/latin-500.css';
 import './styles/main.css';
 import { CHARACTERS } from './data/characters';
 import { TIMELINE } from './data/timeline';
+import { PLANETS } from './data/planets';
 
 const root = document.documentElement;
 const colourControl = document.querySelector<HTMLSelectElement>('#blade-colour');
@@ -82,6 +83,85 @@ for (const system of document.querySelectorAll<HTMLButtonElement>('.system-butto
     if (detail) detail.textContent = `BEACON LOCKED // ${system.textContent?.trim().replace(/\s+/g, ' ')} // COURSE PLOTTED.`;
   });
 }
+
+function selectPlanet(id: string): void {
+  const planet = PLANETS.find((item) => item.id === id);
+  if (!planet) return;
+  document.querySelectorAll<HTMLElement>('.planet-card[data-planet]').forEach((card) => {
+    const active = card.dataset.planet === id;
+    card.classList.toggle('is-selected', active);
+    card.setAttribute('aria-pressed', String(active));
+  });
+  const classification = document.querySelector<HTMLElement>('#planet-class');
+  const name = document.querySelector<HTMLElement>('#planet-name');
+  const description = document.querySelector<HTMLElement>('#planet-description');
+  const facts = document.querySelector<HTMLElement>('#planet-facts');
+  if (classification) classification.textContent = planet.classification;
+  if (name) name.textContent = planet.name;
+  if (description) description.textContent = planet.description;
+  if (facts) {
+    facts.replaceChildren();
+    planet.facts.forEach((fact) => {
+      const item = document.createElement('li');
+      item.textContent = fact;
+      facts.append(item);
+    });
+  }
+  document.dispatchEvent(new CustomEvent<string>('navigator-planet-change', { detail: id }));
+}
+
+document.querySelectorAll<HTMLElement>('.planet-card[data-planet]').forEach((card) => {
+  card.addEventListener('click', () => selectPlanet(card.dataset.planet ?? ''));
+  card.addEventListener('keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      selectPlanet(card.dataset.planet ?? '');
+    }
+  });
+});
+selectPlanet('tatooine');
+
+const shipProfiles = {
+  wraith: { name: 'WRAITH INTERCEPTOR', flightClass: 'FLIGHT CLASS / 07-A', description: 'A compact long-range scout built for deep reconnaissance and rapid course changes.', crew: '01', drive: 'ION / IX', role: 'SCOUT' },
+  courier: { name: 'MERIDIAN COURIER', flightClass: 'FLIGHT CLASS / 12-C', description: 'A fast diplomatic runner with a protected cabin and modular cargo spine.', crew: '02', drive: 'PULSE / IV', role: 'COURIER' },
+  interceptor: { name: 'KITE INTERCEPTOR', flightClass: 'FLIGHT CLASS / 03-R', description: 'An agile pursuit craft with split stabilisers and a high-output twin drive.', crew: '01', drive: 'ION / XII', role: 'PURSUIT' },
+  bastion: { name: 'BASTION HEAVY', flightClass: 'FLIGHT CLASS / 18-H', description: 'A reinforced escort vessel designed to protect convoys through unstable corridors.', crew: '04', drive: 'DUAL / V', role: 'ESCORT' },
+} as const;
+function selectShip(id: keyof typeof shipProfiles): void {
+  const profile = shipProfiles[id];
+  const title = document.querySelector<HTMLElement>('#ship-name');
+  const flightClass = document.querySelector<HTMLElement>('#ship-class');
+  const description = document.querySelector<HTMLElement>('#ship-description');
+  const specs = document.querySelector<HTMLElement>('#ship-specs');
+  if (title) title.textContent = profile.name;
+  if (flightClass) flightClass.textContent = profile.flightClass;
+  if (description) description.textContent = profile.description;
+  if (specs) specs.innerHTML = '<span>CREW <b>' + profile.crew + '</b></span><span>DRIVE <b>' + profile.drive + '</b></span><span>ROLE <b>' + profile.role + '</b></span>';
+  document.querySelectorAll<HTMLButtonElement>('.ship-choice').forEach((button) => {
+    const active = button.dataset.ship === id;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  const annotation = document.querySelector<HTMLElement>('#ship-annotation');
+  if (annotation) annotation.textContent = 'SELECT A HOTSPOT TO INSPECT THE CRAFT.';
+}
+document.querySelectorAll<HTMLButtonElement>('.ship-choice').forEach((button) => {
+  button.addEventListener('click', () => {
+    const id = button.dataset.ship as keyof typeof shipProfiles;
+    if (Object.hasOwn(shipProfiles, id)) selectShip(id);
+  });
+});
+const hotspotDescriptions: Record<string, string> = {
+  drive: 'ION DRIVE / Twin exhaust assemblies direct thrust along the central flight axis.',
+  frame: 'AEROSPACE FRAME / Lightweight plated alloy transfers stress into the swept wings.',
+  cockpit: 'FLIGHT DECK / A compact forward canopy keeps the pilot close to the craft centreline.',
+};
+document.querySelectorAll<HTMLButtonElement>('.ship-hotspot').forEach((button) => {
+  button.addEventListener('click', () => {
+    const annotation = document.querySelector<HTMLElement>('#ship-annotation');
+    if (annotation) annotation.textContent = hotspotDescriptions[button.dataset.hotspot ?? ''] ?? 'FLIGHT SYSTEM / NO FURTHER DATA.';
+  });
+});
 
 const jumpTo = (target: string): void => {
   document.body.classList.add('is-jumping');
