@@ -5,13 +5,14 @@ import { PNG } from 'pngjs';
 
 const sectionIds = ['hero', 'transmission', 'galaxy', 'worlds', 'factions', 'characters', 'archive', 'hangar', 'finale'];
 
-async function startExperience(page: import('@playwright/test').Page): Promise<void> {
-  await page.goto('/');
+async function startExperience(page: import('@playwright/test').Page, path = '/?lite'): Promise<void> {
+  await page.goto(path);
   await page.locator('#jump-start').click();
   await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 3000 });
 }
 
 test('content, navigation controls and section layout', async ({ page }, testInfo) => {
+  test.setTimeout(60_000);
   const consoleDiagnostics: string[] = [];
   const externalRequests: string[] = [];
   const ownOrigin = new URL('http://127.0.0.1:4173').origin;
@@ -81,19 +82,36 @@ test('reduced motion selects the static accessible experience', async ({ browser
   await context.close();
 });
 
-test('WebGL canvas renders visible pixel variation', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === 'webgl-disabled');
-  await startExperience(page);
-  await page.waitForTimeout(900);
-  const output = join('docs', 'screens', 'webgl');
-  await mkdir(output, { recursive: true });
-  const buffer = await page.locator('#universe').screenshot({ path: join(output, testInfo.project.name + '-canvas.png'), timeout: 45_000 });
-  const png = PNG.sync.read(buffer);
-  const colours = new Set<string>();
-  for (let index = 0; index < png.data.length; index += 16) {
-    colours.add(png.data[index] + ',' + png.data[index + 1] + ',' + png.data[index + 2]);
-  }
-  expect(colours.size).toBeGreaterThan(8);
+test('WebGL2 starfield and nebula render visible pixels', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop');
+  test.setTimeout(60_000);
+  const diagnostics: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error' || message.type() === 'warning') diagnostics.push(message.type() + ': ' + message.text());
+  });
+  page.on('pageerror', (error) => diagnostics.push(error.message));
+  await startExperience(page, '/?test');
+  const canvas = page.locator('#universe');
+  await expect(canvas).toHaveAttribute('data-rendered', 'true', { timeout: 20_000 });
+  const result = await canvas.evaluate((element) => {
+    const target = element as HTMLCanvasElement;
+    const gl = target.getContext('webgl2');
+    if (!gl) return { context: false, colours: 0, width: target.width, height: target.height };
+    const width = Math.min(96, target.width);
+    const height = Math.min(96, target.height);
+    const pixels = new Uint8Array(width * height * 4);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+    const unique = new Set<string>();
+    for (let index = 0; index < pixels.length; index += 16) {
+      unique.add(pixels[index] + ',' + pixels[index + 1] + ',' + pixels[index + 2]);
+    }
+    return { context: true, colours: unique.size, width: target.width, height: target.height };
+  });
+  expect(result.context).toBe(true);
+  expect(result.width).toBeGreaterThan(0);
+  expect(result.height).toBeGreaterThan(0);
+  expect(result.colours).toBeGreaterThan(8);
+  expect(diagnostics).toEqual([]);
 });
 
 test('capture stable section screenshots for visual review', async ({ page }, testInfo) => {

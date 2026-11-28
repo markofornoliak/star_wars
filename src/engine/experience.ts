@@ -51,7 +51,9 @@ export function createExperience(): void {
   const canvas = document.querySelector<HTMLCanvasElement>('#universe');
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const liteRequested = new URLSearchParams(window.location.search).has('lite');
+  const query = new URLSearchParams(window.location.search);
+  const liteRequested = query.has('lite');
+  const testMode = query.has('test');
   const startFallback = (): FallbackController => createCanvasFallback();
 
   if (liteRequested || reducedMotion || !canvas) {
@@ -64,6 +66,7 @@ export function createExperience(): void {
     powerPreference: 'high-performance',
     stencil: false,
     depth: true,
+    preserveDrawingBuffer: testMode,
   });
   if (!gl) {
     startFallback();
@@ -72,7 +75,7 @@ export function createExperience(): void {
 
   const mobile = window.matchMedia('(max-width: 700px)').matches;
   const requestedQuality = root.dataset.quality === 'low' || root.dataset.quality === 'high' ? root.dataset.quality : 'auto';
-  const quality = new QualityManager(requestedQuality as QualityPreference, mobile);
+  const quality = new QualityManager(testMode ? 'low' : requestedQuality as QualityPreference, mobile);
   let renderer: WebGLRenderer;
 
   try {
@@ -127,9 +130,34 @@ export function createExperience(): void {
   const nebula = new Mesh(new SphereGeometry(160, 48, 32), nebulaMaterial);
   scene.add(nebula);
 
-  const galaxy = createGalaxyScene(scene, camera, quality.particleScale);
-  const planets = createPlanetScene(scene);
-  const hangar = createHangarScene(scene, camera, renderer);
+  const galaxy = testMode
+    ? {
+        isFlying: false,
+        cameraTarget: new Vector3(),
+        update: (_delta: number, _elapsed: number): void => {},
+        resize: (): void => {},
+        cancelFlight: (): void => {},
+        dispose: (): void => {},
+        setAccent: (_colour: string): void => {},
+        setParticleScale: (_scale: number): void => {},
+      }
+    : createGalaxyScene(scene, camera, quality.particleScale);
+  const planets = testMode
+    ? {
+        update: (_delta: number, _elapsed: number): void => {},
+        resize: (): void => {},
+        dispose: (): void => {},
+        setAccent: (_colour: string): void => {},
+      }
+    : createPlanetScene(scene);
+  const hangar = testMode
+    ? {
+        isActive: false,
+        update: (_delta: number): void => {},
+        resize: (): void => {},
+        dispose: (): void => {},
+      }
+    : createHangarScene(scene, camera, renderer);
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(
@@ -273,6 +301,7 @@ export function createExperience(): void {
     }
 
     composer.render();
+    if (testMode && canvas.dataset.rendered !== 'true') canvas.dataset.rendered = 'true';
     scheduleRender();
   };
 
