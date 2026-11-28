@@ -35,7 +35,7 @@ npm run test:e2e
 
 ## Visual review
 
-The Pages workflow captures the preloader and all nine content sections at desktop (1440×900) and mobile (390×844) viewports. Stable section images and separate WebGL canvas captures are uploaded as the GitHub Actions artifact named `section-screenshots` (14-day retention). Playwright traces are retained on test failure. A post-deploy job runs Lighthouse 13.6.0 in desktop and mobile modes; full JSON reports and printed scores are available in the `lighthouse-reports` artifact.
+The Pages workflow captures the preloader and all nine content sections at desktop (1440×900) and mobile (390×844) viewports. The 20 viewport screenshots are uploaded as the GitHub Actions artifact named `section-screenshots` (14-day retention). A separate pixel-readback WebGL smoke-test verifies actual rendered variation; Playwright traces are retained on test failure. A post-deploy job runs Lighthouse 13.6.0 in desktop and mobile modes; full JSON reports and printed scores are available in the `lighthouse-reports` artifact.
 
 ## Accessibility and privacy
 
