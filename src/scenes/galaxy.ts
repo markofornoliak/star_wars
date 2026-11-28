@@ -20,15 +20,17 @@ export interface GalaxySceneController {
   readonly cameraTarget: Vector3;
   update(delta: number, elapsed: number): void;
   setAccent(colour: string): void;
+  setParticleScale(scale: number): void;
   resize(): void;
   cancelFlight(): void;
   dispose(): void;
 }
 
-export function createGalaxyScene(scene: Scene, camera: PerspectiveCamera): GalaxySceneController {
+export function createGalaxyScene(scene: Scene, camera: PerspectiveCamera, particleScale = 1): GalaxySceneController {
   const group = new Group();
   group.position.set(0, -3, -23);
-  const count = window.innerWidth < 700 ? 60000 : 150000;
+  const count = 150000;
+  const particleLimit = window.innerWidth < 700 ? 0.4 : 1;
   const positions = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
   const hues = new Float32Array(count);
@@ -55,6 +57,7 @@ export function createGalaxyScene(scene: Scene, camera: PerspectiveCamera): Gala
     depthWrite: false,
     blending: AdditiveBlending,
   });
+  geometry.setDrawRange(0, Math.floor(count * Math.min(particleScale, particleLimit)));
   const points = new Points(geometry, material);
   group.add(points);
   scene.add(group);
@@ -102,6 +105,9 @@ export function createGalaxyScene(scene: Scene, camera: PerspectiveCamera): Gala
     },
     setAccent(colour) {
       material.uniforms.uAccent.value.set(colour);
+    },
+    setParticleScale(scale) {
+      geometry.setDrawRange(0, Math.floor(count * Math.min(scale, particleLimit)));
     },
     resize() {},
     cancelFlight() {

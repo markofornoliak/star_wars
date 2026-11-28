@@ -1,7 +1,6 @@
 export class SpaceAudio {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
-  private hum: OscillatorNode[] = [];
   private bladeOscillator: OscillatorNode | null = null;
   private bladeGain: GainNode | null = null;
 
@@ -41,7 +40,6 @@ export class SpaceAudio {
 
     this.context = context;
     this.master = master;
-    this.hum = [oscillatorA, oscillatorB];
     void context.resume();
   }
 
@@ -49,7 +47,6 @@ export class SpaceAudio {
     const context = this.context;
     this.context = null;
     this.master = null;
-    this.hum = [];
     this.stopBlade();
     if (context) void context.close();
   }

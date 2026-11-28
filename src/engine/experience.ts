@@ -175,7 +175,11 @@ export function createExperience(): void {
   };
   const handleQuality = (event: Event): void => {
     const preference = (event as CustomEvent<QualityPreference>).detail;
-    if (quality.setPreference(preference, mobile)) resize();
+    if (quality.setPreference(preference, mobile)) {
+      galaxy.setParticleScale(quality.particleScale);
+      bloom.strength = 0.7 * quality.bloomScale;
+      resize();
+    }
   };
   document.addEventListener('navigator-accent-change', handleAccent);
   document.addEventListener('navigator-quality-change', handleQuality);
@@ -235,7 +239,11 @@ export function createExperience(): void {
     planets.update(delta, elapsed);
     hangar.update(delta);
 
-    if (quality.sample(delta)) resize();
+    if (quality.sample(delta)) {
+      galaxy.setParticleScale(quality.particleScale);
+      bloom.strength = 0.7 * quality.bloomScale;
+      resize();
+    }
 
     if (fpsElapsed >= 1) {
       measuredFps = Math.round(fpsFrames / fpsElapsed);
