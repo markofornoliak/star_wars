@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Manrope', sans-serif;
+  background: #05070c;
+  color: #e8edf5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --accent: #73c9ff;
+}
+* { box-sizing: border-box; }
+html, body { min-width: 320px; min-height: 100%; margin: 0; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 70% 30%, #101e34 0%, #080d18 42%, #05070c 78%);
+}
+.boot-screen {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: clamp(24px, 8vw, 120px);
+}
+.eyebrow {
+  color: var(--accent);
+  font: 500 10px/1.5 ui-monospace, monospace;
+  letter-spacing: .24em;
+}
+h1 {
+  margin: 32px 0 18px;
+  font: 500 clamp(42px, 9vw, 112px)/.98 'Unbounded', sans-serif;
+  letter-spacing: -.075em;
+}
+h1 span { color: transparent; -webkit-text-stroke: 1px rgba(232,237,245,.62); }
+.intro { color: #9aa8bb; letter-spacing: .04em; }
