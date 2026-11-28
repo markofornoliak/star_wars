@@ -114,7 +114,7 @@ export function createHangarScene(
   camera: PerspectiveCamera,
   renderer: WebGLRenderer,
 ): HangarController {
-  const environment = new RoomEnvironment(renderer);
+  const environment = new RoomEnvironment();
   const pmrem = new PMREMGenerator(renderer);
   const environmentTarget = pmrem.fromScene(environment, 0.04);
   const previousEnvironment = scene.environment;
