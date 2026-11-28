@@ -85,7 +85,9 @@ test('WebGL canvas renders visible pixel variation', async ({ page }, testInfo) 
   test.skip(testInfo.project.name === 'webgl-disabled');
   await startExperience(page);
   await page.waitForTimeout(900);
-  const buffer = await page.locator('#universe').screenshot();
+  const output = join('docs', 'screens', 'webgl');
+  await mkdir(output, { recursive: true });
+  const buffer = await page.locator('#universe').screenshot({ path: join(output, testInfo.project.name + '-canvas.png'), timeout: 45_000 });
   const png = PNG.sync.read(buffer);
   const colours = new Set<string>();
   for (let index = 0; index < png.data.length; index += 16) {
@@ -94,18 +96,24 @@ test('WebGL canvas renders visible pixel variation', async ({ page }, testInfo) 
   expect(colours.size).toBeGreaterThan(8);
 });
 
-test('capture section screenshots for visual review', async ({ page }, testInfo) => {
+test('capture stable section screenshots for visual review', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'webgl-disabled');
+  test.setTimeout(120_000);
   const output = join('docs', 'screens', testInfo.project.name);
   await mkdir(output, { recursive: true });
-  await page.goto('/');
-  await page.waitForTimeout(120);
-  await page.screenshot({ path: join(output, 'preloader.png'), animations: 'disabled' });
+  // Static fallback keeps screenshot capture deterministic while the separate WebGL test
+  // verifies the live shader canvas under Chromium/SwiftShader.
+  await page.goto('/?lite');
+  await expect(page.locator('#starfield-fallback')).toBeVisible();
+  await page.waitForTimeout(80);
+  await page.screenshot({ path: join(output, 'preloader.png'), animations: 'disabled', timeout: 45_000 });
   await page.locator('#jump-start').click();
   await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 3000 });
   for (const id of sectionIds) {
-    await page.locator('#' + id).scrollIntoViewIfNeeded();
-    await page.waitForTimeout(100);
-    await page.screenshot({ path: join(output, id + '.png'), animations: 'disabled' });
+    await page.evaluate((sectionId) => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }, id);
+    await page.waitForTimeout(80);
+    await page.screenshot({ path: join(output, id + '.png'), animations: 'disabled', timeout: 45_000 });
   }
 });
