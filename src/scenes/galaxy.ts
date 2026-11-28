@@ -19,6 +19,7 @@ export interface GalaxySceneController {
   readonly isFlying: boolean;
   readonly cameraTarget: Vector3;
   update(delta: number, elapsed: number): void;
+  setAccent(colour: string): void;
   resize(): void;
   cancelFlight(): void;
   dispose(): void;
@@ -97,8 +98,10 @@ export function createGalaxyScene(scene: Scene, camera: PerspectiveCamera): Gala
     update(delta, elapsed) {
       group.rotation.y += delta * 0.012;
       material.uniforms.uTime.value = elapsed;
-      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-      material.uniforms.uAccent.value.set(accent || '#74caff');
+
+    },
+    setAccent(colour) {
+      material.uniforms.uAccent.value.set(colour);
     },
     resize() {},
     cancelFlight() {

@@ -17,6 +17,7 @@ import planetVertex from '../shaders/planet.vert.glsl?raw';
 
 export interface PlanetSceneController {
   update(delta: number, elapsed: number): void;
+  setAccent(colour: string): void;
   resize(): void;
   dispose(): void;
 }
@@ -121,9 +122,13 @@ export function createPlanetScene(scene: Scene): PlanetSceneController {
       materials.forEach((material) => {
         if (material.uniforms.uTime) material.uniforms.uTime.value = elapsed;
         if (material.uniforms.uAccent) {
-          const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-          material.uniforms.uAccent.value.set(accent || '#74caff');
+
         }
+      });
+    },
+    setAccent(colour) {
+      materials.forEach((material) => {
+        if (material.uniforms.uAccent) material.uniforms.uAccent.value.set(colour);
       });
     },
     resize() {},

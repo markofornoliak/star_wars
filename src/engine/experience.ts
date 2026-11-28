@@ -1,23 +1,7 @@
 import {
-  ACESFilmicToneMapping,
-  AdditiveBlending,
-  BackSide,
-  BufferAttribute,
-  BufferGeometry,
-  Color,
-  CatmullRomCurve3,
-  FogExp2,
-  Mesh,
-  PerspectiveCamera,
-  Points,
-  PointsMaterial,
-  Scene,
-  ShaderMaterial,
-  SphereGeometry,
-  SRGBColorSpace,
-  Vector2,
-  Vector3,
-  WebGLRenderer,
+  ACESFilmicToneMapping, AdditiveBlending, BackSide, BufferAttribute, BufferGeometry,
+  Color, CatmullRomCurve3, FogExp2, Mesh, PerspectiveCamera, Points, PointsMaterial,
+  Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -32,7 +16,8 @@ import nebulaVertex from '../shaders/nebula.vert.glsl?raw';
 import { createGalaxyScene } from '../scenes/galaxy';
 import { createPlanetScene } from '../scenes/planets';
 import { createHangarScene } from '../scenes/hangar';
-import { QualityManager } from './quality';
+import { createCanvasFallback, type FallbackController } from './fallback';
+import { QualityManager, type QualityPreference } from './quality';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,15 +49,30 @@ const postShader = {
 
 export function createExperience(): void {
   const canvas = document.querySelector<HTMLCanvasElement>('#universe');
-  if (!canvas || !('WebGL2RenderingContext' in window)) {
-    document.documentElement.classList.add('is-lite');
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const liteRequested = new URLSearchParams(window.location.search).has('lite');
+  const startFallback = (): FallbackController => createCanvasFallback();
+
+  if (liteRequested || reducedMotion || !canvas || !('WebGL2RenderingContext' in window)) {
+    startFallback();
     return;
   }
 
-  const quality = new QualityManager(window.matchMedia('(max-width: 700px)').matches ? 'medium' : 'high');
-  const renderer = new WebGLRenderer({
-    canvas, alpha: true, antialias: false, powerPreference: 'high-performance', stencil: false, depth: true,
-  });
+  const mobile = window.matchMedia('(max-width: 700px)').matches;
+  const requestedQuality = root.dataset.quality === 'low' || root.dataset.quality === 'high' ? root.dataset.quality : 'auto';
+  const quality = new QualityManager(requestedQuality as QualityPreference, mobile);
+  let renderer: WebGLRenderer;
+
+  try {
+    renderer = new WebGLRenderer({
+      canvas, alpha: true, antialias: false, powerPreference: 'high-performance', stencil: false, depth: true,
+    });
+  } catch {
+    startFallback();
+    return;
+  }
+
   renderer.setPixelRatio(quality.pixelRatio);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputColorSpace = SRGBColorSpace;
@@ -103,8 +103,9 @@ export function createExperience(): void {
   const stars = new Points(starGeometry, starMaterial);
   scene.add(stars);
 
+  const initialAccent = getComputedStyle(root).getPropertyValue('--accent').trim() || '#74caff';
   const nebulaMaterial = new ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uAccent: { value: new Color('#74caff') } },
+    uniforms: { uTime: { value: 0 }, uAccent: { value: new Color(initialAccent) } },
     vertexShader: nebulaVertex,
     fragmentShader: nebulaFragment,
     transparent: true,
@@ -115,12 +116,14 @@ export function createExperience(): void {
   const nebula = new Mesh(new SphereGeometry(160, 48, 32), nebulaMaterial);
   scene.add(nebula);
 
-  const galaxy = createGalaxyScene(scene, camera);
+  const galaxy = createGalaxyScene(scene, camera, quality.particleScale);
   const planets = createPlanetScene(scene);
   const hangar = createHangarScene(scene, camera, renderer);
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new Vector2(window.innerWidth, window.innerHeight), 0.7 * quality.bloomScale, 0.55, 0.18);
+  const bloom = new UnrealBloomPass(
+    new Vector2(window.innerWidth, window.innerHeight), 0.7 * quality.bloomScale, 0.55, 0.18,
+  );
   composer.addPass(bloom);
   const colourPass = new ShaderPass(postShader);
   composer.addPass(colourPass);
@@ -164,24 +167,60 @@ export function createExperience(): void {
   };
   window.addEventListener('resize', resize, { passive: true });
 
+  const handleAccent = (event: Event): void => {
+    const colour = (event as CustomEvent<string>).detail || '#74caff';
+    nebulaMaterial.uniforms.uAccent.value.set(colour);
+    galaxy.setAccent(colour);
+    planets.setAccent(colour);
+  };
+  const handleQuality = (event: Event): void => {
+    const preference = (event as CustomEvent<QualityPreference>).detail;
+    if (quality.setPreference(preference, mobile)) resize();
+  };
+  document.addEventListener('navigator-accent-change', handleAccent);
+  document.addEventListener('navigator-quality-change', handleQuality);
+
   let visible = true;
-  const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
-  visibility.observe(canvas);
   let previous = 0;
   let elapsed = 0;
   let frame = 0;
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let fpsFrames = 0;
+  let fpsElapsed = 0;
+  let measuredFps = 0;
   let raf = 0;
+  const debug = new URLSearchParams(window.location.search).has('debug');
+  let debugPanel: HTMLElement | null = null;
+
+  if (debug) {
+    debugPanel = document.createElement('pre');
+    debugPanel.id = 'debug-panel';
+    debugPanel.setAttribute('aria-live', 'off');
+    debugPanel.textContent = 'GALACTIC DIAGNOSTICS / INITIALISING';
+    document.body.append(debugPanel);
+  }
+
+  let scheduleRender: () => void = () => {};
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) scheduleRender();
+    else if (raf) {
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  });
+  visibility.observe(canvas);
 
   const render = (now: number): void => {
-    raf = window.requestAnimationFrame(render);
-    if (document.hidden || !visible) { previous = now; return; }
+    raf = 0;
+    if (document.hidden || !visible) return;
     const delta = Math.min((now - (previous || now)) / 1000, 0.05);
     previous = now;
     elapsed += delta;
     frame += 1;
+    fpsFrames += 1;
+    fpsElapsed += delta;
 
-    if (!hangar.isActive && !motionQuery.matches && !galaxy.isFlying) {
+    if (!hangar.isActive && !galaxy.isFlying) {
       const point = route.getPointAt(scrollProgress);
       camera.position.lerp(point, 1 - Math.exp(-delta * 2.4));
       camera.lookAt(0, 0, camera.position.z - 10);
@@ -191,28 +230,59 @@ export function createExperience(): void {
     stars.rotation.y += delta * 0.003;
     nebula.rotation.y += delta * 0.0015;
     nebulaMaterial.uniforms.uTime.value = elapsed;
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-    nebulaMaterial.uniforms.uAccent.value.set(accent || '#74caff');
     colourPass.uniforms.uTime.value = elapsed;
     galaxy.update(delta, elapsed);
     planets.update(delta, elapsed);
     hangar.update(delta);
+
     if (quality.sample(delta)) resize();
 
-    if (location.search.includes('debug') && frame % 20 === 0) {
-      document.documentElement.dataset.fps = String(Math.round(1 / Math.max(delta, 0.001)));
-      document.documentElement.dataset.drawCalls = String(renderer.info.render.calls);
+    if (fpsElapsed >= 1) {
+      measuredFps = Math.round(fpsFrames / fpsElapsed);
+      fpsFrames = 0;
+      fpsElapsed = 0;
     }
-    composer.render();
-  };
-  raf = window.requestAnimationFrame(render);
+    if (debug && frame % 20 === 0 && debugPanel) {
+      debugPanel.textContent = [
+        'GALACTIC DIAGNOSTICS',
+        'FPS       ' + measuredFps,
+        'QUALITY   ' + quality.current.toUpperCase() + ' / ' + quality.mode.toUpperCase(),
+        'DRAWS     ' + renderer.info.render.calls,
+        'TRIANGLES ' + renderer.info.render.triangles.toLocaleString(),
+        'GEOMETRIES ' + renderer.info.memory.geometries,
+      ].join('\n');
+    }
 
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) previous = performance.now(); });
+    composer.render();
+    scheduleRender();
+  };
+
+  scheduleRender = (): void => {
+    if (!document.hidden && visible && raf === 0) raf = window.requestAnimationFrame(render);
+  };
+
+  const handleVisibility = (): void => {
+    if (document.hidden) {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      gsap.ticker.sleep();
+    } else {
+      previous = 0;
+      gsap.ticker.wake();
+      scheduleRender();
+    }
+  };
+  document.addEventListener('visibilitychange', handleVisibility);
+  scheduleRender();
+
   window.addEventListener('pagehide', () => {
-    window.cancelAnimationFrame(raf);
+    if (raf) window.cancelAnimationFrame(raf);
     visibility.disconnect();
     lenis.destroy();
     gsap.ticker.remove(lenisTicker);
+    document.removeEventListener('visibilitychange', handleVisibility);
+    document.removeEventListener('navigator-accent-change', handleAccent);
+    document.removeEventListener('navigator-quality-change', handleQuality);
     window.removeEventListener('resize', resize);
     galaxy.dispose();
     planets.dispose();
@@ -223,6 +293,6 @@ export function createExperience(): void {
     nebulaMaterial.dispose();
     composer.dispose();
     renderer.dispose();
+    debugPanel?.remove();
   }, { once: true });
 }
-
