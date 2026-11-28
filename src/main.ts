@@ -5,6 +5,7 @@ import '@fontsource/unbounded/latin-500.css';
 import './styles/main.css';
 import { CHARACTERS } from './data/characters';
 import { TIMELINE } from './data/timeline';
+import { SpaceAudio } from './audio/synth';
 
 const root = document.documentElement;
 const colourControl = document.querySelector<HTMLSelectElement>('#blade-colour');
@@ -35,6 +36,7 @@ function setAccent(value: string): void {
   root.style.setProperty('--accent', colour);
   root.dataset.accent = value;
   try { localStorage.setItem('navigator-accent', value); } catch { /* Optional storage. */ }
+  document.dispatchEvent(new CustomEvent<string>('navigator-accent-change', { detail: colour }));
 }
 
 if (colourControl) {
@@ -45,6 +47,22 @@ if (colourControl) {
   colourControl.addEventListener('change', () => setAccent(colourControl.value));
 }
 
+const qualityControl = document.querySelector<HTMLSelectElement>('#quality-select');
+let savedQuality = 'auto';
+try { savedQuality = localStorage.getItem('navigator-quality') ?? 'auto'; } catch { /* Optional storage. */ }
+const validQuality = savedQuality === 'low' || savedQuality === 'high' ? savedQuality : 'auto';
+if (qualityControl) {
+  qualityControl.value = validQuality;
+  root.dataset.quality = validQuality;
+  qualityControl.addEventListener('change', () => {
+    const value = qualityControl.value === 'low' || qualityControl.value === 'high' ? qualityControl.value : 'auto';
+    root.dataset.quality = value;
+    try { localStorage.setItem('navigator-quality', value); } catch { /* Optional storage. */ }
+    document.dispatchEvent(new CustomEvent('navigator-quality-change', { detail: value }));
+  });
+}
+
+const audio = new SpaceAudio();
 const preloader = document.querySelector<HTMLElement>('#preloader');
 const startButton = document.querySelector<HTMLButtonElement>('#jump-start');
 const count = document.querySelector<HTMLElement>('#load-count');
@@ -57,13 +75,27 @@ const loadingTimer = window.setInterval(() => {
 startButton?.addEventListener('click', () => {
   preloader?.classList.add('is-dismissed');
   window.setTimeout(() => preloader?.remove(), 900);
+  audio.playJump();
 });
 
 const audioToggle = document.querySelector<HTMLButtonElement>('#audio-toggle');
 audioToggle?.addEventListener('click', () => {
   const isOn = audioToggle.getAttribute('aria-pressed') === 'true';
-  audioToggle.setAttribute('aria-pressed', String(!isOn));
-  audioToggle.textContent = isOn ? 'AUDIO OFF' : 'AUDIO READY';
+  if (isOn) {
+    audio.disable();
+    audioToggle.setAttribute('aria-pressed', 'false');
+    audioToggle.textContent = 'AUDIO OFF';
+  } else {
+    try {
+      audio.enable();
+      audioToggle.setAttribute('aria-pressed', 'true');
+      audioToggle.textContent = 'AUDIO ON';
+      audio.playJump();
+    } catch {
+      audioToggle.setAttribute('aria-pressed', 'false');
+      audioToggle.textContent = 'AUDIO UNAVAILABLE';
+    }
+  }
 });
 
 document.querySelectorAll<HTMLButtonElement>('.blade').forEach((blade) => {
@@ -71,6 +103,7 @@ document.querySelectorAll<HTMLButtonElement>('.blade').forEach((blade) => {
     const colour = blade.dataset.blade ?? 'blue';
     if (colourControl) { colourControl.value = colour; setAccent(colour); }
     blade.classList.toggle('is-lit');
+    audio.setBlade(blade.classList.contains('is-lit'));
   });
 });
 
@@ -84,6 +117,7 @@ for (const system of document.querySelectorAll<HTMLButtonElement>('.system-butto
 }
 
 const jumpTo = (target: string): void => {
+  audio.playJump();
   document.body.classList.add('is-jumping');
   window.setTimeout(() => document.body.classList.remove('is-jumping'), 950);
   document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
@@ -180,10 +214,13 @@ function renderTimeline(): void {
 }
 renderTimeline();
 const timelineViewport = document.querySelector<HTMLElement>('#timeline-viewport');
-document.querySelector('#timeline-prev')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: -320, behavior: 'smooth' }));
-document.querySelector('#timeline-next')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: 320, behavior: 'smooth' }));
-
 const timelineMedia = window.matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)');
+const moveTimeline = (direction: -1 | 1): void => {
+  if (timelineMedia.matches) window.scrollBy({ top: direction * Math.round(window.innerWidth * 0.65), behavior: 'smooth' });
+  else timelineViewport?.scrollBy({ left: direction * 320, behavior: 'smooth' });
+};
+document.querySelector('#timeline-prev')?.addEventListener('click', () => moveTimeline(-1));
+document.querySelector('#timeline-next')?.addEventListener('click', () => moveTimeline(1));
 let timelineAnimation: { kill: () => void } | null = null;
 async function setupTimelinePin(): Promise<void> {
   const { gsap } = await import('gsap');
@@ -216,8 +253,7 @@ timelineMedia.addEventListener('change', () => {
 });
 window.addEventListener('load', () => {
   window.setTimeout(() => {
-    const { ScrollTrigger } = window as Window & { ScrollTrigger?: { refresh: () => void } };
-    ScrollTrigger?.refresh();
+    void import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => ScrollTrigger.refresh());
   }, 400);
 }, { once: true });
 
@@ -227,6 +263,18 @@ void import('./engine/experience')
     console.warn('3D navigation is unavailable; the accessible content remains active.', error);
     root.classList.add('is-lite');
   });
+
+const cursor = document.querySelector<HTMLElement>('#cursor-reticle');
+if (cursor && window.matchMedia('(pointer: fine)').matches) {
+  window.addEventListener('pointermove', (event: PointerEvent) => {
+    cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+  }, { passive: true });
+  document.addEventListener('pointerover', (event: PointerEvent) => {
+    if ((event.target as HTMLElement | null)?.closest('a,button,select,input')) cursor.classList.add('is-hovering');
+    else cursor.classList.remove('is-hovering');
+  });
+}
+window.addEventListener('pagehide', () => audio.disable(), { once: true });
 
 window.addEventListener('scroll', updateScrollUI, { passive: true });
 window.addEventListener('resize', updateScrollUI);

@@ -248,3 +248,30 @@ footer .legal { grid-column: 1 / -1; max-width: 700px; color: #64748a; font: 10p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* M6: graceful rendering fallback, diagnostics and optional controls */
+#starfield-fallback { display: none; position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.is-lite #universe { display: none; }
+.is-lite #starfield-fallback { display: block; }
+#cursor-reticle { position: fixed; top: 0; left: 0; z-index: 60; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid rgba(116,202,255,.72); border-radius: 50%; pointer-events: none; transform: translate3d(-100px,-100px,0); opacity: .8; transition: width .18s ease, height .18s ease, opacity .18s ease, border-color .18s ease; }
+#cursor-reticle::before, #cursor-reticle::after { position: absolute; top: 50%; left: 50%; content: ''; background: var(--accent); transform: translate(-50%,-50%); }
+#cursor-reticle::before { width: 1px; height: 34px; }
+#cursor-reticle::after { width: 34px; height: 1px; }
+#cursor-reticle.is-hovering { width: 34px; height: 34px; border-color: var(--accent); opacity: 1; }
+#debug-panel { position: fixed; z-index: 70; top: 82px; right: 18px; margin: 0; padding: 12px 14px; border: 1px solid rgba(116,202,255,.3); color: #b6d5f2; background: rgba(3,8,15,.88); font: 10px/1.7 ui-monospace,monospace; pointer-events: none; }
+@media (pointer: coarse) { #cursor-reticle { display: none; } }
+@media (max-width: 900px) { .top-controls { gap: 12px; } }
+@media (max-width: 600px) {
+  .topbar { gap: 8px; padding: 15px 14px; }
+  .top-controls { gap: 8px; }
+  .control-select, .micro-toggle { font-size: 8px; letter-spacing: .06em; }
+  #cursor-reticle { display: none; }
+}
+@media (max-width: 999px) {
+  .timeline-viewport { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+  .timeline-card { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .reveal, .crawl-frame { transform: none !important; }
+}

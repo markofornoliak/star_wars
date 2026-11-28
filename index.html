@@ -9,6 +9,8 @@
     <meta property="og:title" content="STAR WARS — Galactic Navigator" />
     <meta property="og:description" content="A cinematic, procedural 3D fan experience." />
     <meta property="og:url" content="https://markofornoliak.github.io/star_wars/" />
+    <meta property="og:image" content="https://markofornoliak.github.io/star_wars/og.png" />
+    <meta name="twitter:image" content="https://markofornoliak.github.io/star_wars/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>STAR WARS — Galactic Navigator</title>
@@ -17,6 +19,8 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="app">
       <canvas id="universe" aria-hidden="true"></canvas>
+      <canvas id="starfield-fallback" aria-hidden="true"></canvas>
+      <div id="cursor-reticle" aria-hidden="true"></div>
       <div id="preloader" class="preloader" aria-label="Loading navigation system">
         <div class="preloader-orbit" aria-hidden="true"></div>
         <p class="eyebrow">LONG-RANGE NAVIGATION / ONLINE</p>
@@ -32,6 +36,10 @@
           <label class="sr-only" for="blade-colour">Blade colour</label>
           <select id="blade-colour" class="control-select" aria-label="Accent colour">
             <option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option><option value="yellow">Yellow</option>
+          </select>
+          <label class="sr-only" for="quality-select">Rendering quality</label>
+          <select id="quality-select" class="control-select" aria-label="Rendering quality">
+            <option value="auto">Auto</option><option value="high">High</option><option value="low">Low</option>
           </select>
           <button id="audio-toggle" class="micro-toggle" type="button" aria-pressed="false">AUDIO OFF</button>
         </div>
