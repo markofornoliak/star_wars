@@ -144,16 +144,16 @@ export function createExperience(): void {
     : createGalaxyScene(scene, camera, quality.particleScale);
   const planets = testMode
     ? {
-        update: (_delta: number, _elapsed: number): void => {},
+        update: (): void => {},
         resize: (): void => {},
         dispose: (): void => {},
-        setAccent: (_colour: string): void => {},
+        setAccent: (): void => {},
       }
     : createPlanetScene(scene);
   const hangar = testMode
     ? {
         isActive: false,
-        update: (_delta: number): void => {},
+        update: (): void => {},
         resize: (): void => {},
         dispose: (): void => {},
       }
