@@ -15,7 +15,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['tests/**/*.ts', 'playwright.config.ts'],
+    files: ['tests/**/*.ts', 'playwright.config.ts', 'scripts/**/*.mjs'],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
     },
