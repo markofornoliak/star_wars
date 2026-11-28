@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { PNG } from 'pngjs';
 
 const sectionIds = ['hero', 'transmission', 'galaxy', 'worlds', 'factions', 'characters', 'archive', 'hangar', 'finale'];
 
