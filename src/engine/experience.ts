@@ -5,6 +5,7 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  CatmullRomCurve3,
   FogExp2,
   Mesh,
   PerspectiveCamera,
@@ -127,13 +128,11 @@ export function createExperience(): void {
   gsap.ticker.add(lenisTicker);
   gsap.ticker.lagSmoothing(0);
 
-  const route = new (class {
-    readonly curve = new (awaitableCurve())([
-      new Vector3(0, 0, 34), new Vector3(-3, 1, 24), new Vector3(0, -2, 14),
-      new Vector3(5, 1, 8), new Vector3(0, 0, 1), new Vector3(-4, 2, -8),
-      new Vector3(2, -1, -18), new Vector3(0, 0, -28), new Vector3(0, 0, -36),
-    ]);
-  })();
+  const route = new CatmullRomCurve3([
+    new Vector3(0, 0, 34), new Vector3(-3, 1, 24), new Vector3(0, -2, 14),
+    new Vector3(5, 1, 8), new Vector3(0, 0, 1), new Vector3(-4, 2, -8),
+    new Vector3(2, -1, -18), new Vector3(0, 0, -28), new Vector3(0, 0, -36),
+  ]);
 
   let scrollProgress = 0;
   ScrollTrigger.create({
@@ -177,7 +176,7 @@ export function createExperience(): void {
     frame += 1;
 
     if (!motionQuery.matches && !galaxy.isFlying) {
-      const point = route.curve.getPointAt(scrollProgress);
+      const point = route.getPointAt(scrollProgress);
       camera.position.lerp(point, 1 - Math.exp(-delta * 2.4));
       camera.lookAt(0, 0, camera.position.z - 10);
     } else if (galaxy.isFlying) {
@@ -217,6 +216,3 @@ export function createExperience(): void {
   }, { once: true });
 }
 
-function awaitableCurve(): typeof import('three').CatmullRomCurve3 {
-  return class extends (Object.getPrototypeOf(new Vector3()).constructor as typeof Vector3) {} as never;
-}
