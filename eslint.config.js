@@ -14,4 +14,10 @@ export default tseslint.config(
       globals: globals.browser,
     },
   },
+  {
+    files: ['tests/**/*.ts', 'playwright.config.ts'],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+    },
+  },
 );

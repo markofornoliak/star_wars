@@ -1,8 +1,29 @@
 # Credits and provenance
 
-All visual assets in this project are generated procedurally in code or authored as original SVG/CSS. No film stills, posters, official marks, actor portraits, third-party 3D models, or film/game audio are used.
+## Original work
 
-Self-hosted typefaces are bundled from the `@fontsource` packages and distributed under their respective SIL Open Font License terms. Runtime pages do not request external domains.
+All visual content is generated procedurally or authored specifically for this project:
+- starfield, spiral galaxy, nebula and planetary surface shaders;
+- original geometric spacecraft made from Three.js primitives and extrusions;
+- original geometric SVG faction insignia and stylised personnel silhouettes;
+- page layout, animations, writing and generated Open Graph artwork.
+
+No film stills, posters, official logos, actor photographs, screenplay text, film/game music or sound effects, or unlicensed third-party 3D models and textures are used.
+
+## Typefaces
+
+Manrope and Unbounded are self-hosted from the @fontsource npm packages. Both type families are distributed under the SIL Open Font License. Font files are served from this site; the browser does not call an external font CDN.
+
+## Historical references
+
+Film and series release years in the timeline were checked against the official StarWars.com guide:
+https://www.starwars.com/news/star-wars-movies-and-series-guide
+
+All descriptions and short timeline copy are original summaries, not copied promotional or screenplay text.
+
+## Runtime privacy
+
+No analytics, advertising, tracking pixels, cookies or third-party runtime requests. localStorage is used only for the optional accent and quality preferences and is guarded with try/catch.
 
 ## Legal notice
 
