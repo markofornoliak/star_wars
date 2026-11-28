@@ -1,4 +1,5 @@
 import eslint from '@eslint/js';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -10,21 +11,7 @@ export default tseslint.config(
   {
     files: ['**/*.{js,ts}'],
     languageOptions: {
-      globals: {
-        ...globalThis,
-        window: 'readonly',
-        document: 'readonly',
-        navigator: 'readonly',
-        location: 'readonly',
-        localStorage: 'readonly',
-        performance: 'readonly',
-        requestAnimationFrame: 'readonly',
-        cancelAnimationFrame: 'readonly',
-        IntersectionObserver: 'readonly',
-        matchMedia: 'readonly',
-        getComputedStyle: 'readonly',
-        console: 'readonly',
-      },
+      globals: globals.browser,
     },
   },
 );
