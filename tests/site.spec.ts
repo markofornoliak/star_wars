@@ -89,7 +89,7 @@ test('WebGL2 starfield and nebula render visible pixels', async ({ page }, testI
     if (message.type() === 'error' || message.type() === 'warning') diagnostics.push(message.type() + ': ' + message.text());
   });
   page.on('pageerror', (error) => diagnostics.push(error.message));
-  await startExperience(page, '/?test');
+  await page.goto('/?test', { waitUntil: 'domcontentloaded' });
   const canvas = page.locator('#universe');
   await expect(canvas).toHaveAttribute('data-rendered', 'true', { timeout: 20_000 });
   const result = await canvas.evaluate((element) => {
