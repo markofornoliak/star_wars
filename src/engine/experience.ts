@@ -134,12 +134,12 @@ export function createExperience(): void {
     ? {
         isFlying: false,
         cameraTarget: new Vector3(),
-        update: (_delta: number, _elapsed: number): void => {},
+        update: (): void => {},
         resize: (): void => {},
         cancelFlight: (): void => {},
         dispose: (): void => {},
-        setAccent: (_colour: string): void => {},
-        setParticleScale: (_scale: number): void => {},
+        setAccent: (): void => {},
+        setParticleScale: (): void => {},
       }
     : createGalaxyScene(scene, camera, quality.particleScale);
   const planets = testMode
