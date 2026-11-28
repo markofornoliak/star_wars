@@ -3,7 +3,6 @@ import {
   Color,
   ConeGeometry,
   CylinderGeometry,
-  DoubleSide,
   ExtrudeGeometry,
   Group,
   Mesh,
@@ -213,7 +212,7 @@ export function createHangarScene(
           controls.update();
         }
       }
-      if (controls) controls.update(delta);
+      if (controls) controls.update();
       previousActive = active;
       const craft = craftGroups.get(selected);
       if (craft && !active) craft.rotation.y += delta * 0.08;

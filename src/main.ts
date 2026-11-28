@@ -185,7 +185,6 @@ document.querySelector('#timeline-next')?.addEventListener('click', () => timeli
 
 const timelineMedia = window.matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)');
 let timelineAnimation: { kill: () => void } | null = null;
-let timelineRefreshTimer = 0;
 async function setupTimelinePin(): Promise<void> {
   const { gsap } = await import('gsap');
   const { ScrollTrigger } = await import('gsap/ScrollTrigger');
@@ -216,7 +215,7 @@ timelineMedia.addEventListener('change', () => {
   void setupTimelinePin();
 });
 window.addEventListener('load', () => {
-  timelineRefreshTimer = window.setTimeout(() => {
+  window.setTimeout(() => {
     const { ScrollTrigger } = window as Window & { ScrollTrigger?: { refresh: () => void } };
     ScrollTrigger?.refresh();
   }, 400);
