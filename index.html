@@ -2,24 +2,165 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#05070c" />
-    <meta name="description" content="An original, unofficial 3D journey through a galaxy far away." />
+    <meta name="description" content="An original, unofficial 3D journey through a galaxy far away. Explore distant systems, worlds, factions and ships." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="STAR WARS — Galactic Navigator" />
     <meta property="og:description" content="A cinematic, procedural 3D fan experience." />
     <meta property="og:url" content="https://markofornoliak.github.io/star_wars/" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>STAR WARS — Galactic Navigator</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="app">
-      <main class="boot-screen">
-        <p class="eyebrow">GALACTIC NAVIGATION SYSTEM / 01</p>
-        <h1>THE GALAXY<br /><span>IS IN MOTION.</span></h1>
-        <p class="intro">A new journey is being charted.</p>
+      <canvas id="universe" aria-hidden="true"></canvas>
+      <div id="preloader" class="preloader" aria-label="Loading navigation system">
+        <div class="preloader-orbit" aria-hidden="true"></div>
+        <p class="eyebrow">LONG-RANGE NAVIGATION / ONLINE</p>
+        <p class="preloader-count"><span id="load-count">00</span><span class="muted"> / 100</span></p>
+        <button id="jump-start" class="text-button" type="button">INITIALIZE JOURNEY <span aria-hidden="true">↗</span></button>
+      </div>
+      <header class="topbar">
+        <a class="wordmark" href="#hero" aria-label="Galactic Navigator home">GN<span> / 01</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#galaxy">Systems</a><a href="#worlds">Worlds</a><a href="#archive">Archive</a><a href="#hangar">Hangar</a>
+        </nav>
+        <div class="top-controls">
+          <label class="sr-only" for="blade-colour">Blade colour</label>
+          <select id="blade-colour" class="control-select" aria-label="Accent colour">
+            <option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option><option value="yellow">Yellow</option>
+          </select>
+          <button id="audio-toggle" class="micro-toggle" type="button" aria-pressed="false">AUDIO OFF</button>
+        </div>
+      </header>
+      <aside class="scroll-hud" aria-hidden="true"><span>FLIGHT PATH</span><div class="scroll-track"><i id="scroll-progress"></i></div><b id="section-number">01</b></aside>
+      <main id="main-content">
+        <section id="hero" class="scene-section hero-section" data-scene="hero">
+          <div class="section-shell hero-shell">
+            <p class="eyebrow reveal">A GALACTIC ATLAS / INDEPENDENT TRANSMISSION</p>
+            <h1 class="hero-title reveal">BEYOND<br /><em>THE KNOWN.</em></h1>
+            <p class="hero-copy reveal">A living map of distant suns, forgotten worlds<br class="desktop-break" /> and the forces that move between them.</p>
+            <a class="line-link reveal" href="#transmission"><span>BEGIN TRANSMISSION</span><i>↓</i></a>
+            <div class="hero-coordinates"><span>SECTOR 07 / OUTER RIM</span><span>38° 12′ 04″ / DEEP SPACE</span></div>
+          </div>
+          <div class="hero-side-note">THE GALAXY IS NOT AS FAR AWAY AS IT SEEMS</div>
+        </section>
+        <section id="transmission" class="scene-section crawl-section" data-scene="crawl">
+          <div class="section-shell narrow-shell">
+            <p class="eyebrow">TRANSMISSION 001 / PRIORITY: UNKNOWN</p>
+            <div class="crawl-frame">
+              <p class="crawl-kicker">A long time ago, in a galaxy far, far away...</p>
+              <h2>THE SIGNAL<br />BETWEEN STARS</h2>
+              <p>Across the uncharted dark, old routes are waking. Silent worlds turn beneath unfamiliar suns. Beyond the borders of every known map, a new passage has appeared — and with it, a choice that will echo across the stars.</p>
+              <p>Set your course. The next chapter belongs to those willing to look beyond the horizon.</p>
+            </div>
+            <button class="text-button crawl-skip" type="button">SKIP TRANSMISSION ↗</button>
+          </div>
+        </section>
+        <section id="galaxy" class="scene-section galaxy-section" data-scene="galaxy">
+          <div class="section-shell">
+            <div class="section-heading">
+              <p class="eyebrow">01 / NAVIGATION GRID</p>
+              <h2>THE <em>GALAXY</em></h2>
+              <p>Eight beacons. Countless stories. Select a system to chart a new course.</p>
+            </div>
+            <div class="galaxy-layout">
+              <div class="system-map" aria-hidden="true"><div class="map-orbit orbit-a"></div><div class="map-orbit orbit-b"></div><div class="map-core"></div></div>
+              <div class="system-list" id="system-list" aria-label="Known star systems">
+                <button class="system-button" data-system="corellia"><span>01</span> Corellia <small>INDUSTRIAL WORLD</small></button>
+                <button class="system-button" data-system="tatooine"><span>02</span> Tatooine <small>DESERT PLANET</small></button>
+                <button class="system-button" data-system="hoth"><span>03</span> Hoth <small>OUTER RIM / ICE</small></button>
+                <button class="system-button" data-system="naboo"><span>04</span> Naboo <small>GREEN WORLD</small></button>
+                <button class="system-button" data-system="endor"><span>05</span> Endor <small>FOREST MOON</small></button>
+                <button class="system-button" data-system="coruscant"><span>06</span> Coruscant <small>GALACTIC CAPITAL</small></button>
+                <button class="system-button" data-system="mustafar"><span>07</span> Mustafar <small>VOLCANIC WORLD</small></button>
+                <button class="system-button" data-system="kessel"><span>08</span> Kessel <small>MINING OUTPOST</small></button>
+              </div>
+            </div>
+            <p class="data-caption" id="system-detail" aria-live="polite">SELECT A BEACON TO OPEN ITS NAVIGATION RECORD.</p>
+          </div>
+        </section>
+        <section id="worlds" class="scene-section planets-section" data-scene="planets">
+          <div class="section-shell">
+            <p class="eyebrow">02 / PLANETARY SURVEY</p>
+            <div class="section-heading"><h2>WORLDS<br /><em>UNLIKE OURS.</em></h2><p>Six environments shaped by light, pressure and time.</p></div>
+            <div class="planet-grid">
+              <article class="planet-card planet-sand"><span>01 / ARID</span><h3>Tatooine</h3><p>Two suns. Endless dunes. A horizon that never rests.</p></article>
+              <article class="planet-card planet-ice"><span>02 / FROZEN</span><h3>Hoth</h3><p>A white silence broken only by the wind.</p></article>
+              <article class="planet-card planet-forest"><span>03 / TEMPERATE</span><h3>Endor</h3><p>An ancient canopy hides a world of small wonders.</p></article>
+              <article class="planet-card planet-ocean"><span>04 / OCEANIC</span><h3>Naboo</h3><p>Water, stone and a culture built in balance.</p></article>
+              <article class="planet-card planet-city"><span>05 / URBAN</span><h3>Coruscant</h3><p>A planet-wide city glowing through the night.</p></article>
+              <article class="planet-card planet-lava"><span>06 / VOLCANIC</span><h3>Mustafar</h3><p>Molten rivers carve paths through black rock.</p></article>
+            </div>
+          </div>
+        </section>
+        <section id="factions" class="scene-section factions-section" data-scene="factions">
+          <div class="section-shell">
+            <p class="eyebrow">03 / IDEOLOGIES IN CONFLICT</p>
+            <h2>LIGHT <em>&</em> SHADOW</h2>
+            <p class="section-lead">Power is a question of choice. Every path leaves a trace.</p>
+            <div class="blade-stage" aria-label="Choose an energy blade colour">
+              <button class="blade blade-left" data-blade="blue" aria-label="Blue blade"><i></i><span>DISCIPLINE</span></button>
+              <button class="blade blade-right" data-blade="red" aria-label="Red blade"><i></i><span>AMBITION</span></button>
+            </div>
+            <div class="faction-row">
+              <article><span>01</span><h3>Jedi Order</h3><p>Guardians of balance and knowledge.</p></article>
+              <article><span>02</span><h3>Sith Order</h3><p>Power pursued without restraint.</p></article>
+              <article><span>03</span><h3>Rebel Alliance</h3><p>A coalition refusing imperial rule.</p></article>
+              <article><span>04</span><h3>Galactic Empire</h3><p>Order enforced by central command.</p></article>
+              <article><span>05</span><h3>Mandalorians</h3><p>A scattered people bound by creed.</p></article>
+            </div>
+          </div>
+        </section>
+        <section id="characters" class="scene-section characters-section" data-scene="characters">
+          <div class="section-shell">
+            <p class="eyebrow">04 / PERSONNEL DATABASE</p><h2>THE <em>PEOPLE</em> IN BETWEEN</h2>
+            <div class="character-grid">
+              <article class="character-card"><span>JEDI / 001</span><h3>THE WAYFINDER</h3><p>Seeker of forgotten paths.</p></article>
+              <article class="character-card"><span>SITH / 002</span><h3>THE VEILED ONE</h3><p>Architect of quiet influence.</p></article>
+              <article class="character-card"><span>REBEL / 003</span><h3>THE SIGNAL</h3><p>Voice carried across the void.</p></article>
+              <article class="character-card"><span>IMPERIAL / 004</span><h3>THE STRATEGIST</h3><p>Order drawn in precise lines.</p></article>
+              <article class="character-card"><span>MANDO / 005</span><h3>THE WANDERER</h3><p>Allegiance forged through action.</p></article>
+              <article class="character-card"><span>INDEPENDENT / 006</span><h3>THE CARTOGRAPHER</h3><p>Knows where maps end.</p></article>
+            </div>
+          </div>
+        </section>
+        <section id="archive" class="scene-section timeline-section" data-scene="timeline">
+          <div class="section-shell">
+            <p class="eyebrow">05 / HISTORICAL RECORD</p><h2>AN ERA OF <em>CHANGE</em></h2>
+            <p class="section-lead">A selection of milestones from a much larger history.</p>
+            <div class="timeline-track">
+              <article><span>32 BBY</span><h3>The Phantom Menace</h3><p>Old tensions gather beneath a fragile peace.</p></article>
+              <article><span>22 BBY</span><h3>Attack of the Clones</h3><p>A crisis moves the Republic toward war.</p></article>
+              <article><span>19 BBY</span><h3>Revenge of the Sith</h3><p>An age closes as another begins.</p></article>
+              <article><span>0 BBY</span><h3>A New Hope</h3><p>A small act of courage changes the map.</p></article>
+              <article><span>4 ABY</span><h3>Return of the Jedi</h3><p>The balance of power is tested again.</p></article>
+            </div>
+          </div>
+        </section>
+        <section id="hangar" class="scene-section hangar-section" data-scene="hangar">
+          <div class="section-shell hangar-shell">
+            <p class="eyebrow">06 / FLEET REGISTRY</p><h2>THE <em>HANGAR</em></h2>
+            <p class="section-lead">Original craft designs, built from procedural geometry.</p>
+            <div class="ship-display"><div class="ship-silhouette" aria-hidden="true"><i></i><b></b><span></span></div><div class="ship-copy"><span>FLIGHT CLASS / 07-A</span><h3>WRAITH INTERCEPTOR</h3><p>A compact long-range scout built for deep reconnaissance and rapid course changes.</p><div class="ship-specs"><span>CREW <b>01</b></span><span>DRIVE <b>ION / IX</b></span><span>ROLE <b>SCOUT</b></span></div></div></div>
+          </div>
+        </section>
+        <section id="finale" class="scene-section finale-section" data-scene="finale">
+          <div class="section-shell finale-shell">
+            <p class="eyebrow">END OF TRANSMISSION / BEGIN AGAIN</p><h2>THE NEXT<br /><em>HORIZON.</em></h2>
+            <a class="line-link" href="#hero"><span>RETURN TO THE STARS</span><i>↑</i></a>
+            <footer>
+              <div><span class="footer-mark">GN / 01</span><p>AN INDEPENDENT GALACTIC ATLAS</p></div>
+              <a href="https://github.com/markofornoliak/star_wars" target="_blank" rel="noreferrer">SOURCE / GITHUB ↗</a>
+              <p class="legal">Unofficial fan project. Star Wars and all related names and characters are trademarks of Lucasfilm Ltd. / Disney. This site is not affiliated with or endorsed by them.</p>
+            </footer>
+          </div>
+        </section>
       </main>
     </div>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
