@@ -30,6 +30,7 @@ import Lenis from 'lenis';
 import nebulaFragment from '../shaders/nebula.frag.glsl?raw';
 import nebulaVertex from '../shaders/nebula.vert.glsl?raw';
 import { createGalaxyScene } from '../scenes/galaxy';
+import { createPlanetScene } from '../scenes/planets';
 import { QualityManager } from './quality';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -114,6 +115,7 @@ export function createExperience(): void {
   scene.add(nebula);
 
   const galaxy = createGalaxyScene(scene, camera);
+  const planets = createPlanetScene(scene);
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new Vector2(window.innerWidth, window.innerHeight), 0.7 * quality.bloomScale, 0.55, 0.18);
@@ -155,6 +157,7 @@ export function createExperience(): void {
     composer.setSize(width, height);
     bloom.setSize(width, height);
     galaxy.resize();
+    planets.resize();
   };
   window.addEventListener('resize', resize, { passive: true });
 
@@ -189,6 +192,7 @@ export function createExperience(): void {
     nebulaMaterial.uniforms.uAccent.value.set(accent || '#74caff');
     colourPass.uniforms.uTime.value = elapsed;
     galaxy.update(delta, elapsed);
+    planets.update(delta, elapsed);
     if (quality.sample(delta)) resize();
 
     if (location.search.includes('debug') && frame % 20 === 0) {
@@ -207,6 +211,7 @@ export function createExperience(): void {
     gsap.ticker.remove(lenisTicker);
     window.removeEventListener('resize', resize);
     galaxy.dispose();
+    planets.dispose();
     starGeometry.dispose();
     starMaterial.dispose();
     nebula.geometry.dispose();
