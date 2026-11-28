@@ -97,9 +97,14 @@ for (const system of document.querySelectorAll<HTMLButtonElement>('.system-butto
   });
 }
 
-document.querySelector('.crawl-skip')?.addEventListener('click', () => {
-  document.querySelector('#galaxy')?.scrollIntoView({ behavior: 'smooth' });
-});
+const jumpTo = (target: string): void => {
+  document.body.classList.add('is-jumping');
+  window.setTimeout(() => document.body.classList.remove('is-jumping'), 950);
+  document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+};
+
+document.querySelector('.crawl-skip')?.addEventListener('click', () => jumpTo('#galaxy'));
+document.querySelector('#crawl-replay')?.addEventListener('click', () => jumpTo('#transmission'));
 
 void import('./engine/experience')
   .then(({ createExperience }) => createExperience())
