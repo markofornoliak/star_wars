@@ -111,25 +111,40 @@
               <button class="blade blade-right" data-blade="red" aria-label="Red blade"><i></i><span>AMBITION</span></button>
             </div>
             <div class="faction-row">
-              <article><span>01</span><h3>Jedi Order</h3><p>Guardians of balance and knowledge.</p></article>
-              <article><span>02</span><h3>Sith Order</h3><p>Power pursued without restraint.</p></article>
-              <article><span>03</span><h3>Rebel Alliance</h3><p>A coalition refusing imperial rule.</p></article>
-              <article><span>04</span><h3>Galactic Empire</h3><p>Order enforced by central command.</p></article>
-              <article><span>05</span><h3>Mandalorians</h3><p>A scattered people bound by creed.</p></article>
+              <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M32 9 37 27 55 32 37 37 32 55 27 37 9 32 27 27Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg><span>01 / PATH OF BALANCE</span><h3>Jedi Order</h3><p>Guardians of balance and knowledge.</p></article>
+              <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 55 18 55 46 32 59 9 46 9 18Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 17 42 47M44 17 22 47M20 32H44" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg><span>02 / PATH OF POWER</span><h3>Sith Order</h3><p>Power pursued without restraint.</p></article>
+              <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 42 29 10 34 29 56 23 37 54 31 37Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 53H53M18 46H46" stroke="currentColor" stroke-width="1.5"/></svg><span>03 / NETWORK OF RESISTANCE</span><h3>Rebel Alliance</h3><p>A coalition refusing imperial rule.</p></article>
+              <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 10H49V54H15Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M24 19H40V45H24ZM10 27H15M49 27H54M10 37H15M49 37H54" fill="none" stroke="currentColor" stroke-width="2"/><path d="M27 25H37V39H27Z" fill="currentColor"/></svg><span>04 / CENTRAL AUTHORITY</span><h3>Galactic Empire</h3><p>Order enforced by central command.</p></article>
+              <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 53 17 49 43 32 58 15 43 11 17Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 22 32 15 44 22 41 39 32 48 23 39Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 30H41M32 22V42" stroke="currentColor" stroke-width="1.5"/></svg><span>05 / CLANS AND CREED</span><h3>Mandalorians</h3><p>A scattered people bound by creed.</p></article>
             </div>
           </div>
         </section>
         <section id="characters" class="scene-section characters-section" data-scene="characters">
           <div class="section-shell">
             <p class="eyebrow">04 / PERSONNEL DATABASE</p><h2>THE <em>PEOPLE</em> IN BETWEEN</h2>
-            <div class="character-grid">
-              <article class="character-card"><span>JEDI / 001</span><h3>THE WAYFINDER</h3><p>Seeker of forgotten paths.</p></article>
-              <article class="character-card"><span>SITH / 002</span><h3>THE VEILED ONE</h3><p>Architect of quiet influence.</p></article>
-              <article class="character-card"><span>REBEL / 003</span><h3>THE SIGNAL</h3><p>Voice carried across the void.</p></article>
-              <article class="character-card"><span>IMPERIAL / 004</span><h3>THE STRATEGIST</h3><p>Order drawn in precise lines.</p></article>
-              <article class="character-card"><span>MANDO / 005</span><h3>THE WANDERER</h3><p>Allegiance forged through action.</p></article>
-              <article class="character-card"><span>INDEPENDENT / 006</span><h3>THE CARTOGRAPHER</h3><p>Knows where maps end.</p></article>
+            <div class="character-tools">
+              <div class="character-filters" role="group" aria-label="Filter personnel by affiliation">
+                <button class="filter-chip is-active" data-filter="all" type="button" aria-pressed="true">ALL</button>
+                <button class="filter-chip" data-filter="jedi" type="button" aria-pressed="false">JEDI</button>
+                <button class="filter-chip" data-filter="sith" type="button" aria-pressed="false">SITH</button>
+                <button class="filter-chip" data-filter="rebel" type="button" aria-pressed="false">REBEL</button>
+                <button class="filter-chip" data-filter="empire" type="button" aria-pressed="false">EMPIRE</button>
+                <button class="filter-chip" data-filter="mandalorian" type="button" aria-pressed="false">CLANS</button>
+                <button class="filter-chip" data-filter="independent" type="button" aria-pressed="false">OTHER</button>
+              </div>
+              <label class="sr-only" for="character-search">Search personnel</label>
+              <input id="character-search" class="character-search" type="search" placeholder="SEARCH DATABASE / NAME OR ROLE" autocomplete="off" />
             </div>
+            <div class="character-grid" id="character-grid" aria-live="polite"></div>
+            <p class="data-caption" id="character-count" aria-live="polite">08 RECORDS / ALL AFFILIATIONS</p>
+            <dialog class="character-dialog" id="character-dialog" aria-labelledby="dialog-name">
+              <form method="dialog"><button class="dialog-close" aria-label="Close personnel record">×</button></form>
+              <p class="eyebrow" id="dialog-affiliation">PERSONNEL RECORD</p>
+              <h3 id="dialog-name">THE WAYFINDER</h3>
+              <p id="dialog-role" class="dialog-role"></p>
+              <p id="dialog-bio"></p>
+              <div class="dialog-meta"><span>ARCHIVE STATUS</span><b>UNCLASSIFIED / ORIGINAL PROFILE</b></div>
+            </dialog>
           </div>
         </section>
         <section id="archive" class="scene-section timeline-section" data-scene="timeline">

@@ -3,6 +3,8 @@ import '@fontsource/manrope/latin-500.css';
 import '@fontsource/manrope/latin-600.css';
 import '@fontsource/unbounded/latin-500.css';
 import './styles/main.css';
+import { CHARACTERS } from './data/characters';
+
 
 const root = document.documentElement;
 const colourControl = document.querySelector<HTMLSelectElement>('#blade-colour');
@@ -50,6 +52,75 @@ if (colourControl) {
   setAccent(colourControl.value);
   colourControl.addEventListener('change', () => setAccent(colourControl.value));
 }
+
+
+const characterGrid = document.querySelector<HTMLElement>('#character-grid');
+const characterSearch = document.querySelector<HTMLInputElement>('#character-search');
+const characterCount = document.querySelector<HTMLElement>('#character-count');
+const characterDialog = document.querySelector<HTMLDialogElement>('#character-dialog');
+const dialogAffiliation = document.querySelector<HTMLElement>('#dialog-affiliation');
+const dialogName = document.querySelector<HTMLElement>('#dialog-name');
+const dialogRole = document.querySelector<HTMLElement>('#dialog-role');
+const dialogBio = document.querySelector<HTMLElement>('#dialog-bio');
+let activeCharacterFilter = 'all';
+let lastCharacterTrigger: HTMLElement | null = null;
+
+function renderCharacters(): void {
+  if (!characterGrid) return;
+  const query = characterSearch?.value.trim().toLowerCase() ?? '';
+  const matches = CHARACTERS.filter((character) => {
+    const matchesFilter = activeCharacterFilter === 'all' || character.faction === activeCharacterFilter;
+    const haystack = `${character.name} ${character.role} ${character.faction} ${character.bio}`.toLowerCase();
+    return matchesFilter && haystack.includes(query);
+  });
+  characterGrid.replaceChildren();
+  matches.forEach((character) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'character-card';
+    card.dataset.character = character.id;
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.innerHTML = `<span class="character-silhouette" aria-hidden="true"></span><span>${character.factionLabel} / ${character.code}</span><h3>${character.name}</h3><p>${character.tagline}</p>`;
+    card.addEventListener('click', () => {
+      if (!characterDialog || !dialogName || !dialogAffiliation || !dialogRole || !dialogBio) return;
+      lastCharacterTrigger = card;
+      dialogAffiliation.textContent = `PERSONNEL RECORD / ${character.factionLabel}`;
+      dialogName.textContent = character.name;
+      dialogRole.textContent = character.role;
+      dialogBio.textContent = character.bio;
+      characterDialog.showModal();
+    });
+    if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      card.addEventListener('pointermove', (event: PointerEvent) => {
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    }
+    characterGrid.append(card);
+  });
+  if (characterCount) characterCount.textContent = `${String(matches.length).padStart(2, '0')} RECORDS / ${activeCharacterFilter.toUpperCase()} AFFILIATION`;
+}
+renderCharacters();
+
+document.querySelectorAll<HTMLButtonElement>('.filter-chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    activeCharacterFilter = chip.dataset.filter ?? 'all';
+    document.querySelectorAll('.filter-chip').forEach((item) => {
+      const active = item === chip;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    renderCharacters();
+  });
+});
+characterSearch?.addEventListener('input', renderCharacters);
+characterDialog?.addEventListener('close', () => {
+  lastCharacterTrigger?.focus();
+  lastCharacterTrigger = null;
+});
 
 window.addEventListener('scroll', updateScrollUI, { passive: true });
 window.addEventListener('resize', updateScrollUI);
