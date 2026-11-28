@@ -151,20 +151,42 @@
           <div class="section-shell">
             <p class="eyebrow">05 / HISTORICAL RECORD</p><h2>AN ERA OF <em>CHANGE</em></h2>
             <p class="section-lead">A selection of milestones from a much larger history.</p>
-            <div class="timeline-track">
-              <article><span>32 BBY</span><h3>The Phantom Menace</h3><p>Old tensions gather beneath a fragile peace.</p></article>
-              <article><span>22 BBY</span><h3>Attack of the Clones</h3><p>A crisis moves the Republic toward war.</p></article>
-              <article><span>19 BBY</span><h3>Revenge of the Sith</h3><p>An age closes as another begins.</p></article>
-              <article><span>0 BBY</span><h3>A New Hope</h3><p>A small act of courage changes the map.</p></article>
-              <article><span>4 ABY</span><h3>Return of the Jedi</h3><p>The balance of power is tested again.</p></article>
+            <div class="timeline-controls">
+              <span class="data-caption">RELEASE CHRONOLOGY / NINE EPISODES + SELECTED SERIES</span>
+              <div><button id="timeline-prev" class="timeline-arrow" type="button" aria-label="Previous timeline entry">←</button><button id="timeline-next" class="timeline-arrow" type="button" aria-label="Next timeline entry">→</button></div>
             </div>
+            <div class="timeline-viewport" id="timeline-viewport">
+              <div class="timeline-track" id="timeline-track" aria-label="Star Wars films and series by release year"></div>
+            </div>
+            <p class="timeline-hint">DRAG / SCROLL TO EXPLORE · USE ← → WHEN A RECORD IS FOCUSED</p>
           </div>
         </section>
         <section id="hangar" class="scene-section hangar-section" data-scene="hangar">
           <div class="section-shell hangar-shell">
             <p class="eyebrow">06 / FLEET REGISTRY</p><h2>THE <em>HANGAR</em></h2>
             <p class="section-lead">Original craft designs, built from procedural geometry.</p>
-            <div class="ship-display"><div class="ship-silhouette" aria-hidden="true"><i></i><b></b><span></span></div><div class="ship-copy"><span>FLIGHT CLASS / 07-A</span><h3>WRAITH INTERCEPTOR</h3><p>A compact long-range scout built for deep reconnaissance and rapid course changes.</p><div class="ship-specs"><span>CREW <b>01</b></span><span>DRIVE <b>ION / IX</b></span><span>ROLE <b>SCOUT</b></span></div></div></div>
+            <div class="ship-display">
+              <div class="ship-stage">
+                <div class="ship-viewport" id="ship-viewport" role="img" aria-label="Interactive procedural spacecraft model. Drag to rotate and use the wheel to zoom."></div>
+                <span class="ship-axis">X / Y / Z · ORBIT VIEW</span>
+                <button class="ship-hotspot hotspot-drive" data-hotspot="drive" type="button">01 / DRIVE</button>
+                <button class="ship-hotspot hotspot-frame" data-hotspot="frame" type="button">02 / FRAME</button>
+                <button class="ship-hotspot hotspot-cockpit" data-hotspot="cockpit" type="button">03 / COCKPIT</button>
+              </div>
+              <div class="ship-copy">
+                <span id="ship-class">FLIGHT CLASS / 07-A</span>
+                <h3 id="ship-name">WRAITH INTERCEPTOR</h3>
+                <p id="ship-description">A compact long-range scout built for deep reconnaissance and rapid course changes.</p>
+                <div class="ship-specs" id="ship-specs"><span>CREW <b>01</b></span><span>DRIVE <b>ION / IX</b></span><span>ROLE <b>SCOUT</b></span></div>
+                <div class="ship-selector" role="group" aria-label="Select spacecraft">
+                  <button class="ship-choice is-active" data-ship="wraith" type="button" aria-pressed="true">01 / WRAITH</button>
+                  <button class="ship-choice" data-ship="courier" type="button" aria-pressed="false">02 / COURIER</button>
+                  <button class="ship-choice" data-ship="interceptor" type="button" aria-pressed="false">03 / INTERCEPTOR</button>
+                  <button class="ship-choice" data-ship="bastion" type="button" aria-pressed="false">04 / BASTION</button>
+                </div>
+                <p class="ship-annotation" id="ship-annotation" aria-live="polite">SELECT A HOTSPOT TO INSPECT THE CRAFT.</p>
+              </div>
+            </div>
           </div>
         </section>
         <section id="finale" class="scene-section finale-section" data-scene="finale">

@@ -4,7 +4,7 @@ import '@fontsource/manrope/latin-600.css';
 import '@fontsource/unbounded/latin-500.css';
 import './styles/main.css';
 import { CHARACTERS } from './data/characters';
-
+import { TIMELINE } from './data/timeline';
 
 const root = document.documentElement;
 const colourControl = document.querySelector<HTMLSelectElement>('#blade-colour');
@@ -34,26 +34,65 @@ function setAccent(value: string): void {
   const colour = accentColours[value] ?? accentColours.blue;
   root.style.setProperty('--accent', colour);
   root.dataset.accent = value;
-  try {
-    localStorage.setItem('navigator-accent', value);
-  } catch {
-    // Storage is optional; the in-memory setting remains active.
-  }
+  try { localStorage.setItem('navigator-accent', value); } catch { /* Optional storage. */ }
 }
 
 if (colourControl) {
   let saved = 'blue';
-  try {
-    saved = localStorage.getItem('navigator-accent') ?? 'blue';
-  } catch {
-    // Use the default when storage is disabled.
-  }
+  try { saved = localStorage.getItem('navigator-accent') ?? 'blue'; } catch { /* Default remains active. */ }
   colourControl.value = Object.hasOwn(accentColours, saved) ? saved : 'blue';
   setAccent(colourControl.value);
   colourControl.addEventListener('change', () => setAccent(colourControl.value));
 }
 
+const preloader = document.querySelector<HTMLElement>('#preloader');
+const startButton = document.querySelector<HTMLButtonElement>('#jump-start');
+const count = document.querySelector<HTMLElement>('#load-count');
+let loadValue = 0;
+const loadingTimer = window.setInterval(() => {
+  loadValue = Math.min(100, loadValue + 8);
+  if (count) count.textContent = String(loadValue).padStart(2, '0');
+  if (loadValue === 100) window.clearInterval(loadingTimer);
+}, 35);
+startButton?.addEventListener('click', () => {
+  preloader?.classList.add('is-dismissed');
+  window.setTimeout(() => preloader?.remove(), 900);
+});
 
+const audioToggle = document.querySelector<HTMLButtonElement>('#audio-toggle');
+audioToggle?.addEventListener('click', () => {
+  const isOn = audioToggle.getAttribute('aria-pressed') === 'true';
+  audioToggle.setAttribute('aria-pressed', String(!isOn));
+  audioToggle.textContent = isOn ? 'AUDIO OFF' : 'AUDIO READY';
+});
+
+document.querySelectorAll<HTMLButtonElement>('.blade').forEach((blade) => {
+  blade.addEventListener('click', () => {
+    const colour = blade.dataset.blade ?? 'blue';
+    if (colourControl) { colourControl.value = colour; setAccent(colour); }
+    blade.classList.toggle('is-lit');
+  });
+});
+
+for (const system of document.querySelectorAll<HTMLButtonElement>('.system-button')) {
+  system.addEventListener('click', () => {
+    document.querySelectorAll('.system-button').forEach((item) => item.classList.remove('is-selected'));
+    system.classList.add('is-selected');
+    const detail = document.querySelector<HTMLElement>('#system-detail');
+    if (detail) detail.textContent = `BEACON LOCKED // ${system.textContent?.trim().replace(/\s+/g, ' ')} // COURSE PLOTTED.`;
+  });
+}
+
+const jumpTo = (target: string): void => {
+  document.body.classList.add('is-jumping');
+  window.setTimeout(() => document.body.classList.remove('is-jumping'), 950);
+  document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+};
+document.querySelector('.crawl-skip')?.addEventListener('click', () => jumpTo('#galaxy'));
+document.querySelector('#crawl-replay')?.addEventListener('click', () => jumpTo('#transmission'));
+
+let activeCharacterFilter = 'all';
+let lastCharacterTrigger: HTMLElement | null = null;
 const characterGrid = document.querySelector<HTMLElement>('#character-grid');
 const characterSearch = document.querySelector<HTMLInputElement>('#character-search');
 const characterCount = document.querySelector<HTMLElement>('#character-count');
@@ -62,8 +101,6 @@ const dialogAffiliation = document.querySelector<HTMLElement>('#dialog-affiliati
 const dialogName = document.querySelector<HTMLElement>('#dialog-name');
 const dialogRole = document.querySelector<HTMLElement>('#dialog-role');
 const dialogBio = document.querySelector<HTMLElement>('#dialog-bio');
-let activeCharacterFilter = 'all';
-let lastCharacterTrigger: HTMLElement | null = null;
 
 function renderCharacters(): void {
   if (!characterGrid) return;
@@ -78,7 +115,6 @@ function renderCharacters(): void {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'character-card';
-    card.dataset.character = character.id;
     card.setAttribute('aria-haspopup', 'dialog');
     card.innerHTML = `<span class="character-silhouette" aria-hidden="true"></span><span>${character.factionLabel} / ${character.code}</span><h3>${character.name}</h3><p>${character.tagline}</p>`;
     card.addEventListener('click', () => {
@@ -122,60 +158,69 @@ characterDialog?.addEventListener('close', () => {
   lastCharacterTrigger = null;
 });
 
-window.addEventListener('scroll', updateScrollUI, { passive: true });
-window.addEventListener('resize', updateScrollUI);
-updateScrollUI();
-
-const preloader = document.querySelector<HTMLElement>('#preloader');
-const startButton = document.querySelector<HTMLButtonElement>('#jump-start');
-const count = document.querySelector<HTMLElement>('#load-count');
-let loadValue = 0;
-const loadingTimer = window.setInterval(() => {
-  loadValue = Math.min(100, loadValue + 8);
-  if (count) count.textContent = String(loadValue).padStart(2, '0');
-  if (loadValue === 100) window.clearInterval(loadingTimer);
-}, 35);
-
-startButton?.addEventListener('click', () => {
-  preloader?.classList.add('is-dismissed');
-  window.setTimeout(() => preloader?.remove(), 900);
-});
-
-const audioToggle = document.querySelector<HTMLButtonElement>('#audio-toggle');
-audioToggle?.addEventListener('click', () => {
-  const isOn = audioToggle.getAttribute('aria-pressed') === 'true';
-  audioToggle.setAttribute('aria-pressed', String(!isOn));
-  audioToggle.textContent = isOn ? 'AUDIO OFF' : 'AUDIO READY';
-});
-
-document.querySelectorAll<HTMLButtonElement>('.blade').forEach((blade) => {
-  blade.addEventListener('click', () => {
-    const colour = blade.dataset.blade ?? 'blue';
-    if (colourControl) {
-      colourControl.value = colour;
-      setAccent(colour);
-    }
-    blade.classList.toggle('is-lit');
-  });
-});
-
-for (const system of document.querySelectorAll<HTMLButtonElement>('.system-button')) {
-  system.addEventListener('click', () => {
-    document.querySelectorAll('.system-button').forEach((item) => item.classList.remove('is-selected'));
-    system.classList.add('is-selected');
-    const detail = document.querySelector<HTMLElement>('#system-detail');
-    if (detail) detail.textContent = `BEACON LOCKED // ${system.textContent?.trim().replace(/\s+/g, ' ')} // COURSE PLOTTED.`;
+function renderTimeline(): void {
+  const track = document.querySelector<HTMLElement>('#timeline-track');
+  if (!track) return;
+  track.replaceChildren();
+  TIMELINE.forEach((record, index) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'timeline-card';
+    card.setAttribute('aria-label', `${record.category}, ${record.year}: ${record.title}`);
+    card.innerHTML = `<span class="timeline-category">${record.category}${record.episode ? ` / ${record.episode}` : ''}</span><span class="timeline-year">${record.year}</span><h3>${record.title}</h3><p>${record.description}</p>`;
+    card.addEventListener('keydown', (event: KeyboardEvent) => {
+      const next = event.key === 'ArrowRight' ? index + 1 : event.key === 'ArrowLeft' ? index - 1 : -1;
+      if (next >= 0 && next < TIMELINE.length) {
+        event.preventDefault();
+        track.querySelectorAll<HTMLButtonElement>('.timeline-card')[next]?.focus();
+      }
+    });
+    track.append(card);
   });
 }
+renderTimeline();
+const timelineViewport = document.querySelector<HTMLElement>('#timeline-viewport');
+document.querySelector('#timeline-prev')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: -320, behavior: 'smooth' }));
+document.querySelector('#timeline-next')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: 320, behavior: 'smooth' }));
 
-const jumpTo = (target: string): void => {
-  document.body.classList.add('is-jumping');
-  window.setTimeout(() => document.body.classList.remove('is-jumping'), 950);
-  document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
-};
-
-document.querySelector('.crawl-skip')?.addEventListener('click', () => jumpTo('#galaxy'));
-document.querySelector('#crawl-replay')?.addEventListener('click', () => jumpTo('#transmission'));
+const timelineMedia = window.matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)');
+let timelineAnimation: { kill: () => void } | null = null;
+let timelineRefreshTimer = 0;
+async function setupTimelinePin(): Promise<void> {
+  const { gsap } = await import('gsap');
+  const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+  gsap.registerPlugin(ScrollTrigger);
+  const section = document.querySelector<HTMLElement>('#archive');
+  const track = document.querySelector<HTMLElement>('#timeline-track');
+  if (!section || !track || !timelineMedia.matches) return;
+  const width = Math.max(0, track.scrollWidth - window.innerWidth + 180);
+  if (width < 160) return;
+  timelineAnimation = gsap.to(track, {
+    x: -width,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: section,
+      start: 'top top',
+      end: () => `+=${Math.max(700, track.scrollWidth - window.innerWidth + 260)}`,
+      scrub: 0.8,
+      pin: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  });
+}
+void setupTimelinePin();
+timelineMedia.addEventListener('change', () => {
+  timelineAnimation?.kill();
+  timelineAnimation = null;
+  void setupTimelinePin();
+});
+window.addEventListener('load', () => {
+  timelineRefreshTimer = window.setTimeout(() => {
+    const { ScrollTrigger } = window as Window & { ScrollTrigger?: { refresh: () => void } };
+    ScrollTrigger?.refresh();
+  }, 400);
+}, { once: true });
 
 void import('./engine/experience')
   .then(({ createExperience }) => createExperience())
@@ -183,3 +228,7 @@ void import('./engine/experience')
     console.warn('3D navigation is unavailable; the accessible content remains active.', error);
     root.classList.add('is-lite');
   });
+
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+window.addEventListener('resize', updateScrollUI);
+updateScrollUI();

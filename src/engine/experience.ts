@@ -31,6 +31,7 @@ import nebulaFragment from '../shaders/nebula.frag.glsl?raw';
 import nebulaVertex from '../shaders/nebula.vert.glsl?raw';
 import { createGalaxyScene } from '../scenes/galaxy';
 import { createPlanetScene } from '../scenes/planets';
+import { createHangarScene } from '../scenes/hangar';
 import { QualityManager } from './quality';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -116,6 +117,7 @@ export function createExperience(): void {
 
   const galaxy = createGalaxyScene(scene, camera);
   const planets = createPlanetScene(scene);
+  const hangar = createHangarScene(scene, camera, renderer);
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new Vector2(window.innerWidth, window.innerHeight), 0.7 * quality.bloomScale, 0.55, 0.18);
@@ -158,6 +160,7 @@ export function createExperience(): void {
     bloom.setSize(width, height);
     galaxy.resize();
     planets.resize();
+    hangar.resize();
   };
   window.addEventListener('resize', resize, { passive: true });
 
@@ -178,11 +181,11 @@ export function createExperience(): void {
     elapsed += delta;
     frame += 1;
 
-    if (!motionQuery.matches && !galaxy.isFlying) {
+    if (!hangar.isActive && !motionQuery.matches && !galaxy.isFlying) {
       const point = route.getPointAt(scrollProgress);
       camera.position.lerp(point, 1 - Math.exp(-delta * 2.4));
       camera.lookAt(0, 0, camera.position.z - 10);
-    } else if (galaxy.isFlying) {
+    } else if (galaxy.isFlying && !hangar.isActive) {
       camera.lookAt(galaxy.cameraTarget);
     }
     stars.rotation.y += delta * 0.003;
@@ -193,6 +196,7 @@ export function createExperience(): void {
     colourPass.uniforms.uTime.value = elapsed;
     galaxy.update(delta, elapsed);
     planets.update(delta, elapsed);
+    hangar.update(delta);
     if (quality.sample(delta)) resize();
 
     if (location.search.includes('debug') && frame % 20 === 0) {
@@ -212,6 +216,7 @@ export function createExperience(): void {
     window.removeEventListener('resize', resize);
     galaxy.dispose();
     planets.dispose();
+    hangar.dispose();
     starGeometry.dispose();
     starMaterial.dispose();
     nebula.geometry.dispose();
