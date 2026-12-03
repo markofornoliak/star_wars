@@ -26,6 +26,7 @@ function updateScrollUI(): void {
     return section.getBoundingClientRect().top <= window.innerHeight * 0.45 ? index + 1 : found;
   }, 1);
   if (sectionNumber) sectionNumber.textContent = String(current).padStart(2, '0');
+  document.querySelectorAll<HTMLAnchorElement>('.main-nav a').forEach(a=>{if(a.hash==='#'+sections[current-1]?.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
 }
 
 const qualityControl = document.querySelector<HTMLSelectElement>('#quality-select');
@@ -101,6 +102,7 @@ document.querySelectorAll<HTMLButtonElement>('.blade').forEach((blade) => {
   blade.addEventListener('click', () => {
     blade.classList.toggle('is-lit');
     blade.setAttribute('aria-pressed',String(blade.classList.contains('is-lit')));
+    const state=blade.querySelector('.blade-state');if(state)state.textContent=blade.classList.contains('is-lit')?'ACTIVE':'STANDBY';
     audio.setBlade(blade.classList.contains('is-lit'));
   });
 });

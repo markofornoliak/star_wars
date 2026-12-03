@@ -203,3 +203,48 @@ p,li{color:var(--ink);font-size:16px;line-height:1.6;text-wrap:pretty}p{max-widt
 .credits summary{border-bottom:1px solid var(--line);width:fit-content}
 @media(min-width:1001px){.terminal-heading h2{font-size:clamp(38px,3.8vw,56px)}.system-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.system-button{grid-template-columns:24px minmax(0,1fr);min-height:58px}.system-button strong{font-size:16px}.system-button small{font-size:12px;overflow-wrap:anywhere}.galaxy-section .terminal-data{align-self:center}.timeline-card{flex-basis:calc((100% - 48px)/3)}}
 @media(max-width:650px){.galactic-chart,.blueprint-screen{aspect-ratio:1.28}.system-record{order:-2;padding:12px 0 8px;border-top:0;border-bottom:1px solid var(--line)}.system-button strong{font-size:16px}.system-button small{letter-spacing:0}.blade-stage{min-height:262px;padding:36px 10px 12px}.blade i{height:154px}.blade{font-size:12px;letter-spacing:0;gap:36px}.blade-figure figcaption{letter-spacing:0;gap:4px}.faction-card{grid-template-columns:44px minmax(0,1fr);padding:10px 0}.faction-card svg{width:40px;height:40px}.faction-card h3{font-size:21px}.character-card{grid-template-columns:58px minmax(0,1fr);padding:10px 0}.character-card .character-silhouette{width:58px;height:74px}.character-card h3{font-size:18px}.character-dialog{padding:20px}.timeline-card{flex-basis:100%;min-height:240px;padding:16px 14px;gap:10px}.timeline-card.is-active{padding-top:14px}.timeline-card h3{font-size:26px}.timeline-track{gap:12px}.ship-choice{font-size:13px}.finale-footer{min-height:calc(100svh - var(--header) - 40px);gap:18px}}
+
+/* Full-site visual review 04. Final spatial and information hierarchy pass. */
+.scene-section:not(.hero-section):not(.planets-section){min-height:calc(100svh - var(--header));padding-top:40px;padding-bottom:44px}
+.main-nav a[aria-current=location]{color:var(--ink);box-shadow:inset 0 -1px var(--hud)}
+.chart-beacon::after{content:attr(data-label);position:absolute;top:calc(50% + 17px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:1px 5px;background:var(--space);color:var(--muted);font:400 12px/1.3 var(--mono);letter-spacing:.025em;pointer-events:none}
+.chart-beacon.is-selected::after{color:var(--ink)}
+.galactic-chart{aspect-ratio:1.75}
+.galaxy-section .terminal-data{align-self:start;padding-top:12px}
+.system-button{padding-left:8px;box-shadow:inset 2px 0 transparent}
+.system-button.is-selected{padding-left:8px}
+.blade-figure figcaption span:last-child{color:var(--muted)}
+.blade{position:relative;gap:40px;padding-bottom:20px}
+.blade-state{position:absolute;bottom:0;left:0;right:0;font:400 12px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.blade[aria-pressed=true] .blade-state{color:var(--ink)}
+.blade-right i::after{width:15px;left:-6px;background:repeating-linear-gradient(0deg,#080b11 0 5px,#526879 5px 7px)}
+.blade-right i::before{width:23px;left:-10px;height:7px}
+.blade-stage::before{opacity:1}
+.faction-row .faction-card:last-child{border-bottom:0}
+#character-count{margin:0 0 12px;color:var(--hud)}
+.character-card{padding:9px 0}
+.character-card h3{line-height:1.15}
+.character-card:focus-visible{outline-offset:0}
+.character-tools{margin-bottom:20px}
+.personnel-heading{margin-bottom:16px}
+.character-dialog .dialog-role{font-size:17px}
+.timeline-card{min-height:260px;gap:14px;border-bottom:1px solid var(--line)}
+.timeline-card.is-active .timeline-year{color:var(--hud)}
+.timeline-card.is-active{box-shadow:inset 2px 0 var(--hud)}
+.timeline-year{font-size:clamp(50px,6.3vw,90px)}
+.timeline-hint{margin-top:-4px;color:var(--muted)}
+.timeline-controls{gap:16px}
+.blueprint-screen{aspect-ratio:1.62}
+.blueprint-body .blueprint-feature:not(.is-highlighted){opacity:.8}
+.blueprint-body .blueprint-feature.is-highlighted{opacity:1}
+.ship-specs{padding:16px 0;gap:12px}
+.ship-selector{margin-top:8px}
+.ship-annotation{min-height:48px;color:var(--ink)}
+.hotspot-list{margin-top:10px}
+.finale-footer{align-content:start;padding-top:64px;min-height:calc(100svh - var(--header) - 48px)}
+.finale-footer h2{max-width:14ch}
+.credits summary{width:fit-content;gap:10px}
+.credits summary::after{content:'+';color:var(--hud)}
+.credits[open] summary::after{content:'−'}
+@media(min-width:1001px){.faction-layout{align-items:center}.faction-card{padding:10px 0}.character-grid{column-gap:32px}.timeline-section{align-items:center}.blueprint-screen{aspect-ratio:1.7}}
+@media(max-width:650px){.scene-section:not(.hero-section):not(.planets-section){padding:24px var(--gutter) 32px}.galactic-chart,.blueprint-screen{aspect-ratio:1.45}.chart-beacon::after{display:none}.galaxy-section .terminal-data{padding-top:0}.system-button{padding-left:4px}.system-button.is-selected{padding-left:4px}.system-button small{font-size:12px;line-height:1.15}.blade{padding-bottom:18px;gap:33px}.blade-state{font-size:12px;letter-spacing:0}.blade i{height:142px}.blade-stage{min-height:246px}.faction-card{padding:9px 0}.character-search{order:-1}.character-tools{margin-bottom:12px}.character-card{padding:8px 0}.character-card h3{font-size:18px}.timeline-section{align-items:start}.timeline-card{min-height:240px;padding:16px 14px;gap:12px}.timeline-card.is-active{padding-top:14px}.timeline-year{font-size:64px}.timeline-hint{letter-spacing:.035em}.blueprint-screen .dimension-label{display:none}.blueprint-screen .feature-label{font-size:24px}.blueprint-screen .feature-number{r:19}.ship-annotation{font-size:13px}.finale-footer{padding-top:36px;gap:18px}.finale-footer h2{max-width:12ch}}

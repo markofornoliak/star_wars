@@ -39,15 +39,11 @@ export function createCanvasFallback(): FallbackController {
   function draw(): void {
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const wash = drawingContext.createRadialGradient(width * 0.72, height * 0.22, 0, width * 0.72, height * 0.22, Math.max(width, height) * 0.85);
-    wash.addColorStop(0, '#10213a');
-    wash.addColorStop(0.52, '#091321');
-    wash.addColorStop(1, '#05070c');
-    drawingContext.fillStyle = wash;
+    drawingContext.fillStyle = '#05060a';
     drawingContext.fillRect(0, 0, width, height);
     for (const star of stars) {
       drawingContext.globalAlpha = star.alpha;
-      drawingContext.fillStyle = '#d7eaff';
+      drawingContext.fillStyle = '#b8c8d8';
       drawingContext.beginPath();
       drawingContext.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
       drawingContext.fill();

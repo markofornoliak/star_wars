@@ -4,7 +4,7 @@ import {join} from 'node:path';
 test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  test.skip(info.project.name==='webgl-disabled');
  test.setTimeout(120000);
- const output=join('docs','screens','redesign','full-03',info.project.name);
+ const output=join('docs','screens','redesign','full-04',info.project.name);
  await mkdir(output,{recursive:true});
  const errors:string[]=[];const outside:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -37,8 +37,11 @@ test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  await page.locator('#planet-info').scrollIntoViewIfNeeded();
  await page.mouse.move(1,1);
  await page.screenshot({path:join(output,'06-worlds-record.png')});
+ await page.locator('#worlds').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
  await page.locator('[data-planet=hoth]').click();
  await expect(page.locator('html')).toHaveAttribute('data-jump-count','1');
+ await expect(page.locator('#orbit-jump')).toHaveAttribute('data-active','true',{timeout:4000});
+ await page.screenshot({path:join(output,'07a-worlds-jump.png')});
  await expect(page.locator('#planet-name')).toHaveText('Hoth');
  await planet.scrollIntoViewIfNeeded();
  await page.waitForTimeout(1200);
@@ -47,10 +50,10 @@ test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  for(const id of ['galaxy','factions','archive','hangar']){
   await page.locator('#'+id).evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
   await page.mouse.move(1,1);await page.screenshot({path:join(output,id+'.png')});
-  if(id==='galaxy'){await page.locator('[data-system=tatooine]').click();await page.locator('#galaxy').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:join(output,'galaxy-record.png')});}
-  if(id==='factions'){await page.locator('#tab-personnel').click();await page.locator('#factions').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:join(output,'personnel.png')});await page.locator('#character-grid').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'personnel-records.png')});await page.locator('#character-search').fill('cartographer');await page.locator('.character-card').click();await page.screenshot({path:join(output,'personnel-dialog.png')});await page.locator('.dialog-close').click();}
+  if(id==='galaxy'){await page.locator('[data-system=tatooine]').click();await page.locator('#galaxy').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:join(output,'galaxy-record.png')});await page.locator('#system-list').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'galaxy-index.png')});}
+  if(id==='factions'){await page.locator('.faction-row').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'factions-index.png')});await page.locator('#tab-personnel').click();await page.locator('#factions').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:join(output,'personnel.png')});await page.locator('#character-grid').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'personnel-records.png')});await page.locator('#character-search').fill('cartographer');await page.locator('.character-card').click();await page.screenshot({path:join(output,'personnel-dialog.png')});await page.locator('.dialog-close').click();}
   if(id==='archive'){await page.locator('#timeline-next').click();await page.waitForTimeout(500);await page.screenshot({path:join(output,'archive-active.png')});}
-  if(id==='hangar'){await page.locator('[data-ship=courier]').click();await page.locator('#hangar').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:join(output,'fleet-falcon.png')});await page.locator('[data-hotspot=drive]').click();await page.screenshot({path:join(output,'fleet-hotspot.png')});await page.locator('#finale').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:join(output,'finale.png')});}
+  if(id==='hangar'){await page.locator('[data-ship=courier]').click();await page.locator('#hangar').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:join(output,'fleet-falcon.png')});await page.locator('[data-hotspot=drive]').click();await page.screenshot({path:join(output,'fleet-hotspot.png')});await page.locator('#ship-annotation').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'fleet-record.png')});await page.locator('#finale').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:join(output,'finale.png')});await page.locator('.credits summary').click();await page.locator('.credits').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'credits.png')});}
  }
  expect(outside).toEqual([]);expect(errors).toEqual([]);
  await writeFile(join(output,'renderer.json'),JSON.stringify({renderer,viewport:page.viewportSize(),revision:process.env.GITHUB_SHA},null,2));
