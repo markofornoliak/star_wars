@@ -34,3 +34,27 @@ jobs:
           name: regression-screens
           path: docs/screens/
           if-no-files-found: warn
+
+  archive-review-evidence:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Save before and four actual WebGL passes to a candidate tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/old" docs/screens/before docs/screens/redesign
+          gh run download 47097211844 --name section-screenshots --dir "$RUNNER_TEMP/old"
+          cp -R "$RUNNER_TEMP/old/audit/desktop" "$RUNNER_TEMP/old/audit/mobile" docs/screens/before/
+          for run in 47104252808 47104924244 47105634960 47106407467; do
+            gh run download "$run" --name vertical-slice --dir docs/screens/redesign
+          done
+          git add -f docs/screens/before docs/screens/redesign
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          TREE="$(git write-tree)"
+          SNAPSHOT="$(git commit-tree "$TREE" -p "$GITHUB_SHA" -m 'Archive genuine WebGL redesign review captures')"
+          git push origin "$SNAPSHOT:refs/heads/redesign-evidence/$GITHUB_SHA"

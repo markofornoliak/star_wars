@@ -137,3 +137,8 @@ html{scroll-padding-top:var(--header);}
 .planet-list .planet-card strong{min-width:0;}
 @media(min-width:1001px){.hero-title{width:fit-content;max-width:100%;}.worlds-heading h2{font-size:clamp(34px,3.2vw,50px)}.worlds-layout{grid-template-columns:repeat(12,minmax(0,1fr))}}
 @media(max-width:650px){.hero-shell{padding-top:clamp(32px,8vh,72px);row-gap:32px}.hero-title{font-size:clamp(38px,10.8vw,52px);}.hero-baseline{margin-top:8px}.hero-copyblock .eyebrow{letter-spacing:.075em}.worlds-heading>p:last-child{max-width:38ch}.orbit-screen{aspect-ratio:1.28}.planet-list{gap:2px 6px}.planet-list .planet-card{grid-template-columns:1fr;gap:1px;padding:4px 6px;min-height:50px}.planet-list .planet-card span:first-child{font-size:12px;line-height:1}.planet-list .planet-card strong{font-size:15px;line-height:1.25}.planet-list .planet-card.is-selected{padding-left:6px}.worlds-data{gap:12px}.intro-title strong{font-size:clamp(34px,10vw,54px)}.crawl-travel p{font-size:22px}.intro-line{max-width:30ch}}
+
+/* Keep hover contrast throughout a transition, including the legacy transmission. */
+.text-button,.line-link{transition:border-color var(--fast) var(--ease),background-color var(--fast) var(--ease);}
+.text-button:hover,.line-link:hover{background:#101820;color:var(--ink);border-color:var(--hud);}
+.text-button:focus-visible,.line-link:focus-visible{outline:2px solid var(--hud);outline-offset:3px;}

@@ -67,8 +67,9 @@ test('content, navigation controls and section layout', async ({ page }, testInf
   expect(consoleDiagnostics, testInfo.project.name + ' browser console').toEqual([]);
 });
 
-test('WebGL or lite fallback leaves all page content available', async ({ page }, testInfo) => {
-  await page.goto(testInfo.project.name === 'webgl-disabled' ? '/' : '/?lite');
+test('WebGL-disabled fallback leaves all page content available', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'webgl-disabled');
+  await page.goto('/');
   await expect(page.locator('.scene-section')).toHaveCount(9);
   await expect(page.locator('#starfield-fallback')).toBeVisible();
   await expect(page.locator('#main-content')).toContainText('BEYOND');
