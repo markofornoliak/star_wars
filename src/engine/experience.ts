@@ -301,7 +301,7 @@ export function createExperience(): void {
     }
 
     composer.render();
-    if (testMode && canvas.dataset.rendered !== 'true') canvas.dataset.rendered = 'true';
+    if (canvas.dataset.rendered !== 'true') canvas.dataset.rendered = 'true';
     scheduleRender();
   };
 

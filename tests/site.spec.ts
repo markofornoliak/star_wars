@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
+import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const sectionIds = ['hero', 'transmission', 'galaxy', 'worlds', 'factions', 'characters', 'archive', 'hangar', 'finale'];
@@ -113,24 +113,80 @@ test('WebGL2 starfield and nebula render visible pixels', async ({ page }, testI
   expect(diagnostics).toEqual([]);
 });
 
-test('capture stable section screenshots for visual review', async ({ page }, testInfo) => {
+test('capture full WebGL baseline for visual review', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'webgl-disabled');
-  test.setTimeout(120_000);
-  const output = join('docs', 'screens', testInfo.project.name);
+  test.setTimeout(300_000);
+  const output = join('docs', 'audit', testInfo.project.name);
+  const artifact = join('docs', 'screens', 'audit', testInfo.project.name);
   await mkdir(output, { recursive: true });
-  // Static fallback keeps screenshot capture deterministic while the separate WebGL test
-  // verifies the live shader canvas under Chromium/SwiftShader.
-  await page.goto('/?lite');
-  await expect(page.locator('#starfield-fallback')).toBeVisible();
-  await page.waitForTimeout(80);
-  await page.screenshot({ path: join(output, 'preloader.png'), animations: 'disabled', timeout: 45_000 });
-  await page.locator('#jump-start').click();
-  await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 3000 });
-  for (const id of sectionIds) {
-    await page.evaluate((sectionId) => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant', block: 'start' });
-    }, id);
-    await page.waitForTimeout(80);
-    await page.screenshot({ path: join(output, id + '.png'), animations: 'disabled', timeout: 45_000 });
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    // No ?lite or ?test: both bypass part or all of the real experience.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const canvas = page.locator('#universe');
+    await expect(canvas).toHaveAttribute('data-rendered', 'true', { timeout: 60_000 });
+    await expect(canvas).toBeVisible();
+    await expect(page.locator('#starfield-fallback')).toBeHidden();
+    const renderer = await canvas.evaluate((el) => {
+      const target = el as HTMLCanvasElement;
+      const gl = target.getContext('webgl2');
+      const info = gl?.getExtension('WEBGL_debug_renderer_info');
+      return { webgl2: Boolean(gl), lost: gl?.isContextLost(), renderer: gl && info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : null, width: target.width, height: target.height };
+    });
+    expect(renderer.webgl2).toBe(true);
+    expect(renderer.lost).toBe(false);
+    expect(renderer.renderer ?? '').toMatch(/SwiftShader/i);
+    await writeFile(join(output, 'renderer.json'), JSON.stringify({ renderer, viewport: page.viewportSize(), url: page.url(), revision: process.env.GITHUB_SHA ?? null }, null, 2));
+    await page.screenshot({ path: join(output, 'preloader.png'), animations: 'allow', timeout: 45_000 });
+    await page.locator('#jump-start').click();
+    await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 15_000 });
+    const samples: unknown[] = [];
+    for (const id of sectionIds) {
+      const range = await page.evaluate((sectionId) => {
+        const section = document.getElementById(sectionId);
+        if (!section) throw new Error('Missing section ' + sectionId);
+        const holder = section.parentElement?.classList.contains('pin-spacer') ? section.parentElement : section;
+        const rect = holder.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const last = Math.min(max, Math.max(top, top + rect.height - window.innerHeight));
+        const first = Math.min(max, Math.max(0, top));
+        const offsets = [first];
+        const stride = window.innerHeight * 0.75;
+        for (let y = first + stride; y < last - 1; y += stride) offsets.push(y);
+        if (last > first + 1) offsets.push(last);
+        return offsets;
+      }, id);
+      for (const [index, y] of range.entries()) {
+        await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+        await page.waitForTimeout(900);
+        await expect(canvas).toBeVisible();
+        await expect(page.locator('#starfield-fallback')).toBeHidden();
+        const snapshot = await page.evaluate(() => {
+          const elements = [...document.querySelectorAll<HTMLElement>('h1,h2,h3,p,button,a,label,small,.eyebrow,.data-caption,.timeline-year,.timeline-category,.ship-axis,.hero-coordinates span')];
+          const texts = elements.flatMap((el) => {
+            if (!el.textContent?.trim() || el.closest('[aria-hidden="true"]')) return [];
+            const style = getComputedStyle(el);
+            const rect = el.getBoundingClientRect();
+            if (style.visibility !== 'visible' || style.display === 'none' || rect.width === 0 || rect.height === 0 || rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth) return [];
+            return [{ text: el.textContent.trim().slice(0, 180), tag: el.tagName, className: el.className, section: el.closest('section')?.id ?? null, color: style.color, background: style.backgroundColor, fontSize: style.fontSize, rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height } }];
+          });
+          return { scrollY, width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, texts };
+        });
+        const filename = id + (index === 0 ? '' : '-' + String(index + 1).padStart(2, '0')) + '.png';
+        await page.screenshot({ path: join(output, filename), animations: 'allow', timeout: 45_000 });
+        samples.push({ file: filename, section: id, requestedScrollY: y, ...snapshot });
+        await writeFile(join(output, 'geometry.json'), JSON.stringify(samples, null, 2));
+      }
+    }
+    expect(errors).toEqual([]);
+  } finally {
+    await writeFile(join(output, 'page-errors.json'), JSON.stringify(errors, null, 2));
+    // The existing Pages workflow uploads docs/screens; preserve the canonical audit path too.
+    await mkdir(artifact, { recursive: true });
+    await cp(output, artifact, { recursive: true });
   }
 });
