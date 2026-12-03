@@ -1,21 +1,12 @@
-export interface CharacterRecord {
-  id: string;
-  code: string;
-  name: string;
-  faction: 'jedi' | 'sith' | 'rebel' | 'empire' | 'mandalorian' | 'independent';
-  factionLabel: string;
-  role: string;
-  tagline: string;
-  bio: string;
-}
-
-export const CHARACTERS: CharacterRecord[] = [
-  { id: 'wayfinder', code: '001', name: 'THE WAYFINDER', faction: 'jedi', factionLabel: 'JEDI', role: 'Seeker of forgotten paths', tagline: 'Reads the spaces between stars.', bio: 'A patient navigator who studies neglected routes and preserves the memory of places that no longer appear on modern charts. The Wayfinder believes that understanding is a form of courage.' },
-  { id: 'veiled-one', code: '002', name: 'THE VEILED ONE', faction: 'sith', factionLabel: 'SITH', role: 'Architect of quiet influence', tagline: 'Every silence has a purpose.', bio: 'A strategist who rarely appears in public and prefers leverage to spectacle. Their plans are built from secrets, patience and a precise understanding of fear.' },
-  { id: 'signal', code: '003', name: 'THE SIGNAL', faction: 'rebel', factionLabel: 'REBEL', role: 'Voice carried across the void', tagline: 'A message can move a fleet.', bio: 'A communications specialist who keeps distant outposts connected when official channels fall silent. Their transmissions carry warnings, hope and carefully chosen truths.' },
-  { id: 'strategist', code: '004', name: 'THE STRATEGIST', faction: 'empire', factionLabel: 'IMPERIAL', role: 'Order drawn in precise lines', tagline: 'Sees a system, not a battlefield.', bio: 'A senior planner who turns incomplete intelligence into rigid operational maps. The Strategist trusts logistics, discipline and the power of a well-timed decision.' },
-  { id: 'wanderer', code: '005', name: 'THE WANDERER', faction: 'mandalorian', factionLabel: 'CLAN', role: 'Allegiance forged through action', tagline: 'A promise is stronger than steel.', bio: 'A travelling craftsperson and protector who carries the traditions of a dispersed clan. Their loyalty is earned through deeds rather than titles.' },
-  { id: 'cartographer', code: '006', name: 'THE CARTOGRAPHER', faction: 'independent', factionLabel: 'INDEPENDENT', role: 'Knows where maps end', tagline: 'The unknown is still a destination.', bio: 'An independent surveyor who maps gravitational anomalies and routes outside established networks. They trade in knowledge, not allegiance.' },
-  { id: 'archivist', code: '007', name: 'THE ARCHIVIST', faction: 'jedi', factionLabel: 'JEDI', role: 'Keeper of the quiet archive', tagline: 'What is remembered can return.', bio: 'A scholar who catalogues lost languages, damaged records and histories erased by conflict. The Archivist travels lightly and listens before acting.' },
-  { id: 'ashen-vow', code: '008', name: 'THE ASHEN VOW', faction: 'sith', factionLabel: 'SITH', role: 'Bearer of the final oath', tagline: 'Resolve leaves a long shadow.', bio: 'A solitary duellist whose discipline is built around a single unbroken promise. The Ashen Vow sees every encounter as a test of purpose.' },
-];
+export const CHARACTERS = [
+ {id:'luke',name:'Luke Skywalker',faction:'jedi',role:'Jedi Knight',bio:'Raised on Tatooine, Luke destroyed the first Death Star at the Battle of Yavin and later confronted Darth Vader.'},
+ {id:'leia',name:'Leia Organa',faction:'rebel',role:'Rebel leader',bio:'Princess Leia secured the Death Star plans and helped lead the Rebel Alliance against the Empire.'},
+ {id:'han',name:'Han Solo',faction:'rebel',role:'Smuggler and pilot',bio:'Han piloted the Millennium Falcon and helped rescue Leia from the Death Star alongside Luke.'},
+ {id:'vader',name:'Darth Vader',faction:'sith',role:'Sith Lord',bio:'Formerly Anakin Skywalker, Vader served Emperor Palpatine before saving Luke aboard the second Death Star.'},
+ {id:'obiwan',name:'Obi-Wan Kenobi',faction:'jedi',role:'Jedi Master',bio:'Obi-Wan trained Anakin Skywalker and later guided Luke from Tatooine toward the Jedi path.'},
+ {id:'yoda',name:'Yoda',faction:'jedi',role:'Jedi Master',bio:'After Order 66, Yoda went into exile on Dagobah, where he trained Luke Skywalker.'},
+ {id:'palpatine',name:'Emperor Palpatine',faction:'sith',role:'Galactic Emperor',bio:'As Darth Sidious, Palpatine manipulated the Clone Wars and transformed the Republic into the Galactic Empire.'},
+ {id:'tarkin',name:'Grand Moff Tarkin',faction:'empire',role:'Imperial commander',bio:'Tarkin commanded the first Death Star and ordered the destruction of Alderaan.'},
+ {id:'lando',name:'Lando Calrissian',faction:'rebel',role:'Rebel general',bio:'Lando administered Cloud City and flew the Millennium Falcon during the Battle of Endor.'},
+ {id:'boba',name:'Boba Fett',faction:'independent',role:'Bounty hunter',bio:'Boba Fett tracked the Millennium Falcon to Cloud City and delivered Han Solo to Jabba the Hutt.'}
+] as const;

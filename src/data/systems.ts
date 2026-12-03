@@ -1,18 +1,10 @@
-export interface SystemRecord {
-  id: string;
-  name: string;
-  classification: string;
-  detail: string;
-  position: [number, number, number];
-}
-
-export const SYSTEMS: SystemRecord[] = [
-  { id: 'corellia', name: 'Corellia', classification: 'Industrial world', detail: 'shipyards and trade routes', position: [7.6, 0.2, 1.2] },
-  { id: 'tatooine', name: 'Tatooine', classification: 'Desert planet', detail: 'two suns over the Outer Rim', position: [-8.1, -0.5, 2.1] },
-  { id: 'hoth', name: 'Hoth', classification: 'Ice world', detail: 'remote glacial frontier', position: [1.1, 0.2, 8.7] },
-  { id: 'naboo', name: 'Naboo', classification: 'Temperate world', detail: 'lakes, plains and ancient cities', position: [-3.6, -0.3, -6.2] },
-  { id: 'endor', name: 'Endor', classification: 'Forest moon', detail: 'deep canopy beneath the gas giant', position: [10.1, 0.2, -4.1] },
-  { id: 'coruscant', name: 'Coruscant', classification: 'Ecumenopolis', detail: 'the city-world at the galactic centre', position: [0.4, 0, 0.3] },
-  { id: 'mustafar', name: 'Mustafar', classification: 'Volcanic world', detail: 'molten terrain and mineral fields', position: [-6.4, 0.1, 7.1] },
-  { id: 'kessel', name: 'Kessel', classification: 'Mining world', detail: 'dangerous routes through the maelstrom', position: [5.1, -0.4, -9.3] },
-];
+export const SYSTEMS = [
+{id:'corellia',name:'Corellia',classification:'Industrial world',detail:'Han Solo was born on Corellia, a world known for its shipyards.'},
+{id:'tatooine',name:'Tatooine',classification:'Desert planet',detail:'Luke Skywalker grew up on Tatooine before leaving with Obi-Wan Kenobi.'},
+{id:'hoth',name:'Hoth',classification:'Ice planet',detail:'Hoth sheltered the Rebel Alliance at Echo Base.'},
+{id:'naboo',name:'Naboo',classification:'Republic world',detail:'Padmé Amidala was queen of Naboo during the Trade Federation blockade.'},
+{id:'endor',name:'Endor',classification:'Forest moon',detail:'The Battle of Endor ended with the destruction of the second Death Star.'},
+{id:'coruscant',name:'Coruscant',classification:'Galactic capital',detail:'The Galactic Senate and Jedi Temple stood on Coruscant.'},
+{id:'mustafar',name:'Mustafar',classification:'Volcanic planet',detail:'Anakin Skywalker fought Obi-Wan Kenobi here at the end of the Clone Wars.'},
+{id:'kessel',name:'Kessel',classification:'Mining world',detail:'Han Solo piloted the Millennium Falcon through the Kessel Run.'}
+] as const;

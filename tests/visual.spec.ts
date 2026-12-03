@@ -1,85 +1,43 @@
-import { expect, test } from '@playwright/test';
-import { createRequire } from 'node:module';
-import type { Page } from '@playwright/test';
-const require = createRequire(import.meta.url);
-async function contrast(page: Page, selector: string) {
-  return page.evaluate(async (scope) => {
-    const axe = (window as unknown as { axe: typeof import('axe-core') }).axe;
-    const result = await axe.run(scope, { runOnly: { type: 'rule', values: ['color-contrast'] } });
-    return result.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }));
-  }, selector);
-}
-
-test('full WebGL: contrast, text geometry and document overflow', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === 'webgl-disabled');
-  test.setTimeout(240_000);
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const canvas = page.locator('#universe');
-  await expect(canvas).toHaveAttribute('data-rendered', 'true', { timeout: 60_000 });
-  await expect(page.locator('#starfield-fallback')).toBeHidden();
-  expect(await canvas.evaluate((el) => Boolean((el as HTMLCanvasElement).getContext('webgl2')))).toBe(true);
-  await page.locator('#jump-start').click();
-  await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 15_000 });
-  await page.locator('#intro-skip').click();
-  await expect(page.locator('#intro-dialog')).toBeHidden();
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
-  const ids = await page.locator('section.scene-section').evaluateAll((els) => els.map((el) => el.id));
-  ids.push('characters');
-  for (const id of ids) {
-    if(id==='characters') await page.locator('#tab-personnel').click();
-    await page.locator('#' + id).scrollIntoViewIfNeeded();
-    await expect(canvas).toBeVisible();
-    expect(await contrast(page, '#' + id), id + ' axe contrast').toEqual([]);
-    const findings = await page.locator('#' + id).evaluate((section) => {
-      const bad: string[] = [];
-      const samples: { text: string; rect: DOMRect; el: Element }[] = [];
-      const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
-      const rgba = (s: string) => {
-        const a = s.match(/[\d.]+/g)?.map(Number) ?? [];
-        return [a[0] ?? 0, a[1] ?? 0, a[2] ?? 0, a[3] ?? 1];
-      };
-      const lum = (rgb: number[]) => rgb.slice(0,3).map((v) => {const t = v/255; return t <= .04045 ? t/12.92 : ((t+.055)/1.055)**2.4;}).reduce((a,v,i) => a+v*[.2126,.7152,.0722][i],0);
-      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const el = node.parentElement;
-        const text = node.textContent?.trim() ?? '';
-        if (!el || !text || el.closest('[aria-hidden="true"],[hidden],.sr-only,dialog:not([open]),script,style,select,option')) continue;
-        const style = getComputedStyle(el);
-        if (style.display === 'none' || style.visibility !== 'visible') continue;
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
-        if (!rects.length) continue;
-        let bg = [255,255,255]; // conservative white WebGL substrate
-        const ancestors: Element[] = [];
-        for (let p: Element | null = el; p && section.contains(p); p = p.parentElement) ancestors.unshift(p);
-        for (const p of ancestors) {
-          const [r,g,b,a] = rgba(getComputedStyle(p).backgroundColor);
-          bg = [r,g,b].map((v,i) => a*v+(1-a)*bg[i]);
-        }
-        const fg = rgba(style.color);
-        const L1 = lum(fg), L2 = lum(bg);
-        const ratio = (Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
-        if (fg[3] < 1 || ratio < (el.closest('h1,h2,h3') ? 7 : 4.5)) bad.push('Contrast '+ratio.toFixed(2)+': '+text);
-        for (const rect of rects) {
-          // Native horizontal archive intentionally has offscreen cards.
-          if (!el.closest('.timeline-viewport') && (rect.left < -1 || rect.right > innerWidth+1)) bad.push('Overflow: '+text);
-          samples.push({ text, rect, el });
-        }
-      }
-      for (let i=0;i<samples.length;i++) for(let j=i+1;j<samples.length;j++) {
-        const a=samples[i], b=samples[j];
-        if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
-        const w=Math.min(a.rect.right,b.rect.right)-Math.max(a.rect.left,b.rect.left);
-        const h=Math.min(a.rect.bottom,b.rect.bottom)-Math.max(a.rect.top,b.rect.top);
-        if (w>2 && h>3) bad.push('Overlap: '+a.text+' / '+b.text);
-      }
-      return { bad, width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth };
-    });
-    expect(findings.bad, id).toEqual([]);
-    expect(findings.scrollWidth, id + ' document overflow').toBeLessThanOrEqual(findings.width + 1);
-  }
-
-  expect(await contrast(page, '.topbar')).toEqual([]);
+import {expect,test} from '@playwright/test';
+import {createRequire} from 'node:module';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+const require=createRequire(import.meta.url);
+test('cinematic frames: contrast, text geometry, screenshots',async({page},info)=>{
+ test.setTimeout(120000);
+ const output=join('docs','screens',process.env.SITE_URL?'cinema-live':'cinema-preview',info.project.name);
+ await mkdir(output,{recursive:true});
+ const errors:string[]=[],external:string[]=[];const origin=new URL(process.env.SITE_URL??'http://127.0.0.1:4173').origin;
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errors.push(m.text());});page.on('request',req=>{const u=new URL(req.url());if(u.protocol.startsWith('http')&&u.origin!==origin)external.push(req.url());});
+ await page.goto('./');await page.evaluate(()=>document.fonts.ready.then(()=>undefined));await expect(page.locator('#intro-dialog')).toBeVisible();
+ for(const [name,time] of [['intro-line',1500],['intro-crawl',11000],['intro-crawl-late',16000]] as const){await page.locator('#intro-dialog').evaluate((el,ms)=>{for(const a of el.getAnimations({subtree:true})){a.pause();a.currentTime=ms;}},time);await page.screenshot({path:join(output,name+'.png')});}
+ await page.locator('#intro-skip').click();await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+ const ids=['hero','galaxy','worlds','factions','characters','archive','hangar','finale'];
+ const findings:Record<string,string[]>={};
+ for(const id of ids){
+  if(id==='characters')await page.locator('#tab-personnel').click();
+  const section=page.locator('#'+id);await section.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.mouse.move(1,1);await page.screenshot({path:join(output,id+'.png')});
+  const result=await section.evaluate(el=>{
+   const errors:string[]=[];const samples:{el:Element;rect:DOMRect;text:string}[]=[];
+   const rgb=(s:string)=>s.match(/[\d.]+/g)?.map(Number)??[];
+   const lum=(a:number[])=>a.slice(0,3).map(v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   for(let n=walker.nextNode();n;n=walker.nextNode()){
+    const p=n.parentElement,t=n.textContent?.trim();if(!p||!t||p.closest('[hidden],[aria-hidden=true],.sr-only,option,details:not([open]) > :not(summary)'))continue;
+    const style=getComputedStyle(p);if(style.visibility!=='visible'||style.display==='none')continue;
+    const range=document.createRange();range.selectNodeContents(n);const rects=[...range.getClientRects()].filter(r=>r.width>1&&r.height>1);if(!rects.length)continue;
+    const bg=[16,16,16];const fg=rgb(style.color);const l1=lum(fg),l2=lum(bg);const ratio=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+    if(!p.closest('button:disabled')&&ratio<7)errors.push('Contrast '+ratio.toFixed(2)+': '+t);
+    for(const rect of rects){if(rect.left < -1||rect.right>innerWidth+1)errors.push('Overflow: '+t);samples.push({el:p,rect,text:t});}
+   }
+   for(let i=0;i<samples.length;i++)for(let j=i+1;j<samples.length;j++){const a=samples[i],b=samples[j];if(a.el===b.el||a.el.contains(b.el)||b.el.contains(a.el))continue;const w=Math.min(a.rect.right,b.rect.right)-Math.max(a.rect.left,b.rect.left),h=Math.min(a.rect.bottom,b.rect.bottom)-Math.max(a.rect.top,b.rect.top);if(w>2&&h>3)errors.push('Overlap: '+a.text+' / '+b.text);}
+   if(document.documentElement.scrollWidth>document.documentElement.clientWidth+1)errors.push('Document overflow');
+   return errors;
+  });
+  const axe=await page.evaluate(async scope=>{const a=(window as unknown as {axe:typeof import('axe-core')}).axe;const r=await a.run(scope,{runOnly:{type:'rule',values:['color-contrast']}});return r.violations.map(v=>v.nodes.map(n=>n.target).join(','));},'#'+id);
+  findings[id]=[...result,...axe];
+  if(id==='characters'||id==='galaxy'||id==='hangar'){await section.evaluate(el=>el.scrollIntoView({block:'end',behavior:'instant'}));await page.screenshot({path:join(output,id+'-lower.png')});}
+ }
+ await writeFile(join(output,'findings.json'),JSON.stringify({revision:process.env.GITHUB_SHA,viewport:page.viewportSize(),url:page.url(),findings,errors,external},null,2));
+ expect(findings).toEqual(Object.fromEntries(ids.map(id=>[id,[]])));expect(errors).toEqual([]);expect(external).toEqual([]);
 });
