@@ -26,9 +26,22 @@
 - The hero link triggers the one-time Canvas 2D jump. Wipes preserve hash history and move keyboard focus to the selected scene.
 - Stage C deployed and verified at the public URL on revision `913a71d`.
 
-## Visual review · cycle 0
+## Visual review · cycle 1
 
 Open:
 
-- Verify Stage D on GitHub Pages.
-- Inspect every frame on the three requested viewport sizes across at least three live cycles.
+- Recheck the crawl, hero action, map labels, mobile character list and release year on the revised public build.
+- Complete two further live review cycles.
+
+### Cycle 1 · public revision `970ca28`
+
+Captured and reviewed 33 screenshots at 1440 × 900, 768 × 1024 and 390 × 844. Confirmed the corresponding production revision, no console errors, no external requests and no horizontal overflow in these captures.
+
+- Intro: the late crawl shrank quickly, with thin letterforms on the smaller screen.
+- Hero: the action sat at the far edge of the desktop frame, disconnected from Leia’s setup.
+- Galaxy: the map labels read too small on tablet and mobile.
+- Worlds: the flat sand marker and Tatooine copy form a single frame on all three sizes.
+- Factions: the default Rebel Alliance panel fits. The shared title and tabs consumed too much space on mobile.
+- Characters: the bottom six names fell below the mobile frame. Compact the heading, tabs and name list.
+- Timeline: the release year lacked the typographic weight to anchor its frame.
+- Fleet and Finale: the ship copy and Endor closing fit the frame and have no placeholder artwork or decorative panels.

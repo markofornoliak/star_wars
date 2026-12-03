@@ -94,6 +94,9 @@ test("reduced motion and skip", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("#intro-dialog")).toHaveClass(/static-intro/);
   await page.locator("#intro-skip").click();
+  await page.getByRole("link", { name: "Enter the galaxy" }).click();
+  await expect(page).toHaveURL(/#galaxy$/);
+  await expect(page.locator("#wipe")).not.toHaveClass(/moving/);
   await page.locator("[data-planet=hoth]").click();
   await expect(page.locator("#planet-name")).toHaveText("Hoth");
   await expect(page.locator("#universe")).not.toHaveAttribute(
