@@ -1,14 +1,564 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#050505"><meta name="description" content="The worlds, characters, films and ships of Star Wars. An independent fan site."><title>STAR WARS</title></head>
-<body><a class="skip-link" href="#main-content">Skip to content</a><canvas id="universe" aria-hidden="true"></canvas><div id="wipe" aria-hidden="true"></div>
-<dialog id="intro-dialog" aria-label="Opening crawl"><div class="intro-film" aria-hidden="true"><p class="intro-line">A long time ago in a galaxy far, far away…</p><div class="crawl-window"><div class="crawl-plane"><div class="crawl-travel"><h2>STAR WARS</h2><p>The Galactic Empire rules through fear. From hidden bases, the Rebel Alliance fights to restore freedom.</p><p>Princess Leia has secured the plans to the Death Star. Pursued by Darth Vader, she entrusts them to a pair of droids bound for Tatooine.</p><p>On that desert world, Luke Skywalker is about to meet Obi-Wan Kenobi. Their alliance will change the fate of the galaxy.</p></div></div></div></div><div class="intro-static-copy"><h2>STAR WARS</h2><p>Princess Leia entrusts the Death Star plans to two droids bound for Tatooine.</p></div><button id="intro-skip" type="button">Skip intro</button></dialog>
-<header class="topbar"><a class="wordmark" href="#hero">STAR WARS</a><nav class="main-nav" aria-label="Main navigation"><a href="#galaxy">Galaxy</a><a href="#worlds">Worlds</a><a href="#factions">Factions</a><a href="#archive">Timeline</a><a href="#hangar">Fleet</a></nav><button id="crawl-replay" type="button">Replay intro</button></header>
-<main id="main-content">
-<section id="hero" class="scene-section"><div class="frame hero-frame"><p class="eyebrow">STAR WARS</p><h1>THE<br>REBELLION.</h1><p class="lead">The Empire has a Death Star. The Rebellion has its plans.</p><a class="action" href="#galaxy">Enter the galaxy <span aria-hidden="true">→</span></a></div></section>
-<section id="galaxy" class="scene-section"><div class="frame"><h2>GALAXY</h2><div class="split galaxy-layout"><div class="map" aria-label="Eight star systems"><svg viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#777" stroke-width="1.5"><path d="M112 119.6 416 218.4 560 161.2 696 88.4M416 218.4 304 312 160 358.8M304 312 440 426.4 624 364 560 161.2"/></g><path id="selected-route" d="M416 218.4L560 161.2" fill="none" stroke="#e0e0e0" stroke-width="2"/></svg><button type="button" class="map-point" data-map-system="corellia" style="--x:70%;--y:31%" aria-label="Corellia" aria-pressed="false"><span></span></button><button type="button" class="map-point" data-map-system="tatooine" style="--x:20%;--y:69%" aria-label="Tatooine" aria-pressed="false"><span></span></button><button type="button" class="map-point" data-map-system="hoth" style="--x:14%;--y:23%" aria-label="Hoth" aria-pressed="false"><span></span></button><button type="button" class="map-point" data-map-system="naboo" style="--x:38%;--y:60%" aria-label="Naboo" aria-pressed="false"><span></span></button><button type="button" class="map-point" data-map-system="endor" style="--x:78%;--y:70%" aria-label="Endor" aria-pressed="false"><span></span></button><button type="button" class="map-point" data-map-system="coruscant" style="--x:52%;--y:42%" aria-label="Coruscant" aria-pressed="false"><span></span></button><button type="button" class="map-point" data-map-system="mustafar" style="--x:55%;--y:82%" aria-label="Mustafar" aria-pressed="false"><span></span></button><button type="button" class="map-point" data-map-system="kessel" style="--x:87%;--y:17%" aria-label="Kessel" aria-pressed="false"><span></span></button></div><div class="record"><p class="eyebrow" id="system-class">Industrial world</p><h3 id="system-name">Corellia</h3><p id="system-description">Han Solo was born on Corellia, a world known for its shipyards.</p><div class="choices" aria-label="Select a system"><button type="button" class="system-button" data-system="corellia" aria-pressed="true">Corellia</button><button type="button" class="system-button" data-system="tatooine" aria-pressed="false">Tatooine</button><button type="button" class="system-button" data-system="hoth" aria-pressed="false">Hoth</button><button type="button" class="system-button" data-system="naboo" aria-pressed="false">Naboo</button><button type="button" class="system-button" data-system="endor" aria-pressed="false">Endor</button><button type="button" class="system-button" data-system="coruscant" aria-pressed="false">Coruscant</button><button type="button" class="system-button" data-system="mustafar" aria-pressed="false">Mustafar</button><button type="button" class="system-button" data-system="kessel" aria-pressed="false">Kessel</button></div></div></div></div></section>
-<section id="worlds" class="scene-section"><div class="frame"><h2>WORLDS</h2><div class="split"><div class="record feature" aria-live="polite"><p class="eyebrow" id="planet-class"></p><h3 id="planet-name"></h3><p id="planet-description"></p></div><div class="choices vertical" role="group" aria-label="Select a world"><button type="button" class="planet-card" data-planet="tatooine" aria-pressed="true">Tatooine</button><button type="button" class="planet-card" data-planet="hoth" aria-pressed="false">Hoth</button><button type="button" class="planet-card" data-planet="endor" aria-pressed="false">Endor</button><button type="button" class="planet-card" data-planet="naboo" aria-pressed="false">Naboo</button><button type="button" class="planet-card" data-planet="coruscant" aria-pressed="false">Coruscant</button><button type="button" class="planet-card" data-planet="mustafar" aria-pressed="false">Mustafar</button></div></div></div></section>
-<section id="factions" class="scene-section"><div class="frame"><h2>LIGHT &amp; SHADOW</h2><div class="intelligence-switch" role="tablist" aria-label="Factions and characters"><button id="tab-factions" role="tab" aria-selected="true" aria-controls="faction-panel">Factions</button><button id="tab-personnel" role="tab" aria-selected="false" aria-controls="characters" tabindex="-1">Characters</button></div><div id="faction-panel" role="tabpanel" aria-labelledby="tab-factions" class="split"><div class="record feature" aria-live="polite"><p class="eyebrow" id="faction-class"></p><h3 id="faction-name"></h3><p id="faction-description"></p></div><div class="choices vertical" aria-label="Select a faction"><button type="button" class="faction-choice" data-faction="jedi" aria-pressed="true">Jedi Order</button><button type="button" class="faction-choice" data-faction="sith" aria-pressed="false">Sith Order</button><button type="button" class="faction-choice" data-faction="rebel" aria-pressed="false">Rebel Alliance</button><button type="button" class="faction-choice" data-faction="empire" aria-pressed="false">Galactic Empire</button><button type="button" class="faction-choice" data-faction="clans" aria-pressed="false">Mandalorians</button></div></div><div id="characters" role="tabpanel" aria-labelledby="tab-personnel" hidden><div class="character-tools"><label for="character-search">Search characters</label><input id="character-search" type="search" placeholder="Name or role" autocomplete="off"><div class="choices" aria-label="Filter by affiliation"><button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter-chip" data-filter="jedi" aria-pressed="false">Jedi</button><button type="button" class="filter-chip" data-filter="sith" aria-pressed="false">Sith</button><button type="button" class="filter-chip" data-filter="rebel" aria-pressed="false">Rebels</button><button type="button" class="filter-chip" data-filter="empire" aria-pressed="false">Empire</button><button type="button" class="filter-chip" data-filter="independent" aria-pressed="false">Independent</button></div></div><div class="split"><div class="record feature" aria-live="polite"><p id="character-role" class="eyebrow"></p><h3 id="character-name"></h3><p id="character-bio"></p></div><div id="character-grid" class="choices vertical" aria-label="Matching characters"></div></div></div></div></section>
-<section id="archive" class="scene-section"><div class="frame"><h2>TIMELINE</h2><div class="timeline" tabindex="0" aria-label="Film and series release chronology"><div class="record feature" aria-live="polite"><p id="timeline-category" class="eyebrow"></p><p id="timeline-year" class="year"></p><h3 id="timeline-title"></h3><p id="timeline-description"></p></div><div class="timeline-controls"><button id="timeline-prev" type="button">← Previous</button><label class="sr-only" for="timeline-select">Select release</label><select id="timeline-select"></select><button id="timeline-next" type="button">Next →</button></div></div></div></section>
-<section id="hangar" class="scene-section"><div class="frame"><h2>FLEET</h2><div class="split"><div class="record feature" aria-live="polite"><p class="eyebrow" id="ship-class"></p><h3 id="ship-name"></h3><p id="ship-description"></p><div class="choices" aria-label="Spacecraft features"><button type="button" class="ship-hotspot" data-hotspot="drive" aria-pressed="true">Drive</button><button type="button" class="ship-hotspot" data-hotspot="frame" aria-pressed="false">Design</button><button type="button" class="ship-hotspot" data-hotspot="cockpit" aria-pressed="false">Crew</button></div><p id="ship-annotation" aria-live="polite"></p></div><div class="choices vertical" aria-label="Select a ship"><button type="button" class="ship-choice" data-ship="wraith" aria-pressed="true">X-Wing</button><button type="button" class="ship-choice" data-ship="courier" aria-pressed="false">Millennium Falcon</button><button type="button" class="ship-choice" data-ship="interceptor" aria-pressed="false">TIE Fighter</button><button type="button" class="ship-choice" data-ship="bastion" aria-pressed="false">Star Destroyer</button></div></div></div></section>
-<section id="finale" class="scene-section"><div class="frame finale-frame"><h2>THE END.</h2><a class="action" href="#hero">Return to the beginning ↑</a><footer><details class="credits"><summary>Credits</summary><p>Original interface, text and Canvas 2D starfield. No official images, logos or music are used.</p></details><p>Unofficial fan site. Star Wars and related names belong to Lucasfilm and Disney. This site is not affiliated with or endorsed by them.</p><a href="https://github.com/markofornoliak/star_wars">Source code</a></footer></div></section>
-</main><script type="module" src="./src/main.ts"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05070c" />
+    <meta
+      name="description"
+      content="The worlds, characters, films and ships of Star Wars. An independent fan site."
+    />
+    <meta name="site-revision" content="__SITE_REVISION__" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>STAR WARS</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <canvas id="universe" aria-hidden="true"></canvas>
+    <div id="wipe" aria-hidden="true"></div>
+    <dialog id="intro-dialog" aria-label="Opening crawl">
+      <p class="intro-line">A long time ago in a galaxy far, far away…</p>
+      <div class="crawl-window">
+        <div class="crawl-plane">
+          <div class="crawl-travel">
+            <h2>STAR WARS</h2>
+            <p>
+              Princess Leia carries the stolen plans to the Death Star. Darth
+              Vader is closing in.
+            </p>
+            <p>
+              Before Imperial troops reach her, Leia sends two droids to
+              Tatooine with the plans and a message for Obi-Wan Kenobi.
+            </p>
+            <p>
+              Luke Skywalker finds the droids on his uncle’s farm. By the time
+              he leaves Tatooine, the Empire will have given him a reason to
+              fight.
+            </p>
+          </div>
+        </div>
+      </div>
+      <button id="intro-skip" type="button" autofocus>Skip intro</button>
+    </dialog>
+    <header class="topbar">
+      <a class="wordmark" href="#hero">STAR WARS</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#galaxy">Galaxy</a>
+        <a href="#worlds">Worlds</a>
+        <a href="#factions">People</a>
+        <a href="#archive">Timeline</a>
+        <a href="#hangar">Fleet</a>
+      </nav>
+      <button id="crawl-replay" type="button">Replay intro</button>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section id="hero" class="scene-section" aria-labelledby="hero-title">
+        <div class="frame hero-frame">
+          <h1 id="hero-title">A NEW<br />HOPE</h1>
+          <div class="hero-caption">
+            <p>
+              Princess Leia has the Death Star plans. The Empire will tear the
+              galaxy apart to get them back.
+            </p>
+            <a class="action" href="#galaxy">Enter the galaxy</a>
+          </div>
+        </div>
+      </section>
+      <section id="galaxy" class="scene-section">
+        <div class="frame">
+          <h2>GALAXY</h2>
+          <div class="split galaxy-layout">
+            <div class="map" aria-label="Eight star systems">
+              <svg
+                viewBox="0 0 800 520"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <g fill="none" stroke="#777" stroke-width="1.5">
+                  <path
+                    d="M112 119.6 416 218.4 560 161.2 696 88.4M416 218.4 304 312 160 358.8M304 312 440 426.4 624 364 560 161.2"
+                  />
+                </g>
+                <path
+                  id="selected-route"
+                  d="M416 218.4L560 161.2"
+                  fill="none"
+                  stroke="#e0e0e0"
+                  stroke-width="2"
+                /></svg
+              ><button
+                type="button"
+                class="map-point"
+                data-map-system="corellia"
+                style="--x: 70%; --y: 31%"
+                aria-label="Corellia"
+                aria-pressed="false"
+              >
+                <span></span></button
+              ><button
+                type="button"
+                class="map-point"
+                data-map-system="tatooine"
+                style="--x: 20%; --y: 69%"
+                aria-label="Tatooine"
+                aria-pressed="false"
+              >
+                <span></span></button
+              ><button
+                type="button"
+                class="map-point"
+                data-map-system="hoth"
+                style="--x: 14%; --y: 23%"
+                aria-label="Hoth"
+                aria-pressed="false"
+              >
+                <span></span></button
+              ><button
+                type="button"
+                class="map-point"
+                data-map-system="naboo"
+                style="--x: 38%; --y: 60%"
+                aria-label="Naboo"
+                aria-pressed="false"
+              >
+                <span></span></button
+              ><button
+                type="button"
+                class="map-point"
+                data-map-system="endor"
+                style="--x: 78%; --y: 70%"
+                aria-label="Endor"
+                aria-pressed="false"
+              >
+                <span></span></button
+              ><button
+                type="button"
+                class="map-point"
+                data-map-system="coruscant"
+                style="--x: 52%; --y: 42%"
+                aria-label="Coruscant"
+                aria-pressed="false"
+              >
+                <span></span></button
+              ><button
+                type="button"
+                class="map-point"
+                data-map-system="mustafar"
+                style="--x: 55%; --y: 82%"
+                aria-label="Mustafar"
+                aria-pressed="false"
+              >
+                <span></span></button
+              ><button
+                type="button"
+                class="map-point"
+                data-map-system="kessel"
+                style="--x: 87%; --y: 17%"
+                aria-label="Kessel"
+                aria-pressed="false"
+              >
+                <span></span>
+              </button>
+            </div>
+            <div class="record">
+              <p class="eyebrow" id="system-class">Industrial world</p>
+              <h3 id="system-name">Corellia</h3>
+              <p id="system-description">
+                Han Solo was born on Corellia, a world known for its shipyards.
+              </p>
+              <div class="choices" aria-label="Select a system">
+                <button
+                  type="button"
+                  class="system-button"
+                  data-system="corellia"
+                  aria-pressed="true"
+                >
+                  Corellia</button
+                ><button
+                  type="button"
+                  class="system-button"
+                  data-system="tatooine"
+                  aria-pressed="false"
+                >
+                  Tatooine</button
+                ><button
+                  type="button"
+                  class="system-button"
+                  data-system="hoth"
+                  aria-pressed="false"
+                >
+                  Hoth</button
+                ><button
+                  type="button"
+                  class="system-button"
+                  data-system="naboo"
+                  aria-pressed="false"
+                >
+                  Naboo</button
+                ><button
+                  type="button"
+                  class="system-button"
+                  data-system="endor"
+                  aria-pressed="false"
+                >
+                  Endor</button
+                ><button
+                  type="button"
+                  class="system-button"
+                  data-system="coruscant"
+                  aria-pressed="false"
+                >
+                  Coruscant</button
+                ><button
+                  type="button"
+                  class="system-button"
+                  data-system="mustafar"
+                  aria-pressed="false"
+                >
+                  Mustafar</button
+                ><button
+                  type="button"
+                  class="system-button"
+                  data-system="kessel"
+                  aria-pressed="false"
+                >
+                  Kessel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="worlds" class="scene-section">
+        <div class="frame">
+          <h2>WORLDS</h2>
+          <div class="split">
+            <div class="record feature" aria-live="polite">
+              <p class="eyebrow" id="planet-class"></p>
+              <h3 id="planet-name"></h3>
+              <p id="planet-description"></p>
+            </div>
+            <div
+              class="choices vertical"
+              role="group"
+              aria-label="Select a world"
+            >
+              <button
+                type="button"
+                class="planet-card"
+                data-planet="tatooine"
+                aria-pressed="true"
+              >
+                Tatooine</button
+              ><button
+                type="button"
+                class="planet-card"
+                data-planet="hoth"
+                aria-pressed="false"
+              >
+                Hoth</button
+              ><button
+                type="button"
+                class="planet-card"
+                data-planet="endor"
+                aria-pressed="false"
+              >
+                Endor</button
+              ><button
+                type="button"
+                class="planet-card"
+                data-planet="naboo"
+                aria-pressed="false"
+              >
+                Naboo</button
+              ><button
+                type="button"
+                class="planet-card"
+                data-planet="coruscant"
+                aria-pressed="false"
+              >
+                Coruscant</button
+              ><button
+                type="button"
+                class="planet-card"
+                data-planet="mustafar"
+                aria-pressed="false"
+              >
+                Mustafar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="factions" class="scene-section">
+        <div class="frame">
+          <h2>LIGHT &amp; SHADOW</h2>
+          <div
+            class="intelligence-switch"
+            role="tablist"
+            aria-label="Factions and characters"
+          >
+            <button
+              id="tab-factions"
+              role="tab"
+              aria-selected="true"
+              aria-controls="faction-panel"
+            >
+              Factions</button
+            ><button
+              id="tab-personnel"
+              role="tab"
+              aria-selected="false"
+              aria-controls="characters"
+              tabindex="-1"
+            >
+              Characters
+            </button>
+          </div>
+          <div
+            id="faction-panel"
+            role="tabpanel"
+            aria-labelledby="tab-factions"
+            class="split"
+          >
+            <div class="record feature" aria-live="polite">
+              <p class="eyebrow" id="faction-class"></p>
+              <h3 id="faction-name"></h3>
+              <p id="faction-description"></p>
+            </div>
+            <div class="choices vertical" aria-label="Select a faction">
+              <button
+                type="button"
+                class="faction-choice"
+                data-faction="jedi"
+                aria-pressed="true"
+              >
+                Jedi Order</button
+              ><button
+                type="button"
+                class="faction-choice"
+                data-faction="sith"
+                aria-pressed="false"
+              >
+                Sith Order</button
+              ><button
+                type="button"
+                class="faction-choice"
+                data-faction="rebel"
+                aria-pressed="false"
+              >
+                Rebel Alliance</button
+              ><button
+                type="button"
+                class="faction-choice"
+                data-faction="empire"
+                aria-pressed="false"
+              >
+                Galactic Empire</button
+              ><button
+                type="button"
+                class="faction-choice"
+                data-faction="clans"
+                aria-pressed="false"
+              >
+                Mandalorians
+              </button>
+            </div>
+          </div>
+          <div
+            id="characters"
+            role="tabpanel"
+            aria-labelledby="tab-personnel"
+            hidden
+          >
+            <div class="character-tools">
+              <label for="character-search">Search characters</label
+              ><input
+                id="character-search"
+                type="search"
+                placeholder="Name or role"
+                autocomplete="off"
+              />
+              <div class="choices" aria-label="Filter by affiliation">
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  All</button
+                ><button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="jedi"
+                  aria-pressed="false"
+                >
+                  Jedi</button
+                ><button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="sith"
+                  aria-pressed="false"
+                >
+                  Sith</button
+                ><button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="rebel"
+                  aria-pressed="false"
+                >
+                  Rebels</button
+                ><button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="empire"
+                  aria-pressed="false"
+                >
+                  Empire</button
+                ><button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="independent"
+                  aria-pressed="false"
+                >
+                  Independent
+                </button>
+              </div>
+            </div>
+            <div class="split">
+              <div class="record feature" aria-live="polite">
+                <p id="character-role" class="eyebrow"></p>
+                <h3 id="character-name"></h3>
+                <p id="character-bio"></p>
+              </div>
+              <div
+                id="character-grid"
+                class="choices vertical"
+                aria-label="Matching characters"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="archive" class="scene-section">
+        <div class="frame">
+          <h2>TIMELINE</h2>
+          <div
+            class="timeline"
+            tabindex="0"
+            aria-label="Film and series release chronology"
+          >
+            <div class="record feature" aria-live="polite">
+              <p id="timeline-category" class="eyebrow"></p>
+              <p id="timeline-year" class="year"></p>
+              <h3 id="timeline-title"></h3>
+              <p id="timeline-description"></p>
+            </div>
+            <div class="timeline-controls">
+              <button id="timeline-prev" type="button">← Previous</button
+              ><label class="sr-only" for="timeline-select"
+                >Select release</label
+              ><select id="timeline-select"></select
+              ><button id="timeline-next" type="button">Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="hangar" class="scene-section">
+        <div class="frame">
+          <h2>FLEET</h2>
+          <div class="split">
+            <div class="record feature" aria-live="polite">
+              <p class="eyebrow" id="ship-class"></p>
+              <h3 id="ship-name"></h3>
+              <p id="ship-description"></p>
+              <div class="choices" aria-label="Spacecraft features">
+                <button
+                  type="button"
+                  class="ship-hotspot"
+                  data-hotspot="drive"
+                  aria-pressed="true"
+                >
+                  Drive</button
+                ><button
+                  type="button"
+                  class="ship-hotspot"
+                  data-hotspot="frame"
+                  aria-pressed="false"
+                >
+                  Design</button
+                ><button
+                  type="button"
+                  class="ship-hotspot"
+                  data-hotspot="cockpit"
+                  aria-pressed="false"
+                >
+                  Crew
+                </button>
+              </div>
+              <p id="ship-annotation" aria-live="polite"></p>
+            </div>
+            <div class="choices vertical" aria-label="Select a ship">
+              <button
+                type="button"
+                class="ship-choice"
+                data-ship="wraith"
+                aria-pressed="true"
+              >
+                X-Wing</button
+              ><button
+                type="button"
+                class="ship-choice"
+                data-ship="courier"
+                aria-pressed="false"
+              >
+                Millennium Falcon</button
+              ><button
+                type="button"
+                class="ship-choice"
+                data-ship="interceptor"
+                aria-pressed="false"
+              >
+                TIE Fighter</button
+              ><button
+                type="button"
+                class="ship-choice"
+                data-ship="bastion"
+                aria-pressed="false"
+              >
+                Star Destroyer
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="finale" class="scene-section">
+        <div class="frame finale-frame">
+          <h2>THE END.</h2>
+          <a class="action" href="#hero">Return to the beginning ↑</a>
+          <footer>
+            <details class="credits">
+              <summary>Credits</summary>
+              <p>
+                Original interface, text and Canvas 2D starfield. No official
+                images, logos or music are used.
+              </p>
+            </details>
+            <p>
+              Unofficial fan site. Star Wars and related names belong to
+              Lucasfilm and Disney. This site is not affiliated with or endorsed
+              by them.
+            </p>
+            <a href="https://github.com/markofornoliak/star_wars"
+              >Source code</a
+            >
+          </footer>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

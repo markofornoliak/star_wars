@@ -1,8 +1,0 @@
-{
-  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-  "viewport": {
-    "width": 390,
-    "height": 844
-  },
-  "revision": "5d43339ae80f19a06703a25573deb1d6e0f14806"
-}

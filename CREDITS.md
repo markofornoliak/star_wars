@@ -1,2 +1,0 @@
-# Credits
-An independent Star Wars fan site. Names and fictional settings belong to Lucasfilm and Disney. No official images, logos, film frames or music are included. Original interface, text and Canvas 2D starfield. IBM Plex Sans is distributed under the SIL Open Font License via Fontsource.

@@ -1,21 +1,26 @@
-import eslint from '@eslint/js';
-import globals from 'globals';
-import tseslint from 'typescript-eslint';
+import eslint from "@eslint/js";
+import globals from "globals";
+import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'node_modules/**', 'playwright-report/**', 'test-results/**'],
+    ignores: [
+      "dist/**",
+      "node_modules/**",
+      "playwright-report/**",
+      "test-results/**",
+    ],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['**/*.{js,ts}'],
+    files: ["**/*.{js,ts}"],
     languageOptions: {
       globals: globals.browser,
     },
   },
   {
-    files: ['tests/**/*.ts', 'playwright.config.ts', 'scripts/**/*.mjs'],
+    files: ["tests/**/*.ts", "playwright.config.ts", "scripts/**/*.mjs"],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
     },

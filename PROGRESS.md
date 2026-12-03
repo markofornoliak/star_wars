@@ -1,16 +1,15 @@
-# STAR WARS — cinematic reset
+# Star Wars redesign
 
-Status: INCOMPLETE. Cycle 1 implementation; not visually accepted.
+## Stage A · frame, opening crawl and stars
 
-Backup: branch redesign-v1-backup points to 9ccf53813491e56d54b73128338b89d28b18b24d. The connector cannot create tags directly; the Pages workflow creates the requested tag before building. The historical background uses WebGL and conflicts with the explicit removal requirement; a quiet monochrome Canvas 2D field is the fallback.
+- Preserved the existing backup tag on `9ccf538`, the last revision before the reset began.
+- Rebuilt the opening and hero with Libre Franklin, a sparse Canvas 2D sky based on the old near-black field, light scroll parallax, a film wipe and a single hyperspace jump.
+- Removed superseded screenshots, reports, credit duplicates and image/report generators. The backup retains them.
+- Stage B: refine Galaxy and Worlds. Stage C: refine Factions, Characters and Timeline. Stage D: refine Fleet and Finale.
 
-Implemented: typography-first layout, automatic blue line and crawl, one font/two weights, removal of 3D and placeholder artwork, canonical characters and concrete copy, functional selectors, timeline and fleet details. All visible site text is English.
+## Visual review · cycle 0
 
-Open defects / gates:
-- Confirm compilation, lint, browser regressions and actual deployment.
-- Capture and personally inspect all sections on desktop, tablet and mobile from public URL. No visual defects can be marked closed before review.
-- Repeat at least three actual screenshot/critique/revision cycles.
-- Verify contrast >= 7:1, no overlap, overflow, console errors or external requests; verify Skip, reduced motion and keyboard operation.
-- Verify backup tag exists. Font currently bundled from Fontsource; archive actual font files in repository if required.
+Open:
 
-Cycle 1 CI 47213985503: backup tag job passed; TypeScript found an implicit `this` in the test's canvas instrumentation. Corrected its type annotation; deployment and visual checks did not run on this failed revision. The previously deployed site remains unchanged.
+- Verify this stage on GitHub Pages.
+- Inspect every frame on the three requested viewport sizes across at least three live cycles.
