@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test';
 test('navigation, factual records, filters, chronology, fleet and replay',async({page})=>{
  const errors:string[]=[],external:string[]=[],webgl:string[]=[];
  await page.exposeFunction('recordWebGL',(kind:string)=>webgl.push(kind));
- await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind:string,...args:unknown[]){if(/webgl/i.test(kind))void (window as unknown as {recordWebGL:(s:string)=>Promise<void>}).recordWebGL(kind);return Reflect.apply(original,this,[kind,...args]);} as typeof original;});
+ await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,kind:string,...args:unknown[]){if(/webgl/i.test(kind))void (window as unknown as {recordWebGL:(s:string)=>Promise<void>}).recordWebGL(kind);return Reflect.apply(original,this,[kind,...args]);} as typeof original;});
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errors.push(m.text());});
  const origin=new URL(process.env.SITE_URL??'http://127.0.0.1:4173').origin;
  page.on('request',req=>{const u=new URL(req.url());if(u.protocol.startsWith('http')&&u.origin!==origin)external.push(req.url());});

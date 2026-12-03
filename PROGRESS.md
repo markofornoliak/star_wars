@@ -12,3 +12,5 @@ Open defects / gates:
 - Repeat at least three actual screenshot/critique/revision cycles.
 - Verify contrast >= 7:1, no overlap, overflow, console errors or external requests; verify Skip, reduced motion and keyboard operation.
 - Verify backup tag exists. Font currently bundled from Fontsource; archive actual font files in repository if required.
+
+Cycle 1 CI 47213985503: backup tag job passed; TypeScript found an implicit `this` in the test's canvas instrumentation. Corrected its type annotation; deployment and visual checks did not run on this failed revision. The previously deployed site remains unchanged.
