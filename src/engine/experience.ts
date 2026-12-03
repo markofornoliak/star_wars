@@ -22,7 +22,7 @@ import { QualityManager, type QualityPreference } from './quality';
 gsap.registerPlugin(ScrollTrigger);
 
 const postShader = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAmount: { value: 0.0018 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAmount: { value: 0.00025 } },
   vertexShader: `
     varying vec2 vUv;
     void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
@@ -42,7 +42,7 @@ const postShader = {
       );
       float vignette = smoothstep(0.82, 0.19, length(direction));
       float grain = fract(sin(dot(vUv * (uTime + 1.0), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-      gl_FragColor = vec4(colour * vignette + grain * 0.012, 1.0);
+      gl_FragColor = vec4(colour * vignette + grain * 0.003, 1.0);
     }
   `,
 };
@@ -91,14 +91,14 @@ export function createExperience(): void {
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 0.78;
 
   const scene = new Scene();
   scene.fog = new FogExp2(0x05070c, 0.008);
   const camera = new PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 900);
   camera.position.set(0, 0, 34);
 
-  const starCount = Math.floor(50000 * quality.particleScale);
+  const starCount = Math.floor(6500 * quality.particleScale);
   const positions = new Float32Array(starCount * 3);
   for (let index = 0; index < starCount; index += 1) {
     const radius = 30 + Math.random() * 440;
@@ -112,7 +112,7 @@ export function createExperience(): void {
   const starGeometry = new BufferGeometry();
   starGeometry.setAttribute('position', new BufferAttribute(positions, 3));
   const starMaterial = new PointsMaterial({
-    color: 0xc3d9f4, size: 1.05, sizeAttenuation: true, transparent: true, opacity: 0.85, depthWrite: false,
+    color: 0xc3d9f4, size: 0.36, sizeAttenuation: true, transparent: true, opacity: 0.48, depthWrite: false,
   });
   const stars = new Points(starGeometry, starMaterial);
   scene.add(stars);
@@ -157,11 +157,11 @@ export function createExperience(): void {
         resize: (): void => {},
         dispose: (): void => {},
       }
-    : createHangarScene(scene, camera, renderer);
+    : createHangarScene();
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(
-    new Vector2(window.innerWidth, window.innerHeight), 0.7 * quality.bloomScale, 0.55, 0.18,
+    new Vector2(window.innerWidth, window.innerHeight), 0.23 * quality.bloomScale, 0.28, 0.78,
   );
   composer.addPass(bloom);
   const colourPass = new ShaderPass(postShader);
@@ -191,6 +191,8 @@ export function createExperience(): void {
     },
   });
 
+  void document.fonts.ready.then(() => ScrollTrigger.refresh());
+
   const resize = (): void => {
     const width = window.innerWidth;
     const height = window.innerHeight;
@@ -216,7 +218,7 @@ export function createExperience(): void {
     const preference = (event as CustomEvent<QualityPreference>).detail;
     if (quality.setPreference(preference, mobile)) {
       galaxy.setParticleScale(quality.particleScale);
-      bloom.strength = 0.7 * quality.bloomScale;
+      bloom.strength = 0.23 * quality.bloomScale;
       resize();
     }
   };
@@ -263,11 +265,11 @@ export function createExperience(): void {
     fpsFrames += 1;
     fpsElapsed += delta;
 
-    if (!hangar.isActive && !galaxy.isFlying) {
+    if (!galaxy.isFlying) {
       const point = route.getPointAt(scrollProgress);
       camera.position.lerp(point, 1 - Math.exp(-delta * 2.4));
       camera.lookAt(0, 0, camera.position.z - 10);
-    } else if (galaxy.isFlying && !hangar.isActive) {
+    } else if (galaxy.isFlying) {
       camera.lookAt(galaxy.cameraTarget);
     }
     stars.rotation.y += delta * 0.003;
@@ -280,7 +282,7 @@ export function createExperience(): void {
 
     if (quality.sample(delta)) {
       galaxy.setParticleScale(quality.particleScale);
-      bloom.strength = 0.7 * quality.bloomScale;
+      bloom.strength = 0.23 * quality.bloomScale;
       resize();
     }
 

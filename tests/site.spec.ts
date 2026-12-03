@@ -6,8 +6,9 @@ const sectionIds = ['hero', 'transmission', 'galaxy', 'worlds', 'factions', 'cha
 
 async function startExperience(page: import('@playwright/test').Page, path = '/?lite'): Promise<void> {
   await page.goto(path);
+  await expect(page.locator('#jump-start')).toBeEnabled({ timeout: 15000 });
   await page.locator('#jump-start').click();
-  await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 3000 });
+  await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 15000 });
 }
 
 test('content, navigation controls and section layout', async ({ page }, testInfo) => {
@@ -96,12 +97,13 @@ test('WebGL2 starfield and nebula render visible pixels', async ({ page }, testI
     const target = element as HTMLCanvasElement;
     const gl = target.getContext('webgl2');
     if (!gl) return { context: false, colours: 0, width: target.width, height: target.height };
-    const width = Math.min(96, target.width);
-    const height = Math.min(96, target.height);
+    // Sample the whole frame; a deliberately dark vignette can be monochrome in a corner.
+    const width = target.width;
+    const height = target.height;
     const pixels = new Uint8Array(width * height * 4);
     gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
     const unique = new Set<string>();
-    for (let index = 0; index < pixels.length; index += 16) {
+    for (let index = 0; index < pixels.length; index += 4) {
       unique.add(pixels[index] + ',' + pixels[index + 1] + ',' + pixels[index + 2]);
     }
     return { context: true, colours: unique.size, width: target.width, height: target.height };

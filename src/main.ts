@@ -25,7 +25,7 @@ const accentColours: Record<string, string> = {
 function updateScrollUI(): void {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const amount = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-  if (progress) progress.style.transform = `scaleX(${amount})`;
+  if (progress) progress.style.transform = `scaleY(${amount})`;
   const current = sections.reduce((found, section, index) => {
     return section.getBoundingClientRect().top <= window.innerHeight * 0.45 ? index + 1 : found;
   }, 1);
@@ -74,10 +74,10 @@ const loadingTimer = window.setInterval(() => {
   if (loadValue === 100) window.clearInterval(loadingTimer);
 }, 35);
 startButton?.addEventListener('click', () => {
-  preloader?.classList.add('is-dismissed');
-  window.setTimeout(() => preloader?.remove(), 900);
+  preloader?.remove();
   audio.playJump();
 });
+if (startButton) startButton.disabled = false;
 
 const audioToggle = document.querySelector<HTMLButtonElement>('#audio-toggle');
 audioToggle?.addEventListener('click', () => {
@@ -297,44 +297,7 @@ const timelineViewport = document.querySelector<HTMLElement>('#timeline-viewport
 document.querySelector('#timeline-prev')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: -320, behavior: 'smooth' }));
 document.querySelector('#timeline-next')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: 320, behavior: 'smooth' }));
 
-const timelineMedia = window.matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)');
-let timelineAnimation: { kill: () => void } | null = null;
-async function setupTimelinePin(): Promise<void> {
-  const { gsap } = await import('gsap');
-  const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-  gsap.registerPlugin(ScrollTrigger);
-  const section = document.querySelector<HTMLElement>('#archive');
-  const track = document.querySelector<HTMLElement>('#timeline-track');
-  if (!section || !track || !timelineMedia.matches) return;
-  const width = Math.max(0, track.scrollWidth - window.innerWidth + 180);
-  if (width < 160) return;
-  timelineAnimation = gsap.to(track, {
-    x: -width,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: section,
-      start: 'top top',
-      end: () => `+=${Math.max(700, track.scrollWidth - window.innerWidth + 260)}`,
-      scrub: 0.8,
-      pin: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-    },
-  });
-}
-void setupTimelinePin();
-timelineMedia.addEventListener('change', () => {
-  timelineAnimation?.kill();
-  timelineAnimation = null;
-  void setupTimelinePin();
-});
-window.addEventListener('load', () => {
-  window.setTimeout(() => {
-    const { ScrollTrigger } = window as Window & { ScrollTrigger?: { refresh: () => void } };
-    ScrollTrigger?.refresh();
-  }, 400);
-}, { once: true });
-
+// The archive uses a native horizontal scroll region; no pinned layout or synthetic width.
 void import('./engine/experience')
   .then(({ createExperience }) => createExperience())
   .catch((error: unknown) => {

@@ -7,16 +7,17 @@ import {
   Group,
   Mesh,
   MeshStandardMaterial,
-  PMREMGenerator,
+  AmbientLight,
+  DirectionalLight,
+  GridHelper,
   Scene,
   Shape,
   SphereGeometry,
   Vector3,
-  type PerspectiveCamera,
-  type WebGLRenderer,
+  PerspectiveCamera,
+  WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 interface CraftRecord {
   id: string;
@@ -58,8 +59,8 @@ function wingGeometry(span: number): ExtrudeGeometry {
 
 function createCraft(record: CraftRecord, engineMaterial: MeshStandardMaterial): Group {
   const craft = new Group();
-  const hull = new MeshStandardMaterial({ color: record.colour, metalness: 0.82, roughness: 0.32, envMapIntensity: 1.15 });
-  const trim = new MeshStandardMaterial({ color: 0x233349, metalness: 0.75, roughness: 0.42 });
+  const hull = new MeshStandardMaterial({ color: record.colour, metalness: 0.42, roughness: 0.38 });
+  const trim = new MeshStandardMaterial({ color: 0x233349, metalness: 0.35, roughness: 0.42 });
   const glass = new MeshStandardMaterial({ color: 0x70b9d4, metalness: 0.3, roughness: 0.12, emissive: 0x123c58, emissiveIntensity: 0.4 });
   const fuselage = new Mesh(new CylinderGeometry(0.65, 1.05, 5.2, 10, 1), hull);
   fuselage.rotation.x = Math.PI / 2;
@@ -109,131 +110,104 @@ function createCraft(record: CraftRecord, engineMaterial: MeshStandardMaterial):
   return craft;
 }
 
-export function createHangarScene(
-  scene: Scene,
-  camera: PerspectiveCamera,
-  renderer: WebGLRenderer,
-): HangarController {
-  const environment = new RoomEnvironment();
-  const pmrem = new PMREMGenerator(renderer);
-  const environmentTarget = pmrem.fromScene(environment, 0.04);
-  const previousEnvironment = scene.environment;
-  scene.environment = environmentTarget.texture;
-  environment.dispose();
-  pmrem.dispose();
-
+// The model must be rendered inside its own visual viewport, not behind a text panel.
+export function createHangarScene(): HangarController {
+  const viewport = document.querySelector<HTMLElement>('#ship-viewport');
+  if (!viewport) return { isActive: false, update() {}, resize() {}, dispose() {} };
+  const host = viewport;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'local-hangar-canvas';
+  canvas.setAttribute('aria-hidden','true');
+  host.append(canvas);
+  const scene = new Scene();
+  scene.background = new Color(0x0b1725);
+  const camera = new PerspectiveCamera(38,1,.1,100);
+  camera.position.set(8,5.5,12);
+  camera.lookAt(0,0,0);
+  scene.add(new AmbientLight(0xb9c9dd,1.35));
+  const key = new DirectionalLight(0xbfe9ff,2);
+  key.position.set(5,8,7);
+  const rim = new DirectionalLight(0x4fc3ff,1.2);
+  rim.position.set(-5,2,-4);
+  scene.add(key,rim);
+  const grid = new GridHelper(18,18,0x346080,0x23354b);
+  grid.position.y = -1.5;
+  scene.add(grid);
   const group = new Group();
+  scene.add(group);
   const engineMaterial = new MeshStandardMaterial({
-    color: 0x8be4ff,
-    emissive: new Color(0x2388bc),
-    emissiveIntensity: 2.4,
-    metalness: 0.2,
-    roughness: 0.25,
+    color: 0x8be4ff, emissive: new Color(0x2388bc), emissiveIntensity: .7, metalness: .2, roughness: .3,
   });
-  const craftGroups = new Map<string, Group>();
-  CRAFT.forEach((record, index) => {
-    const craft = createCraft(record, engineMaterial);
+  const craftGroups = new Map<string,Group>();
+  for (const [index,record] of CRAFT.entries()) {
+    const craft = createCraft(record,engineMaterial);
     craft.visible = index === 0;
     group.add(craft);
-    craftGroups.set(record.id, craft);
-  });
-  scene.add(group);
-
-  const viewport = document.querySelector<HTMLElement>('#ship-viewport');
-  const section = document.querySelector<HTMLElement>('#hangar');
-  const controls = viewport ? new OrbitControls(camera, viewport) : null;
-  if (controls) {
-    controls.target.set(0, 0, 0);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.065;
-    controls.minDistance = 10;
-    controls.maxDistance = 34;
-    controls.rotateSpeed = 0.6;
-    controls.zoomSpeed = 0.8;
-    controls.panSpeed = 0.45;
-    controls.enabled = false;
-    controls.update();
+    craftGroups.set(record.id,craft);
   }
-
-  const title = document.querySelector<HTMLElement>('#ship-name');
-  const flightClass = document.querySelector<HTMLElement>('#ship-class');
-  const description = document.querySelector<HTMLElement>('#ship-description');
-  const specs = document.querySelector<HTMLElement>('#ship-specs');
-  const annotation = document.querySelector<HTMLElement>('#ship-annotation');
-  const choiceButtons = [...document.querySelectorAll<HTMLButtonElement>('.ship-choice')];
-  let selected = 'wraith';
+  const controls = new OrbitControls(camera,host);
+  controls.enableDamping = true;
+  controls.dampingFactor = .075;
+  controls.enablePan = false;
+  controls.minDistance = 9;
+  controls.maxDistance = 25;
+  controls.target.set(0,0,0);
+  controls.update();
+  let renderer: WebGLRenderer | null = null;
+  let failed = false;
   let active = false;
-  let previousActive = false;
-  const hotspotCopy: Record<string, string> = {
-    drive: 'ION DRIVE / Twin exhaust assemblies direct thrust along the central flight axis.',
-    frame: 'AEROSPACE FRAME / Lightweight plated alloy transfers stress into the swept wings.',
-    cockpit: 'FLIGHT DECK / A compact forward canopy keeps the pilot close to the craft centreline.',
+  const resize = (): void => {
+    const width = Math.max(1,host.clientWidth);
+    const height = Math.max(1,host.clientHeight);
+    camera.aspect = width/height;
+    camera.updateProjectionMatrix();
+    renderer?.setSize(width,height,false);
   };
-
-  const selectCraft = (id: string): void => {
-    const record = CRAFT.find((item) => item.id === id);
-    if (!record) return;
-    selected = id;
-    craftGroups.forEach((craft, craftId) => { craft.visible = craftId === id; });
-    choiceButtons.forEach((button) => {
-      const isSelected = button.dataset.ship === id;
-      button.classList.toggle('is-active', isSelected);
-      button.setAttribute('aria-pressed', String(isSelected));
-    });
-    if (title) title.textContent = record.name;
-    if (flightClass) flightClass.textContent = record.flightClass;
-    if (description) description.textContent = record.description;
-    if (specs) specs.innerHTML = `<span>CREW <b>${record.crew}</b></span><span>DRIVE <b>${record.drive}</b></span><span>ROLE <b>${record.role}</b></span>`;
-    if (annotation) annotation.textContent = 'SELECT A HOTSPOT TO INSPECT THE CRAFT.';
-  };
-  choiceButtons.forEach((button) => button.addEventListener('click', () => selectCraft(button.dataset.ship ?? 'wraith')));
-  document.querySelectorAll<HTMLButtonElement>('.ship-hotspot').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (annotation) annotation.textContent = hotspotCopy[button.dataset.hotspot ?? ''] ?? 'FLIGHT SYSTEM / NO FURTHER DATA.';
-    });
+  const observer = new IntersectionObserver(([entry]) => { active = entry.isIntersecting; controls.enabled = active; },{threshold:.05});
+  observer.observe(host);
+  const handlers = new Map<HTMLButtonElement,()=>void>();
+  document.querySelectorAll<HTMLButtonElement>('.ship-choice').forEach((button) => {
+    const handler = (): void => { craftGroups.forEach((craft,id) => { craft.visible = id === button.dataset.ship; }); };
+    handlers.set(button,handler);
+    button.addEventListener('click',handler);
   });
-  selectCraft(selected);
-
-  const observer = new IntersectionObserver(([entry]) => {
-    active = entry.isIntersecting;
-    if (controls) controls.enabled = active;
-    if (viewport) viewport.classList.toggle('is-active', active);
-  }, { threshold: 0.24 });
-  if (section) observer.observe(section);
-
+  function initialise(): void {
+    if (renderer || failed) return;
+    try {
+      renderer = new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1));
+      renderer.toneMappingExposure = .85;
+      resize();
+    } catch { failed = true; canvas.remove(); }
+  }
   return {
     get isActive() { return active; },
-    update(delta) {
-      if (active && !previousActive) {
-        camera.position.set(0, 0.8, 21);
-        camera.lookAt(0, 0, 0);
-        if (controls) {
-          controls.target.set(0, 0, 0);
-          controls.update();
-        }
-      }
-      if (controls) controls.update();
-      previousActive = active;
-      const craft = craftGroups.get(selected);
-      if (craft && !active) craft.rotation.y += delta * 0.08;
+    update() {
+      if (!active) return;
+      initialise();
+      if (!renderer) return;
+      controls.update();
+      renderer.render(scene,camera);
+      canvas.dataset.rendered = 'true';
     },
-    resize() { controls?.update(); },
+    resize,
     dispose() {
       observer.disconnect();
-      controls?.dispose();
-      scene.remove(group);
-      craftGroups.forEach((craft) => {
-        craft.traverse((object) => {
-          if (object instanceof Mesh) {
-            object.geometry.dispose();
-            if (Array.isArray(object.material)) object.material.forEach((item) => item.dispose());
-            else if (object.material !== engineMaterial) object.material.dispose();
-          }
-        });
-      });
+      controls.dispose();
+      handlers.forEach((handler,button) => button.removeEventListener('click',handler));
+      const materials = new Set<MeshStandardMaterial>();
+      craftGroups.forEach((craft) => craft.traverse((object) => {
+        if (object instanceof Mesh) {
+          object.geometry.dispose();
+          if (object.material instanceof MeshStandardMaterial) materials.add(object.material);
+        }
+      }));
+      materials.forEach((material) => material.dispose());
       engineMaterial.dispose();
-      if (scene.environment === environmentTarget.texture) scene.environment = previousEnvironment;
-      environmentTarget.dispose();
+      grid.geometry.dispose();
+      grid.material.dispose();
+      renderer?.dispose();
+      canvas.remove();
     },
   };
 }

@@ -29,7 +29,8 @@ export interface GalaxySceneController {
 export function createGalaxyScene(scene: Scene, camera: PerspectiveCamera, particleScale = 1): GalaxySceneController {
   const group = new Group();
   group.position.set(0, -3, -23);
-  const count = 150000;
+  group.visible = false;
+  const count = 18000;
   const particleLimit = window.innerWidth < 700 ? 0.4 : 1;
   const positions = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
@@ -99,6 +100,9 @@ export function createGalaxyScene(scene: Scene, camera: PerspectiveCamera, parti
     get isFlying() { return isFlying; },
     cameraTarget,
     update(delta, elapsed) {
+      const rect = document.getElementById('galaxy')?.getBoundingClientRect();
+      group.visible = Boolean(rect && rect.top < innerHeight * 0.55 && rect.bottom > innerHeight * 0.45);
+      if (!group.visible) return;
       group.rotation.y += delta * 0.012;
       material.uniforms.uTime.value = elapsed;
 

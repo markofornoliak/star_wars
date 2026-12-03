@@ -13,7 +13,7 @@ void main() {
   point.xz = mat2(cosine, -sine, sine, cosine) * point.xz;
   vec4 viewPosition = modelViewMatrix * vec4(point, 1.0);
   gl_Position = projectionMatrix * viewPosition;
-  gl_PointSize = clamp(aSize * (180.0 / max(1.0, -viewPosition.z)), 1.0, 5.0);
+  gl_PointSize = clamp(aSize * (55.0 / max(1.0, -viewPosition.z)), 1.0, 2.0);
   vHue = aHue;
   vDepth = clamp(1.0 - length(point) / 18.0, 0.0, 1.0);
 }

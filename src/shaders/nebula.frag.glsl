@@ -30,5 +30,5 @@ void main() {
   float haze = smoothstep(0.24, 0.82, field)
     * (0.25 + 0.75 * pow(1.0 - abs(vNormal.z), 1.6));
   vec3 colour = mix(vec3(0.035, 0.07, 0.14), uAccent, haze);
-  gl_FragColor = vec4(colour, haze * 0.18);
+  gl_FragColor = vec4(colour, haze * 0.045);
 }

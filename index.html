@@ -25,7 +25,7 @@
         <div class="preloader-orbit" aria-hidden="true"></div>
         <p class="eyebrow">LONG-RANGE NAVIGATION / ONLINE</p>
         <p class="preloader-count"><span id="load-count">00</span><span class="muted"> / 100</span></p>
-        <button id="jump-start" class="text-button" type="button">INITIALIZE JOURNEY <span aria-hidden="true">↗</span></button>
+        <button id="jump-start" class="text-button" type="button" disabled>INITIALIZE JOURNEY <span aria-hidden="true">↗</span></button>
       </div>
       <header class="topbar">
         <a class="wordmark" href="#hero" aria-label="Galactic Navigator home">GN<span> / 01</span></a>
@@ -54,7 +54,6 @@
             <a class="line-link reveal" href="#transmission"><span>BEGIN TRANSMISSION</span><i>↓</i></a>
             <div class="hero-coordinates"><span>SECTOR 07 / OUTER RIM</span><span>38° 12′ 04″ / DEEP SPACE</span></div>
           </div>
-          <div class="hero-side-note">THE GALAXY IS NOT AS FAR AWAY AS IT SEEMS</div>
         </section>
         <section id="transmission" class="scene-section crawl-section" data-scene="crawl">
           <div class="section-shell narrow-shell">
@@ -163,7 +162,7 @@
               <span class="data-caption">RELEASE CHRONOLOGY / NINE EPISODES + SELECTED SERIES</span>
               <div><button id="timeline-prev" class="timeline-arrow" type="button" aria-label="Previous timeline entry">←</button><button id="timeline-next" class="timeline-arrow" type="button" aria-label="Next timeline entry">→</button></div>
             </div>
-            <div class="timeline-viewport" id="timeline-viewport">
+            <div class="timeline-viewport" id="timeline-viewport" tabindex="0" role="region" aria-label="Release chronology">
               <div class="timeline-track" id="timeline-track" aria-label="Star Wars films and series by release year"></div>
             </div>
             <p class="timeline-hint">DRAG / SCROLL TO EXPLORE · USE ← → WHEN A RECORD IS FOCUSED</p>
