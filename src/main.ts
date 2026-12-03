@@ -90,7 +90,7 @@ intro?.addEventListener('close',()=>{
   clearTimeout(introTimer);
   intro.classList.remove('playing');
   if (fromStart) document.querySelector<HTMLElement>('.hero-title')?.focus({preventScroll:true});
-  else document.querySelector<HTMLElement>('#crawl-replay')?.focus({preventScroll:true});
+  else document.querySelector<HTMLElement>('.settings summary')?.focus({preventScroll:true});
 });
 document.querySelector('#intro-skip')?.addEventListener('click',()=>intro?.close());
 const behind = [...document.querySelectorAll<HTMLElement>('.topbar,#main-content,.skip-link')];
@@ -200,6 +200,9 @@ document.querySelectorAll<HTMLButtonElement>('.ship-hotspot').forEach(button=>bu
  document.querySelectorAll('.ship-hotspot').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));highlightBlueprint(id);
 }));
 selectShip(activeShip);
+const shipViewport=document.getElementById('ship-viewport');
+shipViewport?.addEventListener('click',event=>{const target=(event.target as Element).closest<SVGElement>('[data-feature]');if(target?.dataset.feature)document.querySelector<HTMLButtonElement>('[data-hotspot="'+target.dataset.feature+'"]')?.click();});
+if(matchMedia('(pointer:fine)').matches&&!motion.matches){shipViewport?.addEventListener('pointermove',event=>{const rect=shipViewport.getBoundingClientRect();shipViewport.style.setProperty('--shift-x',((event.clientX-rect.left)/rect.width-.5)*5+'px');shipViewport.style.setProperty('--shift-y',((event.clientY-rect.top)/rect.height-.5)*5+'px');});shipViewport?.addEventListener('pointerleave',()=>{shipViewport.style.setProperty('--shift-x','0px');shipViewport.style.setProperty('--shift-y','0px');});}
 document.querySelector('#crawl-replay')?.addEventListener('click',()=>{document.querySelector<HTMLDetailsElement>('.settings')?.removeAttribute('open');playIntro(false);});
 const intelTabs=[...document.querySelectorAll<HTMLButtonElement>('.intelligence-switch [role="tab"]')];
 function selectIntel(index:number,focus=false):void{intelTabs.forEach((tab,i)=>{const active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;const panel=document.getElementById(tab.getAttribute('aria-controls')??'');if(panel)panel.hidden=!active;});if(focus)intelTabs[index]?.focus();}
@@ -216,6 +219,16 @@ const dialogName = document.querySelector<HTMLElement>('#dialog-name');
 const dialogRole = document.querySelector<HTMLElement>('#dialog-role');
 const dialogBio = document.querySelector<HTMLElement>('#dialog-bio');
 
+const silhouettes:Record<string,string>={
+ wayfinder:'M8 96 14 69 29 60 26 48 25 25 34 13 50 13 59 25 58 48 55 60 70 69 76 96Z M28 28 56 28 53 45 31 45Z',
+ 'veiled-one':'M5 96 11 67 22 55 20 34 27 16 42 5 57 16 64 34 62 55 73 67 79 96Z M31 35 53 35 50 53 34 53Z',
+ signal:'M9 96 16 70 31 61 29 52 24 46 24 28 31 19 53 19 60 28 60 46 55 52 53 61 68 70 75 96Z M18 30H66V39H18Z',
+ strategist:'M9 96 17 66 32 59 29 49 29 27 24 19 33 12 51 12 60 19 55 27 55 49 52 59 67 66 75 96Z',
+ wanderer:'M6 96 13 70 27 59 23 48 24 23 42 13 60 23 61 48 57 59 71 70 78 96Z M29 31H55V38H46V54H38V38H29Z',
+ cartographer:'M8 96 14 67 29 59 26 47 25 25 34 14 50 14 59 25 58 47 55 59 70 67 76 96Z M29 29 55 29 58 42 26 42Z M35 58H49V75H35Z',
+ archivist:'M6 96 13 67 25 58 21 41 25 22 42 10 59 22 63 41 59 58 71 67 78 96Z M30 37 54 37 52 50 42 57 32 50Z',
+ 'ashen-vow':'M7 96 14 67 29 58 25 42 28 24 32 12 37 23 42 9 47 23 52 12 56 24 59 42 55 58 70 67 77 96Z M29 37 55 37 51 49 33 49Z',
+};
 function renderCharacters(): void {
   if (!characterGrid) return;
   const query = characterSearch?.value.trim().toLowerCase() ?? '';
@@ -230,7 +243,7 @@ function renderCharacters(): void {
     card.type = 'button';
     card.className = 'character-card';
     card.setAttribute('aria-haspopup', 'dialog');
-    card.innerHTML = `<span class="character-silhouette" aria-hidden="true"><svg viewBox="0 0 84 100"><path d="M8 96 14 69 29 60 26 48 25 25 34 13 50 13 59 25 58 48 55 60 70 69 76 96Z" fill="#263646" stroke="#88a9c2" stroke-width="1"/><path d="M4 13V4H13M71 4H80V13M4 87V96H13M71 96H80V87" fill="none" stroke="#88a9c2" stroke-width="1"/></svg></span><span>${character.factionLabel} / ${character.code}</span><h3>${character.name}</h3><p>${character.tagline}</p>`;
+    card.innerHTML = `<span class="character-silhouette" aria-hidden="true"><svg viewBox="0 0 84 100"><path d="${silhouettes[character.id]??silhouettes.wayfinder}" fill="#263646" stroke="#88a9c2" stroke-width="1" fill-rule="evenodd"/><path d="M4 13V4H13M71 4H80V13M4 87V96H13M71 96H80V87" fill="none" stroke="#88a9c2" stroke-width="1"/></svg></span><span>${character.factionLabel} / ${character.code}</span><h3>${character.name}</h3><p>${character.tagline}</p>`;
     card.addEventListener('click', () => {
       if (!characterDialog || !dialogName || !dialogAffiliation || !dialogRole || !dialogBio) return;
       lastCharacterTrigger = card;

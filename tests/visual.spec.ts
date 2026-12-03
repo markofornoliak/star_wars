@@ -26,7 +26,9 @@ test('full WebGL: contrast, text geometry and document overflow', async ({ page 
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
   const ids = await page.locator('section.scene-section').evaluateAll((els) => els.map((el) => el.id));
+  ids.push('characters');
   for (const id of ids) {
+    if(id==='characters') await page.locator('#tab-personnel').click();
     await page.locator('#' + id).scrollIntoViewIfNeeded();
     await expect(canvas).toBeVisible();
     expect(await contrast(page, '#' + id), id + ' axe contrast').toEqual([]);
@@ -78,7 +80,6 @@ test('full WebGL: contrast, text geometry and document overflow', async ({ page 
     expect(findings.bad, id).toEqual([]);
     expect(findings.scrollWidth, id + ' document overflow').toBeLessThanOrEqual(findings.width + 1);
   }
-  await page.locator('#tab-personnel').click();
-  expect(await contrast(page,'#characters')).toEqual([]);
+
   expect(await contrast(page, '.topbar')).toEqual([]);
 });
