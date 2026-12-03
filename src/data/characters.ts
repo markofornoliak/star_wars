@@ -69,4 +69,51 @@ export const CHARACTERS = [
     role: "Bounty hunter",
     bio: "Boba Fett tracked the Millennium Falcon to Cloud City and delivered Han Solo to Jabba the Hutt.",
   },
+  {
+    id: "din",
+    name: "Din Djarin",
+    faction: "clans",
+    role: "Mandalorian bounty hunter",
+    bio: "Raised as a Mandalorian foundling, Din Djarin abandoned a bounty to protect Grogu from an Imperial remnant.",
+  },
+  {
+    id: "bo-katan",
+    name: "Bo-Katan Kryze",
+    faction: "clans",
+    role: "Leader of Clan Kryze",
+    bio: "Bo-Katan led Mandalorians in their return to Mandalore after the Imperial Great Purge.",
+  },
+] as const;
+
+export const FACTIONS = [
+  {
+    id: "rebel",
+    name: "Rebel Alliance",
+    description:
+      "Mon Mothma led the alliance against the Empire. The Rebels used the plans carried by Leia Organa to destroy the first Death Star at Yavin.",
+  },
+  {
+    id: "empire",
+    name: "Galactic Empire",
+    description:
+      "Palpatine turned the Republic into an Empire. Grand Moff Tarkin used its first Death Star to destroy Alderaan.",
+  },
+  {
+    id: "jedi",
+    name: "Jedi Order",
+    description:
+      "Obi-Wan Kenobi and Yoda survived Order 66. Both later trained Luke Skywalker in the ways of the Force.",
+  },
+  {
+    id: "sith",
+    name: "Sith Order",
+    description:
+      "Darth Sidious engineered the fall of the Jedi and took Anakin Skywalker as his apprentice, Darth Vader.",
+  },
+  {
+    id: "clans",
+    name: "Mandalorians",
+    description:
+      "Mandalorians are divided into clans. After the fall of the Empire, Bo-Katan Kryze united rival groups to reclaim Mandalore.",
+  },
 ] as const;

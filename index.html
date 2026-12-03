@@ -248,23 +248,30 @@
           </div>
         </div>
       </section>
-      <section id="factions" class="scene-section">
-        <div class="frame">
-          <h2>LIGHT &amp; SHADOW</h2>
+      <section
+        id="factions"
+        class="scene-section"
+        aria-labelledby="people-title"
+      >
+        <div class="frame people-frame">
+          <h2 id="people-title">Light &amp; Shadow</h2>
           <div
-            class="intelligence-switch"
+            class="people-tabs"
             role="tablist"
             aria-label="Factions and characters"
           >
             <button
               id="tab-factions"
+              type="button"
               role="tab"
               aria-selected="true"
               aria-controls="faction-panel"
             >
-              Factions</button
-            ><button
-              id="tab-personnel"
+              Factions
+            </button>
+            <button
+              id="tab-characters"
+              type="button"
               role="tab"
               aria-selected="false"
               aria-controls="characters"
@@ -278,146 +285,135 @@
             role="tabpanel"
             aria-labelledby="tab-factions"
             class="split"
+            data-affiliation="rebel"
           >
-            <div class="record feature" aria-live="polite">
-              <p class="eyebrow" id="faction-class"></p>
-              <h3 id="faction-name"></h3>
-              <p id="faction-description"></p>
+            <div class="record faction-story" aria-live="polite">
+              <h3 id="faction-name">Rebel Alliance</h3>
+              <p id="faction-description">
+                Mon Mothma led the alliance against the Empire. The Rebels used
+                the plans carried by Leia Organa to destroy the first Death Star
+                at Yavin.
+              </p>
             </div>
-            <div class="choices vertical" aria-label="Select a faction">
-              <button
-                type="button"
-                class="faction-choice"
-                data-faction="jedi"
-                aria-pressed="true"
-              >
-                Jedi Order</button
-              ><button
-                type="button"
-                class="faction-choice"
-                data-faction="sith"
-                aria-pressed="false"
-              >
-                Sith Order</button
-              ><button
-                type="button"
-                class="faction-choice"
-                data-faction="rebel"
-                aria-pressed="false"
-              >
-                Rebel Alliance</button
-              ><button
-                type="button"
-                class="faction-choice"
-                data-faction="empire"
-                aria-pressed="false"
-              >
-                Galactic Empire</button
-              ><button
-                type="button"
-                class="faction-choice"
-                data-faction="clans"
-                aria-pressed="false"
-              >
+            <div
+              class="choices vertical faction-choices"
+              role="group"
+              aria-label="Select a faction"
+            >
+              <button type="button" data-faction="rebel" aria-pressed="true">
+                Rebel Alliance
+              </button>
+              <button type="button" data-faction="empire" aria-pressed="false">
+                Galactic Empire
+              </button>
+              <button type="button" data-faction="jedi" aria-pressed="false">
+                Jedi Order
+              </button>
+              <button type="button" data-faction="sith" aria-pressed="false">
+                Sith Order
+              </button>
+              <button type="button" data-faction="clans" aria-pressed="false">
                 Mandalorians
               </button>
             </div>
           </div>
           <div
             id="characters"
+            class="character-stage"
             role="tabpanel"
-            aria-labelledby="tab-personnel"
+            aria-labelledby="tab-characters"
             hidden
           >
+            <div
+              class="record character-story"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <p id="character-role" class="eyebrow"></p>
+              <h3 id="character-name"></h3>
+              <p id="character-bio"></p>
+            </div>
             <div class="character-tools">
-              <label for="character-search">Search characters</label
-              ><input
+              <label for="character-search">Search characters</label>
+              <input
                 id="character-search"
                 type="search"
                 placeholder="Name or role"
                 autocomplete="off"
               />
-              <div class="choices" aria-label="Filter by affiliation">
+              <div
+                class="choices character-filters"
+                role="group"
+                aria-label="Filter by affiliation"
+              >
+                <button type="button" data-filter="all" aria-pressed="true">
+                  All
+                </button>
+                <button type="button" data-filter="jedi" aria-pressed="false">
+                  Jedi
+                </button>
+                <button type="button" data-filter="sith" aria-pressed="false">
+                  Sith
+                </button>
+                <button type="button" data-filter="rebel" aria-pressed="false">
+                  Rebels
+                </button>
+                <button type="button" data-filter="empire" aria-pressed="false">
+                  Empire
+                </button>
+                <button type="button" data-filter="clans" aria-pressed="false">
+                  Mandalorians
+                </button>
                 <button
                   type="button"
-                  class="filter-chip"
-                  data-filter="all"
-                  aria-pressed="true"
-                >
-                  All</button
-                ><button
-                  type="button"
-                  class="filter-chip"
-                  data-filter="jedi"
-                  aria-pressed="false"
-                >
-                  Jedi</button
-                ><button
-                  type="button"
-                  class="filter-chip"
-                  data-filter="sith"
-                  aria-pressed="false"
-                >
-                  Sith</button
-                ><button
-                  type="button"
-                  class="filter-chip"
-                  data-filter="rebel"
-                  aria-pressed="false"
-                >
-                  Rebels</button
-                ><button
-                  type="button"
-                  class="filter-chip"
-                  data-filter="empire"
-                  aria-pressed="false"
-                >
-                  Empire</button
-                ><button
-                  type="button"
-                  class="filter-chip"
                   data-filter="independent"
                   aria-pressed="false"
                 >
                   Independent
                 </button>
               </div>
-            </div>
-            <div class="split">
-              <div class="record feature" aria-live="polite">
-                <p id="character-role" class="eyebrow"></p>
-                <h3 id="character-name"></h3>
-                <p id="character-bio"></p>
-              </div>
               <div
                 id="character-grid"
-                class="choices vertical"
+                class="choices"
+                role="group"
                 aria-label="Matching characters"
               ></div>
             </div>
           </div>
         </div>
       </section>
-      <section id="archive" class="scene-section">
+      <section
+        id="archive"
+        class="scene-section"
+        aria-labelledby="timeline-heading"
+      >
         <div class="frame">
-          <h2>TIMELINE</h2>
+          <h2 id="timeline-heading">Timeline</h2>
           <div
             class="timeline"
             tabindex="0"
             aria-label="Film and series release chronology"
           >
-            <div class="record feature" aria-live="polite">
-              <p id="timeline-category" class="eyebrow"></p>
-              <p id="timeline-year" class="year"></p>
-              <h3 id="timeline-title"></h3>
-              <p id="timeline-description"></p>
+            <div class="release" aria-live="polite" aria-atomic="true">
+              <p id="timeline-year" class="year">1977</p>
+              <div class="record">
+                <p id="timeline-category" class="eyebrow">Episode IV</p>
+                <h3 id="timeline-title">A New Hope</h3>
+                <p id="timeline-description">
+                  Luke Skywalker joins the Rebel Alliance and destroys the Death
+                  Star at Yavin.
+                </p>
+              </div>
             </div>
             <div class="timeline-controls">
-              <button id="timeline-prev" type="button">← Previous</button
-              ><label class="sr-only" for="timeline-select"
+              <button id="timeline-prev" type="button" disabled>
+                Previous
+              </button>
+              <label class="sr-only" for="timeline-select"
                 >Select release</label
-              ><select id="timeline-select"></select
-              ><button id="timeline-next" type="button">Next →</button>
+              >
+              <select id="timeline-select"></select>
+              <button id="timeline-next" type="button">Next</button>
             </div>
           </div>
         </div>

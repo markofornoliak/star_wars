@@ -101,7 +101,7 @@ export const TIMELINE: TimelineRecord[] = [
     id: "series-rebels",
     category: "SELECTED SERIES",
     year: 2014,
-    title: "Rebels",
+    title: "Star Wars Rebels",
     description: "Ezra Bridger joins the crew of the Ghost on Lothal.",
   },
   {
@@ -137,7 +137,7 @@ export const TIMELINE: TimelineRecord[] = [
     id: "series-maul",
     category: "SELECTED SERIES",
     year: 2026,
-    title: "Maul — Shadow Lord",
+    title: "Maul – Shadow Lord",
     description: "The series follows Maul after the Clone Wars.",
   },
 ];

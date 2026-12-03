@@ -1,7 +1,7 @@
 import "@fontsource/libre-franklin/latin-400.css";
 import "@fontsource/libre-franklin/latin-900.css";
 import "./styles/main.css";
-import { CHARACTERS } from "./data/characters";
+import { CHARACTERS, FACTIONS } from "./data/characters";
 import { PLANETS } from "./data/planets";
 import { SYSTEMS } from "./data/systems";
 import { TIMELINE } from "./data/timeline";
@@ -81,40 +81,12 @@ function system(id: string) {
 bind("[data-map-system]", "mapSystem", system);
 system("tatooine");
 
-const factions: Record<string, [string, string, string]> = {
-  jedi: [
-    "Jedi Order",
-    "Guardians of peace",
-    "Obi-Wan Kenobi and Yoda survived Order 66 and later trained Luke Skywalker.",
-  ],
-  sith: [
-    "Sith Order",
-    "The dark side",
-    "Darth Sidious and Darth Vader ruled the Empire until the Battle of Endor.",
-  ],
-  rebel: [
-    "Rebel Alliance",
-    "Resistance",
-    "Leia Organa and the Rebel fleet destroyed the Death Star at Yavin.",
-  ],
-  empire: [
-    "Galactic Empire",
-    "Imperial rule",
-    "Emperor Palpatine dissolved the Senate as the first Death Star became operational.",
-  ],
-  clans: [
-    "Mandalorians",
-    "Clans and creed",
-    "Din Djarin protected Grogu after the fall of the Empire.",
-  ],
-};
 function faction(id: string) {
-  const record = factions[id];
-  if (!record) return;
+  const group = FACTIONS.find((entry) => entry.id === id);
+  if (!group) return;
   mark("[data-faction]", "faction", id);
-  text("faction-name", record[0]);
-  text("faction-class", record[1]);
-  text("faction-description", record[2]);
+  text("faction-name", group.name);
+  text("faction-description", group.description);
   document.getElementById("faction-panel")!.dataset.affiliation = id;
 }
 bind("[data-faction]", "faction", faction);
@@ -133,10 +105,15 @@ function tab(index: number, focus = false) {
 tabs.forEach((b, i) => {
   b.addEventListener("click", () => tab(i));
   b.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      tab(1 - i, true);
-    }
+    const next = {
+      ArrowLeft: (i + tabs.length - 1) % tabs.length,
+      ArrowRight: (i + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    tab(next, true);
   });
 });
 let filter = "all",
@@ -147,7 +124,15 @@ function characters() {
   const records = CHARACTERS.filter(
     (x) =>
       (filter === "all" || x.faction === filter) &&
-      [x.name, x.role, x.bio].join(" ").toLowerCase().includes(q),
+      [
+        x.name,
+        x.role,
+        x.bio,
+        FACTIONS.find((group) => group.id === x.faction)?.name,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(q),
   );
   const grid = document.getElementById("character-grid")!;
   grid.replaceChildren();
@@ -169,6 +154,7 @@ function characters() {
     b.addEventListener("click", () => show(record.id));
     grid.append(b);
   }
+  grid.hidden = records.length === 0;
   show(characterId);
 }
 bind("[data-filter]", "filter", (id) => {

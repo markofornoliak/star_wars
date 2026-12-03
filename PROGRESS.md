@@ -13,9 +13,15 @@
 - Built the Worlds frame around a single flat color marker and concrete location details. All six selections work.
 - Stage A deployed and verified at the public URL on revision `e3ef788`.
 
+## Stage C · Factions, Characters and Timeline
+
+- Built separate faction and character views with keyboard-operable tabs, affiliation filters and name search. Added Din Djarin and Bo-Katan Kryze to cover the Mandalorians.
+- Separated the year from the film or series title in the chronological frame. Kept the release selector and keyboard controls.
+- Stage B deployed and verified at the public URL on revision `af56055`.
+
 ## Visual review · cycle 0
 
 Open:
 
-- Verify Stage B on GitHub Pages.
+- Verify Stage C on GitHub Pages.
 - Inspect every frame on the three requested viewport sizes across at least three live cycles.

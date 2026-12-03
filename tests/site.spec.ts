@@ -51,11 +51,11 @@ test("navigation, factual records, filters, chronology, fleet and replay", async
   await expect(page.locator("#universe")).toHaveAttribute("data-jumps", "1");
   await page.locator("[data-faction=sith]").click();
   await expect(page.locator("#faction-name")).toHaveText("Sith Order");
-  await page.locator("#tab-personnel").click();
+  await page.locator("#tab-characters").click();
   await page.locator("[data-filter=jedi]").click();
   await expect(page.locator("[data-character]")).toHaveCount(3);
   await page.locator("[data-filter=all]").click();
-  await expect(page.locator("[data-character]")).toHaveCount(10);
+  await expect(page.locator("[data-character]")).toHaveCount(12);
   await page.locator("#character-search").fill("Leia Organa");
   await page.locator("[data-character=leia]").click();
   await expect(page.locator("#character-name")).toHaveText("Leia Organa");

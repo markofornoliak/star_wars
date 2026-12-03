@@ -56,7 +56,7 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
   ];
   const findings: Record<string, string[]> = {};
   for (const id of ids) {
-    if (id === "characters") await page.locator("#tab-personnel").click();
+    if (id === "characters") await page.locator("#tab-characters").click();
     const section = page.locator("#" + id);
     await section.evaluate((el) =>
       el.scrollIntoView({ block: "start", behavior: "instant" }),
