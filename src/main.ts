@@ -1,7 +1,9 @@
-import '@fontsource/manrope/latin-400.css';
-import '@fontsource/manrope/latin-500.css';
-import '@fontsource/manrope/latin-600.css';
-import '@fontsource/unbounded/latin-500.css';
+import '@fontsource/archivo/latin-800.css';
+import '@fontsource/archivo/latin-900.css';
+import '@fontsource/libre-franklin/latin-400.css';
+import '@fontsource/libre-franklin/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import './styles/main.css';
 import { CHARACTERS } from './data/characters';
 import { TIMELINE } from './data/timeline';
@@ -15,11 +17,11 @@ const sectionNumber = document.querySelector<HTMLElement>('#section-number');
 const sections = [...document.querySelectorAll<HTMLElement>('.scene-section')];
 
 const accentColours: Record<string, string> = {
-  blue: '#74caff',
+  blue: '#4FC3FF',
   green: '#8de8b2',
-  red: '#ff5b67',
+  red: '#FF3B3B',
   purple: '#c4a0ff',
-  yellow: '#f0d47a',
+  yellow: '#FFE81F',
 };
 
 function updateScrollUI(): void {
