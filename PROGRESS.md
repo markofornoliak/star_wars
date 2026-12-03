@@ -5,7 +5,6 @@
 - Preserved the existing backup tag on `9ccf538`, the last revision before the reset began.
 - Rebuilt the opening and hero with Libre Franklin, a sparse Canvas 2D sky based on the old near-black field, light scroll parallax, a film wipe and a single hyperspace jump.
 - Removed superseded screenshots, reports, credit duplicates and image/report generators. The backup retains them.
-- Stage B: refine Galaxy and Worlds. Stage C: refine Factions, Characters and Timeline. Stage D: refine Fleet and Finale.
 
 ## Stage B · Galaxy and Worlds
 
@@ -26,12 +25,7 @@
 - The hero link triggers the one-time Canvas 2D jump. Wipes preserve hash history and move keyboard focus to the selected scene.
 - Stage C deployed and verified at the public URL on revision `913a71d`.
 
-## Visual review · cycle 2
-
-Open:
-
-- Verify the widened mobile crawl and uppercase secondary headings on the public build.
-- Complete cycle 3 and verify the final public revision.
+## Stage E · visual review · cycle 3 complete
 
 ### Cycle 1 · public revision `970ca28`
 
@@ -54,3 +48,17 @@ Captured and reviewed another 33 public screenshots at the same three sizes. The
 - Section captions: secondary headings retained mixed case across Worlds, People, Timeline and Fleet. Set display headings in uppercase with tracking and tune their sizes for the longer names.
 - Galaxy, Factions and Characters remain distinguishable without repeating card layouts. Fleet and Finale retain one narrative subject per frame.
 - The visual regression now measures the brightest rendered sky against the main text, verifies the deployed revision, and detects content outside the frame as well as collisions.
+
+### Cycle 3 · public revision `6ca0174`
+
+Captured and reviewed all 33 public frames at the three requested sizes. The mobile opening crawl remains legible deeper into its movement. The tracked uppercase headings fit and leave clear space around the body text. The mobile Characters frame has space below the last name. The background stays subdued, with only the selected faction rule and world markers carrying localized color.
+
+Each frame has a distinct subject tied to the films or series: Leia’s opening, the named systems, Tatooine under two suns, the Rebel Alliance and its people, the 1977 release, Luke’s X-wing, and the closing at Endor. Checked text boundaries, horizontal overflow, overlap, contrast, keyboard navigation, Skip, reduced motion and requests.
+
+## Stage F · evidence
+
+The final desktop and mobile images come from cycle 3. The Pages workflow verifies its own revision at the public address and captures all three viewports after deployment.
+
+## Open defects
+
+0
