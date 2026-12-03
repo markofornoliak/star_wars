@@ -41,7 +41,8 @@ h3,
   font-weight: 900;
 }
 h1,
-h2 {
+h2,
+h3 {
   text-transform: uppercase;
 }
 h2 {
@@ -51,7 +52,8 @@ h2 {
   letter-spacing: 0.075em;
 }
 h3 {
-  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  letter-spacing: 0.035em;
+  font-size: clamp(2rem, 4.05vw, 4.25rem);
   line-height: 1.11;
   overflow-wrap: anywhere;
 }
@@ -329,7 +331,7 @@ body::after {
   margin-block: clamp(1.25rem, 4vw, 3.25rem);
 }
 .world-story h3 {
-  font-size: clamp(2.5rem, 6.3vw, 6.6rem);
+  font-size: clamp(2.35rem, 5.4vw, 5.65rem);
 }
 .planet-marker {
   justify-self: center;
@@ -406,7 +408,7 @@ body::after {
   gap: 1rem;
 }
 .faction-story h3 {
-  font-size: clamp(2.5rem, 6.4vw, 6rem);
+  font-size: clamp(2.25rem, 5.65vw, 5.65rem);
 }
 .faction-story::before {
   content: "";
@@ -688,6 +690,18 @@ html:has(#intro-dialog[open]) {
     grid-row: 1;
   }
 }
+@media (max-width: 620px) {
+  .crawl-plane {
+    transform: rotateX(21deg);
+  }
+  .crawl-travel {
+    width: 92%;
+    font-size: clamp(1.16rem, 4.8vw, 1.5rem);
+  }
+  .character-story h3 {
+    font-size: clamp(1.56rem, 6.75vw, 2.35rem);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -739,7 +753,7 @@ html:has(#intro-dialog[open]) {
   gap: clamp(1.25rem, 5vw, 5rem);
 }
 .fleet-story h3 {
-  font-size: clamp(2.85rem, 7.7vw, 8rem);
+  font-size: clamp(2.6rem, 6.6vw, 7rem);
   line-height: 0.96;
   text-wrap: balance;
 }

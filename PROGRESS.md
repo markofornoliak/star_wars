@@ -26,12 +26,12 @@
 - The hero link triggers the one-time Canvas 2D jump. Wipes preserve hash history and move keyboard focus to the selected scene.
 - Stage C deployed and verified at the public URL on revision `913a71d`.
 
-## Visual review · cycle 1
+## Visual review · cycle 2
 
 Open:
 
-- Recheck the crawl, hero action, map labels, mobile character list and release year on the revised public build.
-- Complete two further live review cycles.
+- Verify the widened mobile crawl and uppercase secondary headings on the public build.
+- Complete cycle 3 and verify the final public revision.
 
 ### Cycle 1 · public revision `970ca28`
 
@@ -45,3 +45,12 @@ Captured and reviewed 33 screenshots at 1440 × 900, 768 × 1024 and 390 × 844.
 - Characters: the bottom six names fell below the mobile frame. Compact the heading, tabs and name list.
 - Timeline: the release year lacked the typographic weight to anchor its frame.
 - Fleet and Finale: the ship copy and Endor closing fit the frame and have no placeholder artwork or decorative panels.
+
+### Cycle 2 · public revision `47ddbd6`
+
+Captured and reviewed another 33 public screenshots at the same three sizes. The mobile name list fits, with 41 pixels below the last name in the default view. The hero action reads with its caption, the map labels remain distinct and the release year anchors Timeline.
+
+- Intro: the late crawl still compresses comparatively early on mobile. Widen it and soften the perspective at this size.
+- Section captions: secondary headings retained mixed case across Worlds, People, Timeline and Fleet. Set display headings in uppercase with tracking and tune their sizes for the longer names.
+- Galaxy, Factions and Characters remain distinguishable without repeating card layouts. Fleet and Finale retain one narrative subject per frame.
+- The visual regression now measures the brightest rendered sky against the main text, verifies the deployed revision, and detects content outside the frame as well as collisions.

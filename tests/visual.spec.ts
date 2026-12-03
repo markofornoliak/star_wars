@@ -26,7 +26,23 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
     if (u.protocol.startsWith("http") && u.origin !== origin)
       external.push(req.url());
   });
-  await page.goto("./");
+  page.on("requestfailed", (request) =>
+    errors.push(request.url() + ": " + request.failure()?.errorText),
+  );
+  page.on("response", (response) => {
+    if (response.status() >= 400)
+      errors.push(response.status() + ": " + response.url());
+  });
+  await page.goto(
+    process.env.SITE_URL && process.env.GITHUB_SHA
+      ? "./?revision=" + process.env.GITHUB_SHA
+      : "./",
+  );
+  const revision = await page
+    .locator('meta[name="site-revision"]')
+    .getAttribute("content");
+  if (process.env.SITE_URL && process.env.GITHUB_SHA)
+    expect(revision).toBe(process.env.GITHUB_SHA);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect(page.locator("#intro-dialog")).toBeVisible();
   for (const [name, time] of [
@@ -40,10 +56,44 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
         a.currentTime = ms;
       }
     }, time);
-    await page.screenshot({ path: join(output, name + ".png") });
+    await page.screenshot({ path: join(output, name + ".jpg"), quality: 94 });
   }
   await page.locator("#intro-skip").click();
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  await expect(page.locator("#universe")).toHaveAttribute(
+    "data-rendered",
+    "true",
+  );
+  const skyContrast = await page.locator("#universe").evaluate((element) => {
+    const canvas = element as HTMLCanvasElement;
+    const rgba = canvas
+      .getContext("2d")!
+      .getImageData(0, 0, canvas.width, canvas.height).data;
+    const brightest = [0, 0, 0];
+    for (let pixel = 0; pixel < rgba.length; pixel += 4) {
+      for (let channel = 0; channel < 3; channel += 1) {
+        brightest[channel] = Math.max(
+          brightest[channel],
+          rgba[pixel + channel],
+        );
+      }
+    }
+
+    // The grain layer can add at most 9 levels per channel.
+    const background = brightest.map((channel) => Math.min(255, channel + 9));
+    const text = getComputedStyle(document.body)
+      .color.match(/[\d.]+/g)!
+      .map(Number);
+    const luminance = (channels: number[]) =>
+      channels.slice(0, 3).reduce((total, channel, index) => {
+        const srgb = channel / 255;
+        const linear =
+          srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+        return total + linear * [0.2126, 0.7152, 0.0722][index];
+      }, 0);
+    return (luminance(text) + 0.05) / (luminance(background) + 0.05);
+  });
+  expect(skyContrast).toBeGreaterThanOrEqual(7);
   const ids = [
     "hero",
     "galaxy",
@@ -64,7 +114,14 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
         el.scrollIntoView({ block: "start", behavior: "instant" }),
       );
     await page.mouse.move(1, 1);
-    await page.screenshot({ path: join(output, id + ".png") });
+    const filenames: Record<string, string> = {
+      archive: "timeline",
+      hangar: "fleet",
+    };
+    await page.screenshot({
+      path: join(output, (filenames[id] ?? id) + ".jpg"),
+      quality: 94,
+    });
     const result = await section.evaluate((el) => {
       const errors: string[] = [];
       const samples: { el: Element; rect: DOMRect; text: string }[] = [];
@@ -77,6 +134,9 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
             return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
           })
           .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const headerBottom = document
+        .querySelector(".topbar")!
+        .getBoundingClientRect().bottom;
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         const p = n.parentElement,
@@ -108,6 +168,8 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
         for (const rect of rects) {
           if (rect.left < -1 || rect.right > innerWidth + 1)
             errors.push("Overflow: " + t);
+          if (rect.top < headerBottom - 2 || rect.bottom > innerHeight + 2)
+            errors.push("Outside the frame: " + t);
           samples.push({ el: p, rect, text: t });
         }
       }
@@ -141,18 +203,13 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
       return r.violations.map((v) => v.nodes.map((n) => n.target).join(","));
     }, "#" + id);
     findings[id] = [...result, ...axe];
-    if (id === "characters" || id === "galaxy" || id === "hangar") {
-      await section.evaluate((el) =>
-        el.scrollIntoView({ block: "end", behavior: "instant" }),
-      );
-      await page.screenshot({ path: join(output, id + "-lower.png") });
-    }
   }
   await writeFile(
     join(output, "findings.json"),
     JSON.stringify(
       {
-        revision: process.env.GITHUB_SHA,
+        revision,
+        skyContrast,
         viewport: page.viewportSize(),
         url: page.url(),
         findings,
