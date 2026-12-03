@@ -3,6 +3,7 @@ import "@fontsource/libre-franklin/latin-900.css";
 import "./styles/main.css";
 import { CHARACTERS, FACTIONS } from "./data/characters";
 import { PLANETS } from "./data/planets";
+import { SHIPS } from "./data/ships";
 import { SYSTEMS } from "./data/systems";
 import { TIMELINE } from "./data/timeline";
 import { startSky } from "./engine/sky";
@@ -26,42 +27,35 @@ const bind = (selector: string, key: string, fn: (id: string) => void) =>
 const sky = startSky(motion);
 const intro = document.querySelector<HTMLDialogElement>("#intro-dialog")!;
 let introTimer = 0;
-function playIntro() {
+const replay = document.querySelector<HTMLButtonElement>("#crawl-replay")!;
+let introReturn: HTMLElement;
+function playIntro(returnFocus: HTMLElement) {
   if (intro.open) return;
   intro.classList.toggle("static-intro", motion.matches);
+  introReturn = returnFocus;
   intro.showModal();
-  intro.classList.add("playing");
   document.getElementById("intro-skip")?.focus({ preventScroll: true });
   if (!motion.matches)
     introTimer = window.setTimeout(() => intro.close(), 35200);
 }
 intro.addEventListener("close", () => {
   clearTimeout(introTimer);
-  intro.classList.remove("playing");
-  document
-    .querySelector<HTMLAnchorElement>(".wordmark")
-    ?.focus({ preventScroll: true });
+  introReturn.focus({ preventScroll: true });
 });
 document
   .getElementById("intro-skip")
   ?.addEventListener("click", () => intro.close());
-document.getElementById("crawl-replay")?.addEventListener("click", playIntro);
-playIntro();
+replay.addEventListener("click", () => playIntro(replay));
+playIntro(document.getElementById("main-content")!);
 motion.addEventListener("change", () => {
   if (intro.open && motion.matches) {
     clearTimeout(introTimer);
     intro.classList.add("static-intro");
   }
 });
-function jump() {
-  if (!motion.matches) sky.jump();
-}
-let planetId = "";
 function planet(id: string) {
-  const p = PLANETS.find((x) => x.id === id);
+  const p = PLANETS.find((entry) => entry.id === id);
   if (!p) return;
-  if (planetId && planetId !== id) jump();
-  planetId = id;
   document.getElementById("worlds")!.dataset.world = id;
   mark("[data-planet]", "planet", id);
   text("planet-class", p.classification);
@@ -164,62 +158,29 @@ bind("[data-filter]", "filter", (id) => {
 });
 search.addEventListener("input", characters);
 characters();
-const ships: Record<string, [string, string, string, string, string, string]> =
-  {
-    wraith: [
-      "X-Wing",
-      "Rebel starfighter",
-      "Luke Skywalker flew an X-wing at the Battle of Yavin.",
-      "Four sublight engines power the fighter.",
-      "Its S-foils open into an X-shaped combat configuration.",
-      "One pilot flies with an astromech droid.",
-    ],
-    courier: [
-      "Millennium Falcon",
-      "Modified light freighter",
-      "Han Solo and Chewbacca flew the Falcon during the rescue of Princess Leia.",
-      "Its modified hyperdrive is central to the Kessel Run.",
-      "The freighter has an offset cockpit and forward mandibles.",
-      "Han Solo and Chewbacca usually fly together.",
-    ],
-    interceptor: [
-      "TIE Fighter",
-      "Imperial fighter",
-      "TIE fighters pursued the Falcon after its escape from the Death Star.",
-      "Twin ion engines give the fighter its name.",
-      "A central cockpit sits between two solar panels.",
-      "The standard fighter carries one pilot.",
-    ],
-    bastion: [
-      "Star Destroyer",
-      "Imperial capital ship",
-      "The Devastator captured Princess Leia’s Tantive IV above Tatooine.",
-      "Large sublight engines propel the ship.",
-      "The wedge-shaped hull carries fighters and weapons.",
-      "A command bridge overlooks the hull.",
-    ],
-  };
-let shipId = "wraith";
+type Ship = (typeof SHIPS)[number];
+type ShipTopic = keyof Ship["details"];
+let currentShip: Ship = SHIPS[0];
+function shipTopic(topic: string) {
+  const details = currentShip.details;
+  if (!Object.hasOwn(details, topic)) return;
+  mark("[data-hotspot]", "hotspot", topic);
+  text("ship-annotation", details[topic as ShipTopic]);
+}
 function ship(id: string) {
-  const s = ships[id];
-  if (!s) return;
-  shipId = id;
+  const selection = SHIPS.find((entry) => entry.id === id);
+  if (!selection) return;
+  currentShip = selection;
   mark("[data-ship]", "ship", id);
-  text("ship-name", s[0]);
-  text("ship-class", s[1]);
-  text("ship-description", s[2]);
-  text("ship-annotation", "");
-  mark("[data-hotspot]", "hotspot", "");
+  text("ship-name", selection.name);
+  text("ship-class", selection.role);
+  text("ship-description", selection.description);
+  shipTopic("frame");
 }
 bind("[data-ship]", "ship", ship);
-ship(shipId);
-bind("[data-hotspot]", "hotspot", (id) => {
-  const i = ["drive", "frame", "cockpit"].indexOf(id);
-  if (i >= 0) {
-    mark("[data-hotspot]", "hotspot", id);
-    text("ship-annotation", ships[shipId][i + 3]);
-  }
-});
+bind("[data-hotspot]", "hotspot", shipTopic);
+ship(currentShip.id);
+
 const chronology = [...TIMELINE].sort((a, b) => a.year - b.year);
 let index = 0;
 const select = document.querySelector<HTMLSelectElement>("#timeline-select")!;
@@ -256,33 +217,59 @@ document.querySelector(".timeline")?.addEventListener("keydown", (e) => {
 });
 timeline(0);
 const wipe = document.getElementById("wipe")!;
-document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) =>
-  a.addEventListener("click", (e) => {
-    const target = document.querySelector(a.hash);
-    if (!target || motion.matches || a.classList.contains("skip-link")) return;
-    e.preventDefault();
+let pendingWipe = 0;
+const nav = [...document.querySelectorAll<HTMLAnchorElement>(".main-nav a")];
+
+document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  link.addEventListener("click", (event) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      link.classList.contains("skip-link")
+    )
+      return;
+    if (motion.matches) return;
+    event.preventDefault();
+    clearTimeout(pendingWipe);
     wipe.classList.remove("moving");
     void wipe.offsetWidth;
     wipe.classList.add("moving");
-    window.setTimeout(() => {
-      target.scrollIntoView({ block: "start", behavior: "instant" });
-      history.replaceState(null, "", a.hash);
-      if (a.closest("#hero")) jump();
+    pendingWipe = window.setTimeout(() => {
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+      if (link.closest("#hero")) sky.jump();
     }, 235);
-  }),
-);
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries)
-      if (entry.isIntersecting)
-        document
-          .querySelectorAll<HTMLAnchorElement>(".main-nav a")
-          .forEach((a) => {
-            if (a.hash === "#" + entry.target.id)
-              a.setAttribute("aria-current", "location");
-            else a.removeAttribute("aria-current");
-          });
-  },
-  { threshold: 0.45 },
-);
-document.querySelectorAll(".scene-section").forEach((s) => observer.observe(s));
+  });
+});
+
+const scenes = [...document.querySelectorAll<HTMLElement>(".scene-section")];
+let navFrame = 0;
+function updateNav() {
+  navFrame = 0;
+  const headerBottom = document
+    .querySelector(".topbar")!
+    .getBoundingClientRect().bottom;
+  const marker = headerBottom + (window.innerHeight - headerBottom) * 0.3;
+  const current = scenes.find((scene) => {
+    const bounds = scene.getBoundingClientRect();
+    return bounds.top <= marker && marker < bounds.bottom;
+  });
+  for (const link of nav) {
+    if (link.hash === "#" + current?.id)
+      link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+function queueNav() {
+  if (!navFrame) navFrame = requestAnimationFrame(updateNav);
+}
+window.addEventListener("scroll", queueNav, { passive: true });
+window.addEventListener("resize", queueNav, { passive: true });
+wipe.addEventListener("animationend", () => wipe.classList.remove("moving"));
+updateNav();

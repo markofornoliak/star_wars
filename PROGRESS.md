@@ -19,9 +19,16 @@
 - Separated the year from the film or series title in the chronological frame. Kept the release selector and keyboard controls.
 - Stage B deployed and verified at the public URL on revision `af56055`.
 
+## Stage D · Fleet and Finale
+
+- Replaced inherited ship identifiers with the names they represent. Added a title-led Fleet frame with two facts at a time and kept the selectable detail topics.
+- Closed the page on Endor and retained the legal notice and return link.
+- The hero link triggers the one-time Canvas 2D jump. Wipes preserve hash history and move keyboard focus to the selected scene.
+- Stage C deployed and verified at the public URL on revision `913a71d`.
+
 ## Visual review · cycle 0
 
 Open:
 
-- Verify Stage C on GitHub Pages.
+- Verify Stage D on GitHub Pages.
 - Inspect every frame on the three requested viewport sizes across at least three live cycles.

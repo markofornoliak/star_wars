@@ -418,86 +418,78 @@
           </div>
         </div>
       </section>
-      <section id="hangar" class="scene-section">
-        <div class="frame">
-          <h2>FLEET</h2>
-          <div class="split">
-            <div class="record feature" aria-live="polite">
-              <p class="eyebrow" id="ship-class"></p>
-              <h3 id="ship-name"></h3>
-              <p id="ship-description"></p>
-              <div class="choices" aria-label="Spacecraft features">
+      <section id="hangar" class="scene-section" aria-labelledby="fleet-title">
+        <div class="frame fleet-frame">
+          <h2 id="fleet-title">Fleet</h2>
+          <div class="fleet-feature">
+            <div class="record fleet-story" aria-live="polite">
+              <p class="eyebrow" id="ship-class">Rebel starfighter</p>
+              <h3 id="ship-name">X-Wing</h3>
+              <p id="ship-description">
+                Luke Skywalker flew his X-wing with R2-D2 in the attack on the
+                first Death Star.
+              </p>
+            </div>
+            <div class="fleet-detail">
+              <div
+                class="choices fleet-topics"
+                role="group"
+                aria-label="Ship details"
+              >
+                <button type="button" data-hotspot="drive" aria-pressed="false">
+                  Drive
+                </button>
+                <button type="button" data-hotspot="frame" aria-pressed="true">
+                  Design
+                </button>
                 <button
                   type="button"
-                  class="ship-hotspot"
-                  data-hotspot="drive"
-                  aria-pressed="true"
-                >
-                  Drive</button
-                ><button
-                  type="button"
-                  class="ship-hotspot"
-                  data-hotspot="frame"
-                  aria-pressed="false"
-                >
-                  Design</button
-                ><button
-                  type="button"
-                  class="ship-hotspot"
                   data-hotspot="cockpit"
                   aria-pressed="false"
                 >
                   Crew
                 </button>
               </div>
-              <p id="ship-annotation" aria-live="polite"></p>
+              <p id="ship-annotation" aria-live="polite">
+                The wings open into an X for combat.
+              </p>
             </div>
-            <div class="choices vertical" aria-label="Select a ship">
-              <button
-                type="button"
-                class="ship-choice"
-                data-ship="wraith"
-                aria-pressed="true"
-              >
-                X-Wing</button
-              ><button
-                type="button"
-                class="ship-choice"
-                data-ship="courier"
-                aria-pressed="false"
-              >
-                Millennium Falcon</button
-              ><button
-                type="button"
-                class="ship-choice"
-                data-ship="interceptor"
-                aria-pressed="false"
-              >
-                TIE Fighter</button
-              ><button
-                type="button"
-                class="ship-choice"
-                data-ship="bastion"
-                aria-pressed="false"
-              >
-                Star Destroyer
-              </button>
-            </div>
+          </div>
+          <div
+            class="choices ship-choices"
+            role="group"
+            aria-label="Select a ship"
+          >
+            <button type="button" data-ship="x-wing" aria-pressed="true">
+              X-Wing
+            </button>
+            <button type="button" data-ship="falcon" aria-pressed="false">
+              Millennium Falcon
+            </button>
+            <button type="button" data-ship="tie-fighter" aria-pressed="false">
+              TIE Fighter
+            </button>
+            <button
+              type="button"
+              data-ship="star-destroyer"
+              aria-pressed="false"
+            >
+              Star Destroyer
+            </button>
           </div>
         </div>
       </section>
-      <section id="finale" class="scene-section">
+      <section id="finale" class="scene-section" aria-labelledby="finale-title">
         <div class="frame finale-frame">
-          <h2>THE END.</h2>
-          <a class="action" href="#hero">Return to the beginning ↑</a>
+          <div class="finale-scene">
+            <h2 id="finale-title">The End</h2>
+            <p>
+              After the battle at Endor, Luke sees Anakin again, standing beside
+              Obi-Wan and Yoda.
+            </p>
+            <a class="action" href="#hero">Back to the beginning</a>
+          </div>
           <footer>
-            <details class="credits">
-              <summary>Credits</summary>
-              <p>
-                Original interface, text and Canvas 2D starfield. No official
-                images, logos or music are used.
-              </p>
-            </details>
             <p>
               Unofficial fan site. Star Wars and related names belong to
               Lucasfilm and Disney. This site is not affiliated with or endorsed

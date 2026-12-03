@@ -35,6 +35,7 @@ test("navigation, factual records, filters, chronology, fleet and replay", async
   await expect(page.locator("#intro-dialog")).toBeVisible();
   await page.locator("#intro-skip").click();
   await expect(page.locator("#intro-dialog")).toBeHidden();
+  await expect(page.locator("#main-content")).toBeFocused();
   await expect(page.locator("#universe")).toHaveAttribute(
     "data-rendered",
     "true",
@@ -44,6 +45,12 @@ test("navigation, factual records, filters, chronology, fleet and replay", async
       .locator("#universe")
       .evaluate((el) => Boolean((el as HTMLCanvasElement).getContext("2d"))),
   ).toBe(true);
+  await page.getByRole("link", { name: "Enter the galaxy" }).click();
+  await expect(page).toHaveURL(/#galaxy$/);
+  await expect(page.locator("#galaxy")).toBeFocused();
+  await expect(page.locator("#universe")).toHaveAttribute("data-jumps", "1");
+  await page.goBack();
+  await expect(page).not.toHaveURL(/#galaxy$/);
   await page.locator("[data-map-system=hoth]").click();
   await expect(page.locator("#system-name")).toHaveText("Hoth");
   await page.locator("[data-planet=hoth]").click();
@@ -63,7 +70,7 @@ test("navigation, factual records, filters, chronology, fleet and replay", async
   await expect(page.locator("#character-name")).toHaveText("No matches");
   await page.locator("#timeline-next").click();
   await expect(page.locator("#timeline-year")).toHaveText("1980");
-  await page.locator("[data-ship=courier]").click();
+  await page.locator("[data-ship=falcon]").click();
   await expect(page.locator("#ship-name")).toHaveText("Millennium Falcon");
   await page.locator("[data-hotspot=drive]").click();
   await expect(page.locator("#ship-annotation")).toContainText("hyperdrive");

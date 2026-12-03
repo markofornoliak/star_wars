@@ -58,9 +58,11 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
   for (const id of ids) {
     if (id === "characters") await page.locator("#tab-characters").click();
     const section = page.locator("#" + id);
-    await section.evaluate((el) =>
-      el.scrollIntoView({ block: "start", behavior: "instant" }),
-    );
+    await page
+      .locator(id === "characters" ? "#factions" : "#" + id)
+      .evaluate((el) =>
+        el.scrollIntoView({ block: "start", behavior: "instant" }),
+      );
     await page.mouse.move(1, 1);
     await page.screenshot({ path: join(output, id + ".png") });
     const result = await section.evaluate((el) => {

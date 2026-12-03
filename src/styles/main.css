@@ -708,3 +708,68 @@ html:has(#intro-dialog[open]) {
 .static-intro .crawl-travel h2 {
   text-align: left;
 }
+
+.scene-section:focus {
+  outline: none;
+}
+.fleet-frame {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+.fleet-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.25rem, 5vw, 5rem);
+}
+.fleet-story h3 {
+  font-size: clamp(2.85rem, 7.7vw, 8rem);
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.fleet-detail {
+  align-self: end;
+  padding-bottom: 0.2rem;
+}
+.fleet-detail p {
+  max-width: 32ch;
+}
+.fleet-topics {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.7rem;
+}
+.ship-choices {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.65rem;
+}
+.finale-frame {
+  align-content: space-between;
+  min-height: min(33rem, 69vh);
+  text-align: center;
+}
+.finale-scene {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  align-self: center;
+  padding-top: clamp(2rem, 10vh, 6rem);
+}
+.finale-scene h2 {
+  font-size: clamp(3.2rem, 11vw, 10.5rem);
+}
+.finale-scene p {
+  max-width: 40ch;
+}
+.finale-frame footer {
+  justify-self: center;
+  margin-top: 3rem;
+}
+.finale-frame footer p,
+.finale-frame footer a {
+  font-size: 0.875rem;
+}
+@media (max-width: 620px) {
+  .fleet-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
