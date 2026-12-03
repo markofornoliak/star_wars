@@ -41,7 +41,7 @@ void main(){
   vec3 p=rot*n+kind*3.1;
   float large=fbm(p*5.);float fine=fbm(p*29.);float ridge=1.-abs(2.*fbm(p*11.)-1.);
   float terrain=smoothstep(.22,.76,large*.72+fine*.28);
-  if(kind<1.5){float dunes=.5+.5*sin(p.y*31.+large*7.+fine*2.);terrain=.43+.19*large+.15*dunes+.10*ridge;}
+  if(kind<1.5){float duneNoise=fbm(p*vec3(3.,16.,7.));float dunes=.5+.5*sin(p.y*47.+large*14.+duneNoise*5.);float basins=smoothstep(.35,.68,large);terrain=.25+.26*basins+.14*dunes+.11*ridge+.18*fine;}
   if(kind>1.5&&kind<2.5)terrain=.58+.38*terrain;
   if(kind>2.5&&kind<4.5)terrain=smoothstep(.40,.56,large+fine*.1)*.52+.19;
   if(kind>4.5&&kind<5.5)terrain=.26+fine*.32+step(.965,noise(p*84.))*.38;
@@ -49,8 +49,8 @@ void main(){
   vec3 albedo=mix(vec3(.20,.22,.25),vec3(.67,.70,.73),clamp(terrain,0.,1.));
   vec3 light=normalize(vec3(-.72,.44,.53));
   float ndl=dot(n,light);float day=smoothstep(-.05,.08,ndl);
-  float relief=(noise(p*96.)-.5)*.03;
-  float lighting=.025+day*(.10+.88*max(ndl,0.));
+  float relief=(noise(p*96.)-.5)*.035+(.5-fine)*.035;
+  float lighting=.04+day*(.09+.88*max(ndl,0.));
   float fresnel=pow(1.-n.z,4.)*smoothstep(-.22,.65,ndl);
   result=albedo*(lighting+relief*day)+vec3(.30,.43,.57)*fresnel*.42;
  }

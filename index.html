@@ -23,7 +23,7 @@
       <div id="preloader" class="preloader" aria-label="Opening transmission">
         <p class="terminal-label">REBEL ARCHIVE / ACCESS TERMINAL</p>
         <div class="loader-title">GALACTIC<br>NAVIGATOR</div>
-        <p class="loader-status" id="load-count">INITIALIZING</p>
+        <p class="loader-status" id="load-count" role="status">INITIALIZING</p>
         <button id="jump-start" class="text-button" type="button" disabled>OPEN TRANSMISSION <span aria-hidden="true">→</span></button>
         <p class="terminal-label loader-footer">INDEPENDENT FAN PROJECT / 001</p>
       </div>
@@ -46,7 +46,7 @@
         <nav class="main-nav" aria-label="Main navigation">
           <a href="#galaxy">Systems</a><a href="#worlds">Worlds</a><a href="#archive">Archive</a><a href="#hangar">Hangar</a>
         </nav>
-        <div class="top-controls">
+        <details class="settings"><summary>Settings</summary><div class="top-controls">
           <label class="sr-only" for="blade-colour">Blade colour</label>
           <select id="blade-colour" class="control-select" aria-label="Accent colour">
             <option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option><option value="yellow">Yellow</option>
@@ -56,7 +56,7 @@
             <option value="auto">Auto</option><option value="high">High</option><option value="low">Low</option>
           </select>
           <button id="audio-toggle" class="micro-toggle" type="button" aria-pressed="false">AUDIO OFF</button>
-        </div>
+        </div></details>
       </header>
       <aside class="scroll-hud" aria-hidden="true"><span>FLIGHT PATH</span><div class="scroll-track"><i id="scroll-progress"></i></div><b id="section-number">01</b></aside>
       <main id="main-content">
@@ -68,7 +68,7 @@
               <p class="hero-copy">Chart distant systems, discover extraordinary worlds and uncover the forces that shape a galaxy far away.</p>
               <a class="line-link" href="#galaxy"><span>CHART THE GALAXY</span><i aria-hidden="true">→</i></a>
             </div>
-            <div class="hero-register" aria-hidden="true"><span>07 / OUTER RIM</span><span class="register-cross">+</span><span>38° 12′ 04″</span></div>
+            <div class="hero-register" aria-hidden="true"><span>07 / OUTER RIM</span><span class="register-cross" aria-hidden="true">┼</span><span>38° 12′ 04″</span></div>
             <div class="hero-baseline"><span>01 / DEEP SPACE</span><span>SCROLL TO EXPLORE ↓</span></div>
           </div>
         </section>

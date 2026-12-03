@@ -52,9 +52,11 @@ test('content, navigation controls and section layout', async ({ page }, testInf
   await page.locator('[data-hotspot="drive"]').click();
   await expect(page.locator('#ship-annotation')).toContainText('ION DRIVE');
 
+  await page.locator('.settings summary').click();
   await page.locator('#blade-colour').selectOption('purple');
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'purple');
   await expect(page.locator('#quality-select')).toHaveValue('auto');
+  await page.locator('.settings summary').click();
 
   const dimensions = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
@@ -114,7 +116,8 @@ test('WebGL2 starfield renders visible pixels', async ({ page }, testInfo) => {
   expect(result.width).toBeGreaterThan(0);
   expect(result.height).toBeGreaterThan(0);
   expect(result.colours).toBeGreaterThan(8);
-  expect(diagnostics).toEqual([]);
+  // Chromium emits a known driver performance diagnostic for this test's deliberate synchronous readPixels call.
+  expect(diagnostics.filter(message=>!message.includes('GPU stall due to ReadPixels'))).toEqual([]);
 });
 
 test('capture full WebGL baseline for visual review', async ({ page }, testInfo) => {
