@@ -4,7 +4,7 @@ import {join} from 'node:path';
 test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  test.skip(info.project.name==='webgl-disabled');
  test.setTimeout(120000);
- const output=join('docs','screens','redesign','round-01',info.project.name);
+ const output=join('docs','screens','redesign','round-02',info.project.name);
  await mkdir(output,{recursive:true});
  const errors:string[]=[];const outside:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -18,7 +18,7 @@ test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  await page.screenshot({path:join(output,'00-entry.png')});
  await page.locator('#jump-start').click();
  await expect(page.locator('#intro-dialog')).toBeVisible();
- for(const [name,ms] of [['01-line',1500],['02-title',4300],['03-crawl',14300]] as const){
+ for(const [name,ms] of [['01-line',1500],['02-title',4300],['03-crawl',15200]] as const){
   await page.locator('#intro-dialog').evaluate((el,time)=>{for(const a of el.getAnimations({subtree:true})){a.pause();a.currentTime=time;}},ms);
   await page.screenshot({path:join(output,name+'.png')});
  }
@@ -30,8 +30,10 @@ test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  const planet=page.locator('#planet-canvas');
  await expect(planet).toHaveAttribute('data-rendered','true',{timeout:30000});
  expect(await planet.evaluate(el=>Boolean((el as HTMLCanvasElement).getContext('webgl2')))).toBe(true);
+ await page.mouse.move(1,1);
  await page.screenshot({path:join(output,'05-worlds.png')});
  await page.locator('#planet-info').scrollIntoViewIfNeeded();
+ await page.mouse.move(1,1);
  await page.screenshot({path:join(output,'06-worlds-record.png')});
  await page.locator('[data-planet=hoth]').click();
  await expect(page.locator('#planet-name')).toHaveText('Hoth');

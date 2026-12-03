@@ -13,28 +13,28 @@ html{scroll-padding-top:var(--header);}
 .hero-section::before,.planets-section::before{display:none;}
 .hero-shell,.worlds-shell{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;width:100%;max-width:1440px;padding:0;margin-inline:auto;border:0;background:none;backdrop-filter:none;box-shadow:none;}
 .hero-shell::after,.worlds-shell::after{display:none;}
-.hero-copyblock{grid-column:1/9;align-self:center;padding:32px 0;background:rgba(5,6,10,.96);}
+ .hero-copyblock{grid-column:1/10;align-self:center;padding:32px 0;background:linear-gradient(90deg,rgba(5,6,10,.98) 0%,rgba(5,6,10,.98) 72%,rgba(5,6,10,.84) 88%,transparent 100%);}
 .hero-copyblock .eyebrow,.worlds-heading .eyebrow{font:400 12px/1.6 var(--mono);letter-spacing:.12em;color:var(--hud);margin-bottom:28px;}
 .hero-title,.worlds-heading h2{color:var(--gold);font-family:var(--display);font-variation-settings:'wdth' 125,'wght' 800;font-weight:800;letter-spacing:-.055em;line-height:.96;text-wrap:balance;}
 .hero-title{font-size:clamp(48px,7vw,112px);}
-.hero-copy{font:400 19px/1.6 var(--body);color:var(--ink);max-width:40ch;margin-top:30px;}
-.hero-copyblock .line-link,.preloader .text-button{display:inline-flex;justify-content:space-between;gap:40px;padding:12px 0;min-height:48px;color:var(--ink);background:var(--space);border:0;border-bottom:1px solid var(--hud);font:500 13px/1.5 var(--mono);letter-spacing:.08em;margin-top:32px;}
+ .hero-copy{font:400 20px/1.55 var(--body);color:var(--ink);max-width:44ch;margin-top:26px;}
+ .hero-copyblock .line-link,.preloader .text-button{display:inline-flex;justify-content:space-between;gap:36px;padding:14px 18px;min-height:48px;color:var(--ink);background:var(--space);border:1px solid var(--hud);font:500 13px/1.5 var(--mono);letter-spacing:.08em;margin-top:28px;}
 .hero-copyblock .line-link:hover,.preloader .text-button:hover{color:var(--gold);background:var(--space);}
-.hero-register{grid-column:10/13;align-self:center;display:grid;gap:12px;text-align:right;font:400 12px/1.5 var(--mono);letter-spacing:.12em;color:var(--hud);}
-.register-cross{font-size:64px;font-weight:400;color:var(--line);}
+ .hero-register{grid-column:10/13;align-self:end;display:grid;gap:8px;text-align:right;font:400 12px/1.5 var(--mono);letter-spacing:.12em;color:var(--hud);}
+ .register-cross{font-size:32px;font-weight:400;color:var(--line);}
 .hero-baseline{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--line);font:400 12px/1.5 var(--mono);letter-spacing:.12em;color:var(--hud);background:var(--space);}
 .planets-section{background:var(--space);}
 .worlds-heading{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;column-gap:24px;}
 .worlds-heading .eyebrow{grid-column:1/-1;margin-bottom:12px;}
-.worlds-heading h2{grid-column:1/9;font-size:clamp(38px,4.7vw,72px);}
-.worlds-heading>p:last-child{grid-column:9/-1;font:400 16px/1.6 var(--body);color:var(--muted);max-width:32ch;}
+ .worlds-heading h2{grid-column:1/9;font-size:clamp(36px,3.6vw,56px);}
+ .worlds-heading>p:last-child{grid-column:9/-1;font:400 17px/1.5 var(--body);color:var(--muted);max-width:32ch;align-self:center;}
 .worlds-layout{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start;border-top:1px solid var(--line);padding-top:24px;}
 .orbit-figure{grid-column:1/9;margin:0;min-width:0;}
-.orbit-screen{position:relative;aspect-ratio:1.42;overflow:hidden;background:var(--space);border:1px solid var(--line);display:grid;place-items:center;}
+.orbit-screen{position:relative;aspect-ratio:1.56;overflow:hidden;background:var(--space);border:1px solid var(--line);display:grid;place-items:center;}
 #planet-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;}
 #planet-canvas[data-rendered=true]{opacity:1;}
 .planet-fallback{width:63%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 29%,var(--planet-tone,#78889a),#39424c 50%,#0b1019 72%);box-shadow:0 0 0 1px #34485a;}
-.orbit-cross{position:absolute;inset:16px;border-top:1px solid #354352;border-bottom:1px solid #354352;pointer-events:none;opacity:.5;}
+ .orbit-cross{position:absolute;inset:16px;pointer-events:none;background:linear-gradient(var(--line),var(--line)) left top/20px 1px no-repeat,linear-gradient(var(--line),var(--line)) left top/1px 20px no-repeat,linear-gradient(var(--line),var(--line)) right bottom/20px 1px no-repeat,linear-gradient(var(--line),var(--line)) right bottom/1px 20px no-repeat;}
 .orbit-code{position:absolute;top:24px;left:24px;background:var(--space);padding:4px 6px;}
 .orbit-figure figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:12px;}
 .worlds-data{grid-column:9/-1;min-width:0;}
@@ -49,24 +49,24 @@ html{scroll-padding-top:var(--header);}
 .planet-list .planet-card span{font:400 12px/1.5 var(--mono);color:var(--hud);}
 .planet-list .planet-card strong{font:500 17px/1.4 var(--body);}
 .planet-list .planet-card.is-selected{color:var(--ink)!important;border-color:var(--hud)!important;box-shadow:inset 3px 0 var(--hud);padding-left:10px;}
-.planet-list .planet-card:hover{background:#101820;}
+@media(hover:hover) and (pointer:fine){.planet-list .planet-card:hover{background:#101820;}}
 .preloader{display:grid;align-content:center;justify-items:start;text-align:left;padding:var(--gutter);gap:20px;background:var(--space);}
-.loader-title{font:800 clamp(48px,10vw,128px)/.93 var(--display);font-variation-settings:'wdth' 125,'wght' 800;letter-spacing:-.055em;color:var(--gold);}
+.loader-title{font:800 clamp(44px,8.6vw,112px)/.93 var(--display);font-variation-settings:'wdth' 125,'wght' 800;letter-spacing:-.055em;color:var(--gold);}
 .loader-status{font:400 13px var(--mono);color:var(--hud);}
-.loader-footer{margin-top:32px;}
+ .loader-footer{position:absolute;inset:auto var(--gutter) 32px;padding-top:16px;border-top:1px solid var(--line);}
 .intro-dialog{position:fixed;inset:0;width:100%;height:100svh;max-width:none;max-height:none;margin:0;padding:0;background:var(--space);color:var(--gold);border:0;overflow:hidden;z-index:30;}
 .intro-dialog::backdrop{background:var(--space);}
 .intro-film{position:absolute;inset:0;overflow:hidden;}
 .intro-line,.intro-title{position:absolute;left:50%;top:44%;width:min(82%,760px);transform:translate(-50%,-50%);opacity:0;}
-.intro-line{font:400 clamp(22px,3.8vw,40px)/1.45 var(--body);color:var(--hud);}
-.intro-title{display:grid;gap:20px;text-align:center;color:var(--gold);}
+ .intro-line{font:400 clamp(22px,3.8vw,40px)/1.45 var(--body);color:#aac1d4;}
+ .intro-title{display:grid;gap:12px;text-align:center;color:var(--gold);}
 .intro-title span{font:500 18px var(--mono);letter-spacing:.2em;}
-.intro-title strong{font:800 clamp(42px,8.5vw,120px)/.94 var(--display);font-variation-settings:'wdth' 125,'wght' 800;letter-spacing:-.055em;}
-.crawl-window{position:absolute;inset:0 0 72px;perspective:500px;perspective-origin:50% 24%;overflow:hidden;mask-image:linear-gradient(to top,#000 0%,#000 45%,transparent 87%);opacity:0;}
-.crawl-plane{position:absolute;width:min(78%,760px);height:100%;bottom:0;left:50%;transform:translateX(-50%) rotateX(56deg);transform-origin:50% 100%;}
+ .intro-title strong{font:800 clamp(42px,10vw,144px)/.94 var(--display);font-variation-settings:'wdth' 125,'wght' 800;letter-spacing:-.055em;}
+ .crawl-window{position:absolute;inset:0 0 112px;perspective:660px;perspective-origin:50% 23%;overflow:hidden;mask-image:linear-gradient(to top,transparent,#000 10%,#000 52%,transparent 90%);opacity:0;}
+.crawl-plane{position:absolute;width:min(78%,760px);height:100%;bottom:0;left:50%;transform:translateX(-50%) rotateX(49deg);transform-origin:50% 100%;}
 .crawl-travel{position:absolute;top:100%;width:100%;text-align:left;}
 .crawl-travel h2{font:800 clamp(32px,5vw,64px)/1.05 var(--display);color:var(--gold);margin:24px 0;}
-.crawl-travel p{font:500 clamp(24px,3.5vw,42px)/1.4 var(--body);color:var(--gold);margin:24px 0;max-width:none;}
+.crawl-travel p{font:500 clamp(24px,3.5vw,40px)/1.45 var(--body);color:var(--gold);margin:24px 0;max-width:none;}
 .crawl-travel .crawl-code{font:500 22px var(--mono);}
 .playing .intro-line{animation:line 3.2s both;}
 .playing .intro-title{animation:title-away 4.5s 3.1s both;}
@@ -85,3 +85,7 @@ html{scroll-padding-top:var(--header);}
 @media(max-width:1000px){:root{--header:110px}.hero-copyblock{grid-column:1/11}.hero-register{display:none}.worlds-heading h2{grid-column:1/8}.worlds-heading>p:last-child{grid-column:8/-1}.orbit-figure{grid-column:1/8}.worlds-data{grid-column:8/-1}}
 @media(max-width:650px){:root{--gutter:20px;--header:120px}.hero-section,.planets-section{padding:calc(var(--header) + 24px) var(--gutter) 32px}.hero-shell,.worlds-shell,.worlds-heading,.worlds-layout{gap:16px}.hero-copyblock{grid-column:1/-1;padding:24px 0}.hero-title{font-size:clamp(43px,11vw,64px)}.hero-copy{font-size:17px;margin-top:24px}.hero-copyblock .eyebrow{margin-bottom:24px}.hero-baseline{flex-direction:column;gap:4px}.worlds-heading h2,.worlds-heading>p:last-child,.orbit-figure,.worlds-data{grid-column:1/-1}.worlds-heading h2{font-size:clamp(38px,10vw,52px)}.worlds-heading>p:last-child{max-width:35ch}.worlds-layout{padding-top:16px}.orbit-screen{aspect-ratio:1.15}.orbit-code{top:12px;left:12px}.orbit-figure figcaption{flex-wrap:wrap;font-size:12px}.intro-title strong{font-size:clamp(36px,11vw,64px)}.crawl-window{perspective:270px}.crawl-travel p{font-size:24px}.intro-controls{inset-inline:20px}.intro-controls .terminal-label{letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){.intro-film{display:none}.intro-static-copy{position:static;width:auto;height:auto;clip-path:none;overflow:visible;padding:var(--gutter);margin-top:20svh}}
+
+/* Round 02: give the primary subject its own space. */
+@media(min-width:1001px){.planets-section{padding-top:calc(var(--header) + 18px);padding-bottom:32px}.worlds-shell{gap:20px}.worlds-layout{padding-top:20px}.worlds-data .planet-info{padding-bottom:12px}.worlds-data ul{margin:8px 0 0}.planet-list .planet-card{min-height:44px}.hero-section{align-items:center}.hero-shell{row-gap:36px;}}
+@media(max-width:650px){.hero-section,.planets-section{padding-top:calc(var(--header) + 8px)}.hero-copyblock{background:rgba(5,6,10,.98);padding:16px 0}.hero-copyblock .eyebrow{margin-bottom:20px}.hero-baseline{flex-direction:row;font-size:12px;letter-spacing:.025em;}.hero-copyblock .line-link{width:100%;max-width:320px}.worlds-heading h2{font-size:clamp(35px,8.9vw,48px)}.worlds-heading>p:last-child{font-size:16px}.orbit-screen{aspect-ratio:1.24}.orbit-figure figcaption{font-size:12px;letter-spacing:.025em;gap:6px}.crawl-window{perspective:350px}.crawl-travel p{font-size:23px;line-height:1.5}.loader-footer{bottom:24px}.intro-title strong{font-size:clamp(36px,12vw,66px)}}
