@@ -24,7 +24,7 @@ jobs:
         if: always()
         with:
           name: vertical-slice
-          path: docs/screens/redesign/
+          path: docs/screens/redesign/full-04/
           if-no-files-found: warn
           retention-days: 14
       - run: npm run test:e2e
@@ -75,16 +75,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p "$RUNNER_TEMP/evidence" docs/screens/redesign docs/redesign/lighthouse
-          for run in 47108265328 47109118668 47109950792 "$GITHUB_RUN_ID"; do
-            mkdir -p "$RUNNER_TEMP/evidence/$run"
-            gh run download "$run" --name vertical-slice --dir "$RUNNER_TEMP/evidence/$run"
-            cp -R "$RUNNER_TEMP/evidence/$run"/full-* docs/screens/redesign/
-          done
-          gh run download "$GITHUB_RUN_ID" --name lighthouse-reports --dir docs/redesign/lighthouse
-          git add -f docs/screens/redesign docs/redesign/lighthouse
+          # Never re-download historical artifacts or extract into tracked files.
+          # Each execution preserves its own immutable evidence, including reruns.
+          evidence="$RUNNER_TEMP/evidence-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          destination="docs/redesign/verification/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$evidence/screens" "$evidence/lighthouse" "$destination"
+          gh run download "$GITHUB_RUN_ID" --name vertical-slice --dir "$evidence/screens"
+          gh run download "$GITHUB_RUN_ID" --name lighthouse-reports --dir "$evidence/lighthouse"
+          test -f "$evidence/screens/desktop/04-hero.png"
+          test -f "$evidence/screens/mobile/04-hero.png"
+          test -f "$evidence/lighthouse/lighthouse-desktop.json"
+          test -f "$evidence/lighthouse/lighthouse-mobile.json"
+          cp -R "$evidence/screens" "$evidence/lighthouse" "$destination/"
+          git add -f "$destination"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           TREE="$(git write-tree)"
-          SNAPSHOT="$(git commit-tree "$TREE" -p "$GITHUB_SHA" -m 'Archive genuine full WebGL redesign review captures and Lighthouse reports')"
-          git push origin "$SNAPSHOT:refs/heads/redesign-evidence/$GITHUB_SHA"
+          SNAPSHOT="$(git commit-tree "$TREE" -p "$GITHUB_SHA" -m 'Archive independent WebGL verification and Lighthouse reports')"
+          git push origin "$SNAPSHOT:refs/heads/redesign-evidence/$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
