@@ -8,6 +8,8 @@ import './styles/briefing.css';
 import { CHARACTERS } from './data/characters';
 import { TIMELINE } from './data/timeline';
 import { PLANETS } from './data/planets';
+import { SYSTEMS } from './data/systems';
+import { renderBlueprint, highlightBlueprint } from './visuals/blueprints';
 import { SpaceAudio } from './audio/synth';
 
 const root = document.documentElement;
@@ -122,20 +124,24 @@ audioToggle?.addEventListener('click', () => {
 document.querySelectorAll<HTMLButtonElement>('.blade').forEach((blade) => {
   blade.addEventListener('click', () => {
     const colour = blade.dataset.blade ?? 'blue';
-    if (colourControl) { colourControl.value = colour; setAccent(colour); }
+    void colour;
     blade.classList.toggle('is-lit');
+    blade.setAttribute('aria-pressed',String(blade.classList.contains('is-lit')));
     audio.setBlade(blade.classList.contains('is-lit'));
   });
 });
 
-for (const system of document.querySelectorAll<HTMLButtonElement>('.system-button')) {
-  system.addEventListener('click', () => {
-    document.querySelectorAll('.system-button').forEach((item) => item.classList.remove('is-selected'));
-    system.classList.add('is-selected');
-    const detail = document.querySelector<HTMLElement>('#system-detail');
-    if (detail) detail.textContent = `BEACON LOCKED // ${system.textContent?.trim().replace(/\s+/g, ' ')} // COURSE PLOTTED.`;
-  });
+const systemButtons=[...document.querySelectorAll<HTMLButtonElement>('[data-system],[data-map-system]')];
+function selectSystem(id:string):void{
+ const record=SYSTEMS.find(s=>s.id===id);if(!record)return;
+ systemButtons.forEach(button=>{const active=(button.dataset.system??button.dataset.mapSystem)===id;button.classList.toggle('is-selected',active);button.setAttribute('aria-pressed',String(active));});
+ const name=document.getElementById('system-name'),description=document.getElementById('system-description');
+ if(name)name.textContent=record.name;
+ if(description)description.textContent=record.classification+'. '+record.detail.charAt(0).toUpperCase()+record.detail.slice(1)+'.';
+ const code=document.querySelector('#system-detail .terminal-label');if(code)code.textContent='BEACON RECORD / '+String(SYSTEMS.indexOf(record)+1).padStart(2,'0');
 }
+systemButtons.forEach(button=>button.addEventListener('click',()=>selectSystem(button.dataset.system??button.dataset.mapSystem??'')));
+selectSystem('corellia');
 
 function selectPlanet(id: string): void {
   const planet = PLANETS.find((item) => item.id === id);
@@ -170,56 +176,34 @@ document.querySelectorAll<HTMLElement>('.planet-card[data-planet]').forEach((car
 });
 selectPlanet('tatooine');
 
-const shipProfiles = {
-  wraith: { name: 'WRAITH INTERCEPTOR', flightClass: 'FLIGHT CLASS / 07-A', description: 'A compact long-range scout built for deep reconnaissance and rapid course changes.', crew: '01', drive: 'ION / IX', role: 'SCOUT' },
-  courier: { name: 'MERIDIAN COURIER', flightClass: 'FLIGHT CLASS / 12-C', description: 'A fast diplomatic runner with a protected cabin and modular cargo spine.', crew: '02', drive: 'PULSE / IV', role: 'COURIER' },
-  interceptor: { name: 'KITE INTERCEPTOR', flightClass: 'FLIGHT CLASS / 03-R', description: 'An agile pursuit craft with split stabilisers and a high-output twin drive.', crew: '01', drive: 'ION / XII', role: 'PURSUIT' },
-  bastion: { name: 'BASTION HEAVY', flightClass: 'FLIGHT CLASS / 18-H', description: 'A reinforced escort vessel designed to protect convoys through unstable corridors.', crew: '04', drive: 'DUAL / V', role: 'ESCORT' },
+const shipProfiles={
+ wraith:{name:'X-WING',flightClass:'FLIGHT CLASS / STARFIGHTER',description:'A versatile starfighter associated with the Rebel Alliance. Its opening wing arrangement is interpreted here as an original schematic study.',crew:'PILOT + DROID',drive:'SUBLIGHT',role:'STARFIGHTER'},
+ courier:{name:'MILLENNIUM FALCON',flightClass:'FLIGHT CLASS / FREIGHTER',description:'A modified light freighter known for its irregular planform and a long history of improbable escapes.',crew:'VARIABLE',drive:'HYPERDRIVE',role:'FREIGHTER'},
+ interceptor:{name:'TIE FIGHTER',flightClass:'FLIGHT CLASS / INTERCEPTOR',description:'An Imperial fighter whose compact central cockpit sits between large solar-array wings.',crew:'PILOT',drive:'ION',role:'FIGHTER'},
+ bastion:{name:'STAR DESTROYER',flightClass:'FLIGHT CLASS / CAPITAL SHIP',description:'A wedge-shaped capital vessel associated with Imperial power and fleet command.',crew:'COMPLEMENT',drive:'SUBLIGHT',role:'CAPITAL SHIP'},
 } as const;
-function selectShip(id: keyof typeof shipProfiles): void {
-  const profile = shipProfiles[id];
-  const title = document.querySelector<HTMLElement>('#ship-name');
-  const flightClass = document.querySelector<HTMLElement>('#ship-class');
-  const description = document.querySelector<HTMLElement>('#ship-description');
-  const specs = document.querySelector<HTMLElement>('#ship-specs');
-  if (title) title.textContent = profile.name;
-  if (flightClass) flightClass.textContent = profile.flightClass;
-  if (description) description.textContent = profile.description;
-  if (specs) specs.innerHTML = '<span>CREW <b>' + profile.crew + '</b></span><span>DRIVE <b>' + profile.drive + '</b></span><span>ROLE <b>' + profile.role + '</b></span>';
-  document.querySelectorAll<HTMLButtonElement>('.ship-choice').forEach((button) => {
-    const active = button.dataset.ship === id;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-  const annotation = document.querySelector<HTMLElement>('#ship-annotation');
-  if (annotation) annotation.textContent = 'SELECT A HOTSPOT TO INSPECT THE CRAFT.';
+let activeShip:keyof typeof shipProfiles='wraith';
+function selectShip(id:keyof typeof shipProfiles):void{
+ activeShip=id;const profile=shipProfiles[id];
+ for(const [selector,value] of [['#ship-name',profile.name],['#ship-class',profile.flightClass],['#ship-description',profile.description]]){const el=document.querySelector(selector);if(el)el.textContent=value;}
+ const specs=document.getElementById('ship-specs');
+ if(specs)specs.innerHTML='<span>CREW <b>'+profile.crew+'</b></span><span>DRIVE <b>'+profile.drive+'</b></span><span>ROLE <b>'+profile.role+'</b></span>';
+ document.querySelectorAll<HTMLButtonElement>('.ship-choice').forEach(button=>{const active=button.dataset.ship===id;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});
+ const viewport=document.getElementById('ship-viewport');if(viewport)renderBlueprint(viewport,id);
+ const annotation=document.getElementById('ship-annotation');if(annotation)annotation.textContent='SELECT A HOTSPOT TO INSPECT THE CRAFT.';
+ document.querySelectorAll('.ship-hotspot').forEach(button=>button.setAttribute('aria-pressed','false'));
 }
-document.querySelectorAll<HTMLButtonElement>('.ship-choice').forEach((button) => {
-  button.addEventListener('click', () => {
-    const id = button.dataset.ship as keyof typeof shipProfiles;
-    if (Object.hasOwn(shipProfiles, id)) selectShip(id);
-  });
-});
-const hotspotDescriptions: Record<string, string> = {
-  drive: 'ION DRIVE / Twin exhaust assemblies direct thrust along the central flight axis.',
-  frame: 'AEROSPACE FRAME / Lightweight plated alloy transfers stress into the swept wings.',
-  cockpit: 'FLIGHT DECK / A compact forward canopy keeps the pilot close to the craft centreline.',
-};
-document.querySelectorAll<HTMLButtonElement>('.ship-hotspot').forEach((button) => {
-  button.addEventListener('click', () => {
-    const annotation = document.querySelector<HTMLElement>('#ship-annotation');
-    if (annotation) annotation.textContent = hotspotDescriptions[button.dataset.hotspot ?? ''] ?? 'FLIGHT SYSTEM / NO FURTHER DATA.';
-  });
-});
-
-const jumpTo = (target: string): void => {
-  audio.playJump();
-  document.body.classList.add('is-jumping');
-  window.setTimeout(() => document.body.classList.remove('is-jumping'), 950);
-  document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
-};
-document.querySelector('.crawl-skip')?.addEventListener('click', () => jumpTo('#galaxy'));
-document.querySelector('#crawl-replay')?.addEventListener('click', () => playIntro(false));
+document.querySelectorAll<HTMLButtonElement>('.ship-choice').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.ship as keyof typeof shipProfiles;if(Object.hasOwn(shipProfiles,id))selectShip(id);}));
+const hotspotDescriptions:Record<string,string>={drive:'DRIVE / Propulsion assembly in this schematic interpretation.',frame:'FRAME / Primary structural outline and supporting surfaces.',cockpit:'FLIGHT DECK / Crew compartment or command position.'};
+document.querySelectorAll<HTMLButtonElement>('.ship-hotspot').forEach(button=>button.addEventListener('click',()=>{
+ const id=button.dataset.hotspot??'';const annotation=document.getElementById('ship-annotation');if(annotation)annotation.textContent=hotspotDescriptions[id]??'NO FURTHER DATA.';
+ document.querySelectorAll('.ship-hotspot').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));highlightBlueprint(id);
+}));
+selectShip(activeShip);
+document.querySelector('#crawl-replay')?.addEventListener('click',()=>{document.querySelector<HTMLDetailsElement>('.settings')?.removeAttribute('open');playIntro(false);});
+const intelTabs=[...document.querySelectorAll<HTMLButtonElement>('.intelligence-switch [role="tab"]')];
+function selectIntel(index:number,focus=false):void{intelTabs.forEach((tab,i)=>{const active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;const panel=document.getElementById(tab.getAttribute('aria-controls')??'');if(panel)panel.hidden=!active;});if(focus)intelTabs[index]?.focus();}
+intelTabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectIntel(index));tab.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();selectIntel((index+1)%intelTabs.length,true);}});});
 
 let activeCharacterFilter = 'all';
 let lastCharacterTrigger: HTMLElement | null = null;
@@ -246,7 +230,7 @@ function renderCharacters(): void {
     card.type = 'button';
     card.className = 'character-card';
     card.setAttribute('aria-haspopup', 'dialog');
-    card.innerHTML = `<span class="character-silhouette" aria-hidden="true"></span><span>${character.factionLabel} / ${character.code}</span><h3>${character.name}</h3><p>${character.tagline}</p>`;
+    card.innerHTML = `<span class="character-silhouette" aria-hidden="true"><svg viewBox="0 0 84 100"><path d="M8 96 14 69 29 60 26 48 25 25 34 13 50 13 59 25 58 48 55 60 70 69 76 96Z" fill="#263646" stroke="#88a9c2" stroke-width="1"/><path d="M4 13V4H13M71 4H80V13M4 87V96H13M71 96H80V87" fill="none" stroke="#88a9c2" stroke-width="1"/></svg></span><span>${character.factionLabel} / ${character.code}</span><h3>${character.name}</h3><p>${character.tagline}</p>`;
     card.addEventListener('click', () => {
       if (!characterDialog || !dialogName || !dialogAffiliation || !dialogRole || !dialogBio) return;
       lastCharacterTrigger = card;
@@ -256,17 +240,9 @@ function renderCharacters(): void {
       dialogBio.textContent = character.bio;
       characterDialog.showModal();
     });
-    if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      card.addEventListener('pointermove', (event: PointerEvent) => {
-        const bounds = card.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        card.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-3px)`;
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    }
     characterGrid.append(card);
   });
+  if (!matches.length) {const empty=document.createElement('p');empty.className='empty-state';empty.textContent='No records found. Try another name or affiliation.';characterGrid.append(empty);}
   if (characterCount) characterCount.textContent = `${String(matches.length).padStart(2, '0')} RECORDS / ${activeCharacterFilter.toUpperCase()} AFFILIATION`;
 }
 renderCharacters();
@@ -288,31 +264,27 @@ characterDialog?.addEventListener('close', () => {
   lastCharacterTrigger = null;
 });
 
-function renderTimeline(): void {
-  const track = document.querySelector<HTMLElement>('#timeline-track');
-  if (!track) return;
-  track.replaceChildren();
-  TIMELINE.forEach((record, index) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'timeline-card';
-    card.setAttribute('aria-label', `${record.category}, ${record.year}: ${record.title}`);
-    card.innerHTML = `<span class="timeline-category">${record.category}${record.episode ? ` / ${record.episode}` : ''}</span><span class="timeline-year">${record.year}</span><h3>${record.title}</h3><p>${record.description}</p>`;
-    card.addEventListener('keydown', (event: KeyboardEvent) => {
-      const next = event.key === 'ArrowRight' ? index + 1 : event.key === 'ArrowLeft' ? index - 1 : -1;
-      if (next >= 0 && next < TIMELINE.length) {
-        event.preventDefault();
-        track.querySelectorAll<HTMLButtonElement>('.timeline-card')[next]?.focus();
-      }
-    });
-    track.append(card);
-  });
+const chronological=[...TIMELINE].sort((a,b)=>a.year-b.year);
+const timelineViewport=document.getElementById('timeline-viewport');
+let timelineActive=0;
+function selectTimeline(index:number,scroll=false,focus=false):void{
+ const cards=[...document.querySelectorAll<HTMLButtonElement>('.timeline-card')];timelineActive=Math.max(0,Math.min(index,cards.length-1));
+ cards.forEach((card,i)=>{card.classList.toggle('is-active',i===timelineActive);card.setAttribute('aria-pressed',String(i===timelineActive));});
+ const pos=document.getElementById('timeline-position');if(pos)pos.textContent=String(timelineActive+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+ if(scroll)cards[timelineActive]?.scrollIntoView({block:'nearest',inline:'start',behavior:motion.matches?'instant':'smooth'});
+ if(focus)cards[timelineActive]?.focus({preventScroll:true});
 }
-renderTimeline();
-const timelineViewport = document.querySelector<HTMLElement>('#timeline-viewport');
-document.querySelector('#timeline-prev')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: -320, behavior: 'smooth' }));
-document.querySelector('#timeline-next')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: 320, behavior: 'smooth' }));
-
+const track=document.getElementById('timeline-track');
+if(track)chronological.forEach((record,index)=>{
+ const card=document.createElement('button');card.type='button';card.className='timeline-card';
+ card.setAttribute('aria-label',record.year+': '+record.title);
+ card.innerHTML='<span class="timeline-category">'+record.category+(record.episode?' / '+record.episode:'')+'</span><span class="timeline-year">'+record.year+'</span><h3>'+record.title+'</h3><p>'+record.description+'</p>';
+ card.addEventListener('click',()=>selectTimeline(index,true));card.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();selectTimeline(index+(event.key==='ArrowRight'?1:-1),true,true);}});track.append(card);
+});
+selectTimeline(0);
+document.querySelector('#timeline-prev')?.addEventListener('click',()=>selectTimeline(timelineActive-1,true));
+document.querySelector('#timeline-next')?.addEventListener('click',()=>selectTimeline(timelineActive+1,true));
+timelineViewport?.addEventListener('scroll',()=>{const cards=[...timelineViewport.querySelectorAll('.timeline-card')];if(!cards.length)return;const left=timelineViewport.getBoundingClientRect().left;const nearest=cards.reduce((best,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(cards[best].getBoundingClientRect().left-left)?i:best,0);selectTimeline(nearest);},{passive:true});
 // The archive uses a native horizontal scroll region; no pinned layout or synthetic width.
 void import('./engine/briefing')
   .then(({ createBriefing }) => createBriefing())

@@ -42,7 +42,7 @@ test('full WebGL: contrast, text geometry and document overflow', async ({ page 
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         const el = node.parentElement;
         const text = node.textContent?.trim() ?? '';
-        if (!el || !text || el.closest('[aria-hidden="true"],.sr-only,dialog:not([open]),script,style,select,option')) continue;
+        if (!el || !text || el.closest('[aria-hidden="true"],[hidden],.sr-only,dialog:not([open]),script,style,select,option')) continue;
         const style = getComputedStyle(el);
         if (style.display === 'none' || style.visibility !== 'visible') continue;
         const range = document.createRange();
@@ -78,5 +78,7 @@ test('full WebGL: contrast, text geometry and document overflow', async ({ page 
     expect(findings.bad, id).toEqual([]);
     expect(findings.scrollWidth, id + ' document overflow').toBeLessThanOrEqual(findings.width + 1);
   }
+  await page.locator('#tab-personnel').click();
+  expect(await contrast(page,'#characters')).toEqual([]);
   expect(await contrast(page, '.topbar')).toEqual([]);
 });

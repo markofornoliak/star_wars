@@ -28,3 +28,6 @@ No analytics, advertising, tracking pixels, cookies or third-party runtime reque
 ## Legal notice
 
 Unofficial fan project. Star Wars and all related names and characters are trademarks of Lucasfilm Ltd. / Disney. This site is not affiliated with or endorsed by them.
+
+## Redesign
+Original schematic spacecraft drawings, star chart, shader imagery and silhouettes. Canonical spacecraft and location names are references; drawings are original interpretations and explicitly not to scale. Archivo, IBM Plex Sans and IBM Plex Mono are self-hosted through Fontsource under their respective open font licenses.

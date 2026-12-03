@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const sectionIds = ['hero', 'transmission', 'galaxy', 'worlds', 'factions', 'characters', 'archive', 'hangar', 'finale'];
+const sectionIds = ['hero','galaxy','worlds','factions','archive','hangar'];
 
 async function startExperience(page: import('@playwright/test').Page, path = '/'): Promise<void> {
   await page.goto(path);
@@ -28,7 +28,7 @@ test('content, navigation controls and section layout', async ({ page }, testInf
   });
 
   await startExperience(page);
-  await expect(page.locator('.scene-section')).toHaveCount(9);
+  await expect(page.locator('.scene-section')).toHaveCount(6);
   await expect(page.locator('#timeline-track .timeline-card')).toHaveCount(16);
   await expect(page.locator('#character-grid .character-card')).toHaveCount(8);
 
@@ -37,6 +37,7 @@ test('content, navigation controls and section layout', async ({ page }, testInf
   await page.locator('[data-planet="hoth"]').click();
   await expect(page.locator('#planet-name')).toHaveText('Hoth');
 
+  await page.locator('#tab-personnel').click();
   await page.locator('[data-filter="jedi"]').click();
   await expect(page.locator('#character-grid .character-card')).toHaveCount(2);
   await page.locator('[data-filter="all"]').click();
@@ -48,9 +49,9 @@ test('content, navigation controls and section layout', async ({ page }, testInf
   await expect(page.locator('#character-dialog')).not.toBeVisible();
 
   await page.locator('[data-ship="courier"]').click();
-  await expect(page.locator('#ship-name')).toHaveText('MERIDIAN COURIER');
+  await expect(page.locator('#ship-name')).toHaveText('MILLENNIUM FALCON');
   await page.locator('[data-hotspot="drive"]').click();
-  await expect(page.locator('#ship-annotation')).toContainText('ION DRIVE');
+  await expect(page.locator('#ship-annotation')).toContainText('DRIVE /');
 
   await page.locator('.settings summary').click();
   await page.locator('#blade-colour').selectOption('purple');
@@ -70,7 +71,7 @@ test('content, navigation controls and section layout', async ({ page }, testInf
 test('WebGL-disabled fallback leaves all page content available', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'webgl-disabled');
   await page.goto('/');
-  await expect(page.locator('.scene-section')).toHaveCount(9);
+  await expect(page.locator('.scene-section')).toHaveCount(6);
   await expect(page.locator('#starfield-fallback')).toBeVisible();
   await expect(page.locator('#main-content')).toContainText('BEYOND');
 });
@@ -83,7 +84,7 @@ test('reduced motion selects the static accessible experience', async ({ browser
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('#starfield-fallback')).toBeVisible();
-  await expect(page.locator('.scene-section')).toHaveCount(9);
+  await expect(page.locator('.scene-section')).toHaveCount(6);
   await context.close();
 });
 
@@ -191,6 +192,11 @@ test('capture full WebGL baseline for visual review', async ({ page }, testInfo)
         await writeFile(join(output, 'geometry.json'), JSON.stringify(samples, null, 2));
       }
     }
+    await page.locator('#tab-personnel').click();
+    await page.locator('#characters').scrollIntoViewIfNeeded();
+    await page.screenshot({path:join(output,'personnel.png')});
+    await page.locator('#finale').scrollIntoViewIfNeeded();
+    await page.screenshot({path:join(output,'finale.png')});
     expect(errors).toEqual([]);
   } finally {
     await writeFile(join(output, 'page-errors.json'), JSON.stringify(errors, null, 2));

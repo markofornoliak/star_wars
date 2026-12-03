@@ -4,7 +4,7 @@ import {join} from 'node:path';
 test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  test.skip(info.project.name==='webgl-disabled');
  test.setTimeout(120000);
- const output=join('docs','screens','redesign','round-04',info.project.name);
+ const output=join('docs','screens','redesign','full-01',info.project.name);
  await mkdir(output,{recursive:true});
  const errors:string[]=[];const outside:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -43,6 +43,14 @@ test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  await page.waitForTimeout(1200);
  await page.mouse.move(1,1);
  await page.screenshot({path:join(output,'07-worlds-hoth.png')});
+ for(const id of ['galaxy','factions','archive','hangar']){
+  await page.locator('#'+id).evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+  await page.mouse.move(1,1);await page.screenshot({path:join(output,id+'.png')});
+  if(id==='galaxy'){await page.locator('[data-system=tatooine]').click();await page.locator('#system-detail').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'galaxy-record.png')});}
+  if(id==='factions'){await page.locator('#tab-personnel').click();await page.locator('#characters').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'personnel.png')});await page.locator('#character-search').fill('cartographer');await page.locator('.character-card').click();await page.screenshot({path:join(output,'personnel-dialog.png')});await page.locator('.dialog-close').click();}
+  if(id==='archive'){await page.locator('#timeline-next').click();await page.waitForTimeout(500);await page.screenshot({path:join(output,'archive-active.png')});}
+  if(id==='hangar'){await page.locator('[data-ship=courier]').click();await page.locator('#ship-viewport').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'fleet-falcon.png')});await page.locator('#finale').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'finale.png')});}
+ }
  expect(outside).toEqual([]);expect(errors).toEqual([]);
  await writeFile(join(output,'renderer.json'),JSON.stringify({renderer,viewport:page.viewportSize(),revision:process.env.GITHUB_SHA},null,2));
 });

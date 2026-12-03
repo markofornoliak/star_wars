@@ -1,4 +1,4 @@
-/* Vertical slice, pass 01. Independent visual language; other sections remain legacy pending review. */
+/* Reviewed cinematic vertical slice. Shared terminal foundation is in main.css. */
 :root{--space:#05060a;--surface:#080b11;--panel-solid:#080b11;--ink:#e8ecf4;--muted:#8f9bb0;--gold:#ffe81f;--hud:#88a9c2;--line:#354352;--body:'IBM Plex Sans',sans-serif;--display:'Archivo Variable',sans-serif;--mono:'IBM Plex Mono',monospace;--gutter:clamp(24px,6.25vw,100px);--header:72px;--radius:0px;--ease:cubic-bezier(.2,.8,.2,1);--fast:180ms;}
 html{scroll-padding-top:var(--header);}
 #app::before{display:none;}
@@ -142,3 +142,6 @@ html{scroll-padding-top:var(--header);}
 .text-button,.line-link{transition:border-color var(--fast) var(--ease),background-color var(--fast) var(--ease);}
 .text-button:hover,.line-link:hover{background:#101820;color:var(--ink);border-color:var(--hud);}
 .text-button:focus-visible,.line-link:focus-visible{outline:2px solid var(--hud);outline-offset:3px;}
+
+/* Shared mobile header includes a fifth section; keep touch navigation usable. */
+@media(max-width:650px){.main-nav{justify-content:flex-start;overflow-x:auto;gap:16px;scrollbar-width:thin}.main-nav a{min-width:44px;justify-content:center}.wordmark strong{font-size:18px}}

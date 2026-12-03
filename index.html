@@ -44,9 +44,9 @@
       <header class="topbar">
         <a class="wordmark" href="#hero" aria-label="Star Wars Galactic Navigator home"><strong>STAR WARS</strong><span>GALACTIC NAVIGATOR</span></a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#galaxy">Systems</a><a href="#worlds">Worlds</a><a href="#archive">Archive</a><a href="#hangar">Hangar</a>
+          <a href="#galaxy">Systems</a><a href="#worlds">Worlds</a><a href="#factions">Intelligence</a><a href="#archive">Archive</a><a href="#hangar">Fleet</a>
         </nav>
-        <details class="settings"><summary>Settings</summary><div class="top-controls">
+        <details class="settings"><summary>Settings</summary><div class="top-controls"><button id="crawl-replay" class="micro-toggle" type="button">REPLAY INTRO</button>
           <label class="sr-only" for="blade-colour">Blade colour</label>
           <select id="blade-colour" class="control-select" aria-label="Accent colour">
             <option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option><option value="yellow">Yellow</option>
@@ -72,39 +72,43 @@
             <div class="hero-baseline"><span>01 / DEEP SPACE</span><span>SCROLL TO EXPLORE ↓</span></div>
           </div>
         </section>
-        <section id="transmission" class="scene-section crawl-section" data-scene="crawl">
-          <div class="section-shell narrow-shell">
-            <p class="eyebrow">TRANSMISSION 001 / PRIORITY: UNKNOWN</p>
-            <div class="crawl-frame">
-              <p class="crawl-kicker">A long time ago, in a galaxy far, far away...</p>
-              <h2>THE SIGNAL<br />BETWEEN STARS</h2>
-              <p>Across the uncharted dark, old routes are waking. Silent worlds turn beneath unfamiliar suns. Beyond the borders of every known map, a new passage has appeared — and with it, a choice that will echo across the stars.</p>
-              <p>Set your course. The next chapter belongs to those willing to look beyond the horizon.</p>
-            </div>
-            <div class="crawl-actions"><button class="text-button crawl-skip" type="button">SKIP TRANSMISSION ↗</button><button id="crawl-replay" class="text-button" type="button">REPLAY ↻</button></div>
-          </div>
-        </section>
         <section id="galaxy" class="scene-section galaxy-section" data-scene="galaxy">
-          <div class="section-shell">
-            <div class="section-heading">
-              <p class="eyebrow">01 / NAVIGATION GRID</p>
-              <h2>THE <em>GALAXY</em></h2>
-              <p>Eight beacons. Countless stories. Select a system to chart a new course.</p>
-            </div>
-            <div class="galaxy-layout">
-              <div class="system-map" aria-hidden="true"><div class="map-orbit orbit-a"></div><div class="map-orbit orbit-b"></div><div class="map-core"></div></div>
-              <div class="system-list" id="system-list" aria-label="Known star systems">
-                <button class="system-button" data-system="corellia"><span>01</span> Corellia <small>INDUSTRIAL WORLD</small></button>
-                <button class="system-button" data-system="tatooine"><span>02</span> Tatooine <small>DESERT PLANET</small></button>
-                <button class="system-button" data-system="hoth"><span>03</span> Hoth <small>OUTER RIM / ICE</small></button>
-                <button class="system-button" data-system="naboo"><span>04</span> Naboo <small>GREEN WORLD</small></button>
-                <button class="system-button" data-system="endor"><span>05</span> Endor <small>FOREST MOON</small></button>
-                <button class="system-button" data-system="coruscant"><span>06</span> Coruscant <small>GALACTIC CAPITAL</small></button>
-                <button class="system-button" data-system="mustafar"><span>07</span> Mustafar <small>VOLCANIC WORLD</small></button>
-                <button class="system-button" data-system="kessel"><span>08</span> Kessel <small>MINING OUTPOST</small></button>
+          <div class="section-shell terminal-shell">
+            <header class="terminal-heading"><p class="eyebrow">01 / NAVIGATION GRID</p><h2>THE GALAXY</h2><p>Eight beacons. Countless stories. Select a system to chart a new course.</p></header>
+            <div class="terminal-split">
+              <figure class="map-figure">
+                <div class="galactic-chart" aria-label="Schematic galaxy navigation chart">
+                  <svg viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true" class="map-svg">
+                    <defs><pattern id="chart-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#354352" stroke-width=".7" opacity=".55"/></pattern></defs>
+                    <rect width="800" height="520" fill="url(#chart-grid)"/>
+                    <g fill="none" stroke="#354352" stroke-width="1"><ellipse cx="416" cy="218.4" rx="136" ry="104"/><ellipse cx="416" cy="218.4" rx="260" ry="184"/><path d="M32 218.4H768M416 30V480" stroke-dasharray="4 7"/></g>
+                    <g stroke="#88a9c2" stroke-width="1.25" fill="none" opacity=".8"><path d="M112 119.6 416 218.4 560 161.2 696 88.4M416 218.4 304 312 160 358.8M304 312 440 426.4 624 364 560 161.2" stroke-dasharray="5 6"/><path d="M416 218.4 624 364" opacity=".5"/></g>
+                    <g fill="#88a9c2" opacity=".5"><circle cx="79" cy="43" r="1.6"/><circle cx="216" cy="134" r="0.8"/><circle cx="353" cy="225" r="0.8"/><circle cx="490" cy="316" r="0.8"/><circle cx="627" cy="407" r="0.8"/><circle cx="764" cy="498" r="0.8"/><circle cx="141" cy="109" r="0.8"/><circle cx="278" cy="200" r="1.6"/><circle cx="415" cy="291" r="0.8"/><circle cx="552" cy="382" r="0.8"/><circle cx="689" cy="473" r="0.8"/><circle cx="66" cy="84" r="0.8"/><circle cx="203" cy="175" r="0.8"/><circle cx="340" cy="266" r="0.8"/><circle cx="477" cy="357" r="1.6"/><circle cx="614" cy="448" r="0.8"/><circle cx="751" cy="59" r="0.8"/><circle cx="128" cy="150" r="0.8"/><circle cx="265" cy="241" r="0.8"/><circle cx="402" cy="332" r="0.8"/><circle cx="539" cy="423" r="0.8"/><circle cx="676" cy="34" r="1.6"/><circle cx="53" cy="125" r="0.8"/><circle cx="190" cy="216" r="0.8"/><circle cx="327" cy="307" r="0.8"/><circle cx="464" cy="398" r="0.8"/><circle cx="601" cy="489" r="0.8"/><circle cx="738" cy="100" r="0.8"/><circle cx="115" cy="191" r="1.6"/><circle cx="252" cy="282" r="0.8"/><circle cx="389" cy="373" r="0.8"/><circle cx="526" cy="464" r="0.8"/><circle cx="663" cy="75" r="0.8"/><circle cx="40" cy="166" r="0.8"/><circle cx="177" cy="257" r="0.8"/><circle cx="314" cy="348" r="1.6"/><circle cx="451" cy="439" r="0.8"/><circle cx="588" cy="50" r="0.8"/><circle cx="725" cy="141" r="0.8"/><circle cx="102" cy="232" r="0.8"/><circle cx="239" cy="323" r="0.8"/><circle cx="376" cy="414" r="0.8"/></g>
+                    <circle cx="416" cy="218.4" r="20" fill="none" stroke="#88a9c2" stroke-width="1" opacity=".45"/>
+                  </svg>
+                  <button class="chart-beacon" data-map-system="corellia" style="--mx:70%;--my:31%" aria-label="Select Corellia" aria-pressed="false">01</button>
+<button class="chart-beacon" data-map-system="tatooine" style="--mx:20%;--my:69%" aria-label="Select Tatooine" aria-pressed="false">02</button>
+<button class="chart-beacon" data-map-system="hoth" style="--mx:14%;--my:23%" aria-label="Select Hoth" aria-pressed="false">03</button>
+<button class="chart-beacon" data-map-system="naboo" style="--mx:38%;--my:60%" aria-label="Select Naboo" aria-pressed="false">04</button>
+<button class="chart-beacon" data-map-system="endor" style="--mx:78%;--my:70%" aria-label="Select Endor" aria-pressed="false">05</button>
+<button class="chart-beacon" data-map-system="coruscant" style="--mx:52%;--my:42%" aria-label="Select Coruscant" aria-pressed="false">06</button>
+<button class="chart-beacon" data-map-system="mustafar" style="--mx:55%;--my:82%" aria-label="Select Mustafar" aria-pressed="false">07</button>
+<button class="chart-beacon" data-map-system="kessel" style="--mx:87%;--my:17%" aria-label="Select Kessel" aria-pressed="false">08</button>
+                </div>
+                <figcaption class="terminal-label"><span>FIG. 01 / NAVIGATION CHART</span><span>SCHEMATIC / NOT TO SCALE</span></figcaption>
+              </figure>
+              <div class="terminal-data">
+                <div id="system-detail" class="system-record" aria-live="polite"><p class="terminal-label">BEACON RECORD / 01</p><h3 id="system-name">Corellia</h3><p id="system-description">Industrial world. Shipyards and trade routes.</p></div>
+                <div class="system-list" id="system-list" role="group" aria-label="Known star systems"><button class="system-button" data-system="corellia" aria-pressed="false"><span>01</span><strong>Corellia</strong><small>INDUSTRIAL WORLD</small></button>
+<button class="system-button" data-system="tatooine" aria-pressed="false"><span>02</span><strong>Tatooine</strong><small>DESERT PLANET</small></button>
+<button class="system-button" data-system="hoth" aria-pressed="false"><span>03</span><strong>Hoth</strong><small>OUTER RIM / ICE</small></button>
+<button class="system-button" data-system="naboo" aria-pressed="false"><span>04</span><strong>Naboo</strong><small>GREEN WORLD</small></button>
+<button class="system-button" data-system="endor" aria-pressed="false"><span>05</span><strong>Endor</strong><small>FOREST MOON</small></button>
+<button class="system-button" data-system="coruscant" aria-pressed="false"><span>06</span><strong>Coruscant</strong><small>GALACTIC CAPITAL</small></button>
+<button class="system-button" data-system="mustafar" aria-pressed="false"><span>07</span><strong>Mustafar</strong><small>VOLCANIC WORLD</small></button>
+<button class="system-button" data-system="kessel" aria-pressed="false"><span>08</span><strong>Kessel</strong><small>MINING OUTPOST</small></button></div>
               </div>
             </div>
-            <p class="data-caption" id="system-detail" aria-live="polite">SELECT A BEACON TO OPEN ITS NAVIGATION RECORD.</p>
           </div>
         </section>
         <section id="worlds" class="scene-section planets-section" data-scene="planets">
@@ -137,26 +141,23 @@
           </div>
         </section>
         <section id="factions" class="scene-section factions-section" data-scene="factions">
-          <div class="section-shell">
-            <p class="eyebrow">03 / IDEOLOGIES IN CONFLICT</p>
-            <h2>LIGHT <em>&</em> SHADOW</h2>
-            <p class="section-lead">Power is a question of choice. Every path leaves a trace.</p>
-            <div class="blade-stage" aria-label="Choose an energy blade colour">
-              <button class="blade blade-left" data-blade="blue" aria-label="Blue blade"><i></i><span>DISCIPLINE</span></button>
-              <button class="blade blade-right" data-blade="red" aria-label="Red blade"><i></i><span>AMBITION</span></button>
-            </div>
+          <div class="section-shell terminal-shell">
+            <header class="terminal-heading"><p class="eyebrow">03 / IDEOLOGIES IN CONFLICT</p><h2>LIGHT &amp; SHADOW</h2><p>Power is a question of choice. Every path leaves a trace.</p></header>
+            <div class="intelligence-switch" role="tablist" aria-label="Intelligence records"><button id="tab-factions" role="tab" aria-selected="true" aria-controls="faction-panel">01 / FACTIONS</button><button id="tab-personnel" role="tab" aria-selected="false" aria-controls="characters" tabindex="-1">02 / PERSONNEL</button></div>
+            <div id="faction-panel" role="tabpanel" aria-labelledby="tab-factions"><div class="faction-layout">
+            <figure class="blade-figure"><div class="blade-stage" aria-label="Energy signatures">
+              <button class="blade blade-left is-lit" data-blade="blue" aria-pressed="true" aria-label="Toggle Jedi energy blade"><i aria-hidden="true"></i><span>DISCIPLINE</span></button>
+              <button class="blade blade-right is-lit" data-blade="red" aria-pressed="true" aria-label="Toggle Sith energy blade"><i aria-hidden="true"></i><span>AMBITION</span></button>
+            </div><figcaption class="terminal-label">FIG. 03 / ENERGY SIGNATURES</figcaption></figure>
             <div class="faction-row">
               <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M32 9 37 27 55 32 37 37 32 55 27 37 9 32 27 27Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg><span>01 / PATH OF BALANCE</span><h3>Jedi Order</h3><p>Guardians of balance and knowledge.</p></article>
               <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 55 18 55 46 32 59 9 46 9 18Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 17 42 47M44 17 22 47M20 32H44" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg><span>02 / PATH OF POWER</span><h3>Sith Order</h3><p>Power pursued without restraint.</p></article>
               <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 42 29 10 34 29 56 23 37 54 31 37Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 53H53M18 46H46" stroke="currentColor" stroke-width="1.5"/></svg><span>03 / NETWORK OF RESISTANCE</span><h3>Rebel Alliance</h3><p>A coalition refusing imperial rule.</p></article>
               <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 10H49V54H15Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M24 19H40V45H24ZM10 27H15M49 27H54M10 37H15M49 37H54" fill="none" stroke="currentColor" stroke-width="2"/><path d="M27 25H37V39H27Z" fill="currentColor"/></svg><span>04 / CENTRAL AUTHORITY</span><h3>Galactic Empire</h3><p>Order enforced by central command.</p></article>
               <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 53 17 49 43 32 58 15 43 11 17Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 22 32 15 44 22 41 39 32 48 23 39Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 30H41M32 22V42" stroke="currentColor" stroke-width="1.5"/></svg><span>05 / CLANS AND CREED</span><h3>Mandalorians</h3><p>A scattered people bound by creed.</p></article>
-            </div>
-          </div>
-        </section>
-        <section id="characters" class="scene-section characters-section" data-scene="characters">
-          <div class="section-shell">
-            <p class="eyebrow">04 / PERSONNEL DATABASE</p><h2>THE <em>PEOPLE</em> IN BETWEEN</h2>
+            </div></div></div>
+            <div id="characters" class="personnel-panel" role="tabpanel" aria-labelledby="tab-personnel" hidden>
+            <p class="eyebrow">04 / PERSONNEL DATABASE</p><h3 class="personnel-heading">THE PEOPLE IN BETWEEN</h3>
             <div class="character-tools">
               <div class="character-filters" role="group" aria-label="Filter personnel by affiliation">
                 <button class="filter-chip is-active" data-filter="all" type="button" aria-pressed="true">ALL</button>
@@ -168,7 +169,7 @@
                 <button class="filter-chip" data-filter="independent" type="button" aria-pressed="false">OTHER</button>
               </div>
               <label class="sr-only" for="character-search">Search personnel</label>
-              <input id="character-search" class="character-search" type="search" placeholder="SEARCH DATABASE / NAME OR ROLE" autocomplete="off" />
+              <input id="character-search" class="character-search" type="search" placeholder="Search name or role" autocomplete="off" />
             </div>
             <div class="character-grid" id="character-grid" aria-live="polite"></div>
             <p class="data-caption" id="character-count" aria-live="polite">08 RECORDS / ALL AFFILIATIONS</p>
@@ -180,15 +181,14 @@
               <p id="dialog-bio"></p>
               <div class="dialog-meta"><span>ARCHIVE STATUS</span><b>UNCLASSIFIED / ORIGINAL PROFILE</b></div>
             </dialog>
-          </div>
+          </div></div>
         </section>
         <section id="archive" class="scene-section timeline-section" data-scene="timeline">
-          <div class="section-shell">
-            <p class="eyebrow">05 / HISTORICAL RECORD</p><h2>AN ERA OF <em>CHANGE</em></h2>
-            <p class="section-lead">A selection of milestones from a much larger history.</p>
+          <div class="section-shell terminal-shell">
+            <header class="terminal-heading"><p class="eyebrow">05 / HISTORICAL RECORD</p><h2>AN ERA OF CHANGE</h2><p>A selection of milestones from a much larger history.</p></header>
             <div class="timeline-controls">
               <span class="data-caption">RELEASE CHRONOLOGY / NINE EPISODES + SELECTED SERIES</span>
-              <div><button id="timeline-prev" class="timeline-arrow" type="button" aria-label="Previous timeline entry">←</button><button id="timeline-next" class="timeline-arrow" type="button" aria-label="Next timeline entry">→</button></div>
+              <div><span class="terminal-label" id="timeline-position" aria-live="polite">01 / 16</span><button id="timeline-prev" class="timeline-arrow" type="button" aria-label="Previous timeline entry">←</button><button id="timeline-next" class="timeline-arrow" type="button" aria-label="Next timeline entry">→</button></div>
             </div>
             <div class="timeline-viewport" id="timeline-viewport" tabindex="0" role="region" aria-label="Release chronology">
               <div class="timeline-track" id="timeline-track" aria-label="Star Wars films and series by release year"></div>
@@ -197,40 +197,36 @@
           </div>
         </section>
         <section id="hangar" class="scene-section hangar-section" data-scene="hangar">
-          <div class="section-shell hangar-shell">
-            <p class="eyebrow">06 / FLEET REGISTRY</p><h2>THE <em>HANGAR</em></h2>
-            <p class="section-lead">Original craft designs, built from procedural geometry.</p>
-            <div class="ship-display">
-              <div class="ship-stage">
-                <div class="ship-viewport" id="ship-viewport" role="img" aria-label="Interactive procedural spacecraft model. Drag to rotate and use the wheel to zoom."></div>
-                <span class="ship-axis">X / Y / Z · ORBIT VIEW</span>
-                <button class="ship-hotspot hotspot-drive" data-hotspot="drive" type="button">01 / DRIVE</button>
-                <button class="ship-hotspot hotspot-frame" data-hotspot="frame" type="button">02 / FRAME</button>
-                <button class="ship-hotspot hotspot-cockpit" data-hotspot="cockpit" type="button">03 / COCKPIT</button>
-              </div>
-              <div class="ship-copy">
-                <span id="ship-class">FLIGHT CLASS / 07-A</span>
-                <h3 id="ship-name">WRAITH INTERCEPTOR</h3>
-                <p id="ship-description">A compact long-range scout built for deep reconnaissance and rapid course changes.</p>
-                <div class="ship-specs" id="ship-specs"><span>CREW <b>01</b></span><span>DRIVE <b>ION / IX</b></span><span>ROLE <b>SCOUT</b></span></div>
+          <div class="section-shell terminal-shell">
+            <header class="terminal-heading"><p class="eyebrow">06 / FLEET REGISTRY</p><h2>THE FLEET</h2><p>Original schematic interpretations of spacecraft from the galaxy.</p></header>
+            <div class="terminal-split">
+              <figure class="blueprint-figure">
+                <div class="blueprint-screen" id="ship-viewport" role="img" aria-label="Original spacecraft blueprint, schematic top view"></div>
+                <figcaption class="terminal-label"><span>FIG. 06 / ORTHOGRAPHIC STUDY</span><span>NOT TO SCALE</span></figcaption>
+                <div class="hotspot-list" role="group" aria-label="Inspect spacecraft features">
+                  <button class="ship-hotspot" data-hotspot="drive" type="button">01 / DRIVE</button>
+                  <button class="ship-hotspot" data-hotspot="frame" type="button">02 / FRAME</button>
+                  <button class="ship-hotspot" data-hotspot="cockpit" type="button">03 / COCKPIT</button>
+                </div>
+              </figure>
+              <div class="terminal-data ship-copy">
+                <span id="ship-class" class="terminal-label">FLIGHT CLASS / STARFIGHTER</span>
+                <h3 id="ship-name">X-WING</h3><p id="ship-description">A versatile starfighter associated with the Rebel Alliance.</p>
+                <div class="ship-specs" id="ship-specs"></div>
                 <div class="ship-selector" role="group" aria-label="Select spacecraft">
-                  <button class="ship-choice is-active" data-ship="wraith" type="button" aria-pressed="true">01 / WRAITH</button>
-                  <button class="ship-choice" data-ship="courier" type="button" aria-pressed="false">02 / COURIER</button>
-                  <button class="ship-choice" data-ship="interceptor" type="button" aria-pressed="false">03 / INTERCEPTOR</button>
-                  <button class="ship-choice" data-ship="bastion" type="button" aria-pressed="false">04 / BASTION</button>
+                  <button class="ship-choice is-active" data-ship="wraith" type="button" aria-pressed="true">01 / X-WING</button>
+                  <button class="ship-choice" data-ship="courier" type="button" aria-pressed="false">02 / MILLENNIUM FALCON</button>
+                  <button class="ship-choice" data-ship="interceptor" type="button" aria-pressed="false">03 / TIE FIGHTER</button>
+                  <button class="ship-choice" data-ship="bastion" type="button" aria-pressed="false">04 / STAR DESTROYER</button>
                 </div>
                 <p class="ship-annotation" id="ship-annotation" aria-live="polite">SELECT A HOTSPOT TO INSPECT THE CRAFT.</p>
               </div>
             </div>
-          </div>
-        </section>
-        <section id="finale" class="scene-section finale-section" data-scene="finale">
-          <div class="section-shell finale-shell">
-            <p class="eyebrow">END OF TRANSMISSION / BEGIN AGAIN</p><h2>THE NEXT<br /><em>HORIZON.</em></h2>
-            <a class="line-link" href="#hero"><span>RETURN TO THE STARS</span><i>↑</i></a>
-            <footer>
-              <div><span class="footer-mark">GALACTIC NAVIGATOR</span><p>AN INDEPENDENT STAR WARS FAN EXPERIENCE</p></div>
-              <a href="https://github.com/markofornoliak/star_wars" target="_blank" rel="noreferrer">SOURCE / GITHUB ↗</a>
+            <footer id="finale" class="finale-footer">
+              <p class="eyebrow">END OF TRANSMISSION / BEGIN AGAIN</p><h2>THE NEXT HORIZON.</h2>
+              <a class="line-link" href="#hero"><span>RETURN TO THE STARS</span><i aria-hidden="true">↑</i></a>
+              <div class="footer-meta"><div><span class="footer-mark">GALACTIC NAVIGATOR</span><p>AN INDEPENDENT STAR WARS FAN EXPERIENCE</p></div><a href="https://github.com/markofornoliak/star_wars" target="_blank" rel="noreferrer">SOURCE / GITHUB ↗</a></div>
+              <details class="credits"><summary>Credits and artwork</summary><p>Original procedural planetary imagery, schematic SVG artwork, interface and writing. No official images, logos, film frames or music.</p></details>
               <p class="legal">Unofficial fan project. Star Wars and all related names and characters are trademarks of Lucasfilm Ltd. / Disney. This site is not affiliated with or endorsed by them.</p>
             </footer>
           </div>
