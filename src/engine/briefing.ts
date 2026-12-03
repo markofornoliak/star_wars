@@ -100,17 +100,20 @@ export function createBriefing():void{
  const root=document.documentElement;
  const stars=document.querySelector<HTMLCanvasElement>('#universe');
  const planet=document.querySelector<HTMLCanvasElement>('#planet-canvas');
+ const jumpCanvas=document.querySelector<HTMLCanvasElement>('#orbit-jump');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  if(!stars||motion.matches||new URLSearchParams(location.search).has('lite')){createCanvasFallback();return;}
  const sky=makeRenderer(stars,skyFragment,true);if(!sky){createCanvasFallback();return;}
  let sphere:ReturnType<typeof makeRenderer>=null;
+ let orbitSky:ReturnType<typeof makeRenderer>=null;
+ let lastSkySize='',wasJump=false;
  let kind=PLANETS.find(p=>p.id===document.querySelector<HTMLElement>('.planet-card.is-selected')?.dataset.planet)?.kind??1;
  let jumpAt=-10000,raf=0,stopped=false,planetVisible=false,last=0;
  const observer=new IntersectionObserver(([entry])=>{planetVisible=entry.isIntersecting;},{threshold:.03});
  if(planet)observer.observe(planet);
- const onJump=()=>{jumpAt=performance.now();};
+ const onJump=()=>{jumpAt=performance.now();root.dataset.jumpCount=String(Number(root.dataset.jumpCount??0)+1);};
  const onPlanet=(event:Event)=>{kind=PLANETS.find(p=>p.id===(event as CustomEvent<string>).detail)?.kind??1;};
- const stop=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);observer.disconnect();sky.dispose();sphere?.dispose();document.removeEventListener('navigator-hyperspace',onJump);document.removeEventListener('navigator-planet-change',onPlanet);};
+ const stop=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);observer.disconnect();sky.dispose();sphere?.dispose();orbitSky?.dispose();document.removeEventListener('navigator-hyperspace',onJump);document.removeEventListener('navigator-planet-change',onPlanet);};
  const fallback=()=>{stop();createCanvasFallback();};
  stars.addEventListener('webglcontextlost',event=>{event.preventDefault();fallback();},{once:true});
  planet?.addEventListener('webglcontextlost',event=>{event.preventDefault();planet.dataset.rendered='false';sphere=null;},{once:true});
@@ -123,8 +126,11 @@ export function createBriefing():void{
   const jump=phase>=0&&phase<=1?Math.sin(phase*Math.PI):0;
   const ratio=Math.min(devicePixelRatio||1,root.dataset.quality==='low'?.75:1.25);
   if(now-last>32||jump>0){
-   sky!.draw({jump,time:now/1000},ratio);last=now;
-   if(planet&&planetVisible){if(!sphere&&planet.dataset.rendered!=='false')sphere=makeRenderer(planet,planetFragment);sphere?.draw({kind,spin:now*.000012,jump},ratio);}
+   const skySize=stars!.clientWidth+'x'+stars!.clientHeight+'@'+ratio;
+   if(skySize!==lastSkySize||jump>0||wasJump){sky!.draw({jump,time:now/1000},ratio);lastSkySize=skySize;}
+   wasJump=jump>0;last=now;
+   if(planet&&planetVisible){try{if(!sphere&&planet.dataset.rendered!=='false')sphere=makeRenderer(planet,planetFragment);sphere?.draw({kind,spin:now*.000012,jump},ratio);}catch{planet.dataset.rendered='false';}}
+   if(jumpCanvas){const active=planetVisible&&jump>.12;if(active){try{orbitSky??=makeRenderer(jumpCanvas,skyFragment,true);orbitSky?.draw({jump,time:now/1000},ratio);jumpCanvas.dataset.active=String(Boolean(orbitSky));}catch{jumpCanvas.dataset.active='false';}}else jumpCanvas.dataset.active='false';}
   }
   raf=requestAnimationFrame(render);
  }

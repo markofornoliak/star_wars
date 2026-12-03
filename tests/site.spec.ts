@@ -37,6 +37,10 @@ test('content, navigation controls and section layout', async ({ page }, testInf
   await page.locator('[data-planet="hoth"]').click();
   await expect(page.locator('#planet-name')).toHaveText('Hoth');
 
+  await page.locator('.blade-left').click();
+  await expect(page.locator('.blade-left')).toHaveAttribute('aria-pressed','false');
+  await page.locator('.blade-left').click();
+  await expect(page.locator('.blade-left')).toHaveAttribute('aria-pressed','true');
   await page.locator('#tab-personnel').click();
   await page.locator('[data-filter="jedi"]').click();
   await expect(page.locator('#character-grid .character-card')).toHaveCount(2);
@@ -54,8 +58,9 @@ test('content, navigation controls and section layout', async ({ page }, testInf
   await expect(page.locator('#ship-annotation')).toContainText('DRIVE /');
 
   await page.locator('.settings summary').click();
-  await page.locator('#blade-colour').selectOption('purple');
-  await expect(page.locator('html')).toHaveAttribute('data-accent', 'purple');
+  await page.locator('#quality-select').selectOption('low');
+  await expect(page.locator('html')).toHaveAttribute('data-quality', 'low');
+  await page.locator('#quality-select').selectOption('auto');
   await expect(page.locator('#quality-select')).toHaveValue('auto');
   await page.locator('.settings summary').click();
 

@@ -13,18 +13,10 @@ import { renderBlueprint, highlightBlueprint } from './visuals/blueprints';
 import { SpaceAudio } from './audio/synth';
 
 const root = document.documentElement;
-const colourControl = document.querySelector<HTMLSelectElement>('#blade-colour');
 const progress = document.querySelector<HTMLElement>('#scroll-progress');
 const sectionNumber = document.querySelector<HTMLElement>('#section-number');
 const sections = [...document.querySelectorAll<HTMLElement>('.scene-section')];
 
-const accentColours: Record<string, string> = {
-  blue: '#4FC3FF',
-  green: '#8de8b2',
-  red: '#FF3B3B',
-  purple: '#c4a0ff',
-  yellow: '#FFE81F',
-};
 
 function updateScrollUI(): void {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -34,22 +26,6 @@ function updateScrollUI(): void {
     return section.getBoundingClientRect().top <= window.innerHeight * 0.45 ? index + 1 : found;
   }, 1);
   if (sectionNumber) sectionNumber.textContent = String(current).padStart(2, '0');
-}
-
-function setAccent(value: string): void {
-  const colour = accentColours[value] ?? accentColours.blue;
-  root.style.setProperty('--accent', colour);
-  root.dataset.accent = value;
-  try { localStorage.setItem('navigator-accent', value); } catch { /* Optional storage. */ }
-  document.dispatchEvent(new CustomEvent<string>('navigator-accent-change', { detail: colour }));
-}
-
-if (colourControl) {
-  let saved = 'blue';
-  try { saved = localStorage.getItem('navigator-accent') ?? 'blue'; } catch { /* Default remains active. */ }
-  colourControl.value = Object.hasOwn(accentColours, saved) ? saved : 'blue';
-  setAccent(colourControl.value);
-  colourControl.addEventListener('change', () => setAccent(colourControl.value));
 }
 
 const qualityControl = document.querySelector<HTMLSelectElement>('#quality-select');
@@ -123,8 +99,6 @@ audioToggle?.addEventListener('click', () => {
 
 document.querySelectorAll<HTMLButtonElement>('.blade').forEach((blade) => {
   blade.addEventListener('click', () => {
-    const colour = blade.dataset.blade ?? 'blue';
-    void colour;
     blade.classList.toggle('is-lit');
     blade.setAttribute('aria-pressed',String(blade.classList.contains('is-lit')));
     audio.setBlade(blade.classList.contains('is-lit'));
@@ -137,6 +111,8 @@ function selectSystem(id:string):void{
  systemButtons.forEach(button=>{const active=(button.dataset.system??button.dataset.mapSystem)===id;button.classList.toggle('is-selected',active);button.setAttribute('aria-pressed',String(active));});
  const name=document.getElementById('system-name'),description=document.getElementById('system-description');
  if(name)name.textContent=record.name;
+ const marker=document.querySelector<HTMLElement>('[data-map-system="'+id+'"]');const route=document.getElementById('selected-route');if(marker&&route){const x=parseFloat(marker.style.getPropertyValue('--mx'))*8,y=parseFloat(marker.style.getPropertyValue('--my'))*5.2;route.setAttribute('d','M416 218.4L'+x+' '+y);}
+ const lock=document.getElementById('chart-lock');if(lock)lock.textContent='FIG. 01 / '+record.name.toUpperCase();
  if(description)description.textContent=record.classification+'. '+record.detail.charAt(0).toUpperCase()+record.detail.slice(1)+'.';
  const code=document.querySelector('#system-detail .terminal-label');if(code)code.textContent='BEACON RECORD / '+String(SYSTEMS.indexOf(record)+1).padStart(2,'0');
 }
@@ -172,7 +148,7 @@ function selectPlanet(id: string): void {
 }
 
 document.querySelectorAll<HTMLElement>('.planet-card[data-planet]').forEach((card) => {
-  card.addEventListener('click', () => { if (!motion.matches) document.dispatchEvent(new Event('navigator-hyperspace')); selectPlanet(card.dataset.planet ?? ''); });
+  card.addEventListener('click', () => { if(card.classList.contains('is-selected'))return;if (!motion.matches) document.dispatchEvent(new Event('navigator-hyperspace')); selectPlanet(card.dataset.planet ?? ''); });
 });
 selectPlanet('tatooine');
 
@@ -286,6 +262,7 @@ function selectTimeline(index:number,scroll=false,focus=false):void{
  const pos=document.getElementById('timeline-position');if(pos)pos.textContent=String(timelineActive+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
  if(scroll)cards[timelineActive]?.scrollIntoView({block:'nearest',inline:'start',behavior:motion.matches?'instant':'smooth'});
  if(focus)cards[timelineActive]?.focus({preventScroll:true});
+ const prev=document.querySelector<HTMLButtonElement>('#timeline-prev'),next=document.querySelector<HTMLButtonElement>('#timeline-next');if(prev)prev.disabled=timelineActive===0;if(next)next.disabled=timelineActive===cards.length-1;
 }
 const track=document.getElementById('timeline-track');
 if(track)chronological.forEach((record,index)=>{

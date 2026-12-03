@@ -47,10 +47,6 @@
           <a href="#galaxy">Systems</a><a href="#worlds">Worlds</a><a href="#factions">Intelligence</a><a href="#archive">Archive</a><a href="#hangar">Fleet</a>
         </nav>
         <details class="settings"><summary>Settings</summary><div class="top-controls"><button id="crawl-replay" class="micro-toggle" type="button">REPLAY INTRO</button>
-          <label class="sr-only" for="blade-colour">Blade colour</label>
-          <select id="blade-colour" class="control-select" aria-label="Accent colour">
-            <option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option><option value="yellow">Yellow</option>
-          </select>
           <label class="sr-only" for="quality-select">Rendering quality</label>
           <select id="quality-select" class="control-select" aria-label="Rendering quality">
             <option value="auto">Auto</option><option value="high">High</option><option value="low">Low</option>
@@ -82,7 +78,7 @@
                     <defs><pattern id="chart-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#354352" stroke-width=".7" opacity=".55"/></pattern></defs>
                     <rect width="800" height="520" fill="url(#chart-grid)"/>
                     <g fill="none" stroke="#354352" stroke-width="1"><ellipse cx="416" cy="218.4" rx="136" ry="104"/><ellipse cx="416" cy="218.4" rx="260" ry="184"/><path d="M32 218.4H768M416 30V480" stroke-dasharray="4 7"/></g>
-                    <g stroke="#88a9c2" stroke-width="1.25" fill="none" opacity=".8"><path d="M112 119.6 416 218.4 560 161.2 696 88.4M416 218.4 304 312 160 358.8M304 312 440 426.4 624 364 560 161.2" stroke-dasharray="5 6"/><path d="M416 218.4 624 364" opacity=".5"/></g>
+                    <path id="selected-route" d="M416 218.4L560 161.2" fill="none" stroke="#b3c9da" stroke-width="2.1"/><g stroke="#88a9c2" stroke-width="1.25" fill="none" opacity=".8"><path d="M112 119.6 416 218.4 560 161.2 696 88.4M416 218.4 304 312 160 358.8M304 312 440 426.4 624 364 560 161.2" stroke-dasharray="5 6"/><path d="M416 218.4 624 364" opacity=".5"/></g>
                     <g fill="#88a9c2" opacity=".5"><circle cx="79" cy="43" r="1.6"/><circle cx="216" cy="134" r="0.8"/><circle cx="353" cy="225" r="0.8"/><circle cx="490" cy="316" r="0.8"/><circle cx="627" cy="407" r="0.8"/><circle cx="764" cy="498" r="0.8"/><circle cx="141" cy="109" r="0.8"/><circle cx="278" cy="200" r="1.6"/><circle cx="415" cy="291" r="0.8"/><circle cx="552" cy="382" r="0.8"/><circle cx="689" cy="473" r="0.8"/><circle cx="66" cy="84" r="0.8"/><circle cx="203" cy="175" r="0.8"/><circle cx="340" cy="266" r="0.8"/><circle cx="477" cy="357" r="1.6"/><circle cx="614" cy="448" r="0.8"/><circle cx="751" cy="59" r="0.8"/><circle cx="128" cy="150" r="0.8"/><circle cx="265" cy="241" r="0.8"/><circle cx="402" cy="332" r="0.8"/><circle cx="539" cy="423" r="0.8"/><circle cx="676" cy="34" r="1.6"/><circle cx="53" cy="125" r="0.8"/><circle cx="190" cy="216" r="0.8"/><circle cx="327" cy="307" r="0.8"/><circle cx="464" cy="398" r="0.8"/><circle cx="601" cy="489" r="0.8"/><circle cx="738" cy="100" r="0.8"/><circle cx="115" cy="191" r="1.6"/><circle cx="252" cy="282" r="0.8"/><circle cx="389" cy="373" r="0.8"/><circle cx="526" cy="464" r="0.8"/><circle cx="663" cy="75" r="0.8"/><circle cx="40" cy="166" r="0.8"/><circle cx="177" cy="257" r="0.8"/><circle cx="314" cy="348" r="1.6"/><circle cx="451" cy="439" r="0.8"/><circle cx="588" cy="50" r="0.8"/><circle cx="725" cy="141" r="0.8"/><circle cx="102" cy="232" r="0.8"/><circle cx="239" cy="323" r="0.8"/><circle cx="376" cy="414" r="0.8"/></g>
                     <circle cx="416" cy="218.4" r="20" fill="none" stroke="#88a9c2" stroke-width="1" opacity=".45"/>
                   </svg>
@@ -95,7 +91,7 @@
 <button class="chart-beacon" data-map-system="mustafar" style="--mx:55%;--my:82%" aria-label="Select Mustafar" aria-pressed="false"><span>07</span></button>
 <button class="chart-beacon" data-map-system="kessel" style="--mx:87%;--my:17%" aria-label="Select Kessel" aria-pressed="false"><span>08</span></button>
                 </div>
-                <figcaption class="terminal-label"><span>FIG. 01 / NAVIGATION CHART</span><span>NOT TO SCALE</span></figcaption>
+                <figcaption class="terminal-label"><span id="chart-lock">FIG. 01 / CORELLIA</span><span>NOT TO SCALE</span></figcaption>
               </figure>
               <div class="terminal-data">
                 <div id="system-detail" class="system-record" aria-live="polite"><p class="terminal-label">BEACON RECORD / 01</p><h3 id="system-name">Corellia</h3><p id="system-description">Industrial world. Shipyards and trade routes.</p></div>
@@ -118,7 +114,7 @@
               <figure class="orbit-figure">
                 <div class="orbit-screen">
                   <div class="planet-fallback" id="planet-fallback" aria-hidden="true"></div>
-                  <canvas id="planet-canvas" aria-label="Procedural orbital visualization" role="img"></canvas>
+                  <canvas id="planet-canvas" aria-label="Procedural orbital visualization" role="img"></canvas><canvas id="orbit-jump" aria-hidden="true"></canvas>
                   <div class="orbit-cross" aria-hidden="true"></div>
                 </div>
                 <figcaption class="terminal-label"><span>FIG. 02 / ORBITAL OPTICS</span><span>SIMULATED VIEW</span></figcaption>
@@ -146,9 +142,9 @@
             <div class="intelligence-switch" role="tablist" aria-label="Intelligence records"><button id="tab-factions" role="tab" aria-selected="true" aria-controls="faction-panel">01 / FACTIONS</button><button id="tab-personnel" role="tab" aria-selected="false" aria-controls="characters" tabindex="-1">02 / PERSONNEL</button></div>
             <div id="faction-panel" role="tabpanel" aria-labelledby="tab-factions"><div class="faction-layout">
             <figure class="blade-figure"><div class="blade-stage" aria-label="Energy signatures"><span class="blade-register terminal-label" aria-hidden="true">ENERGY TEST / 01—02</span>
-              <button class="blade blade-left is-lit" data-blade="blue" aria-pressed="true" aria-label="Toggle Jedi energy blade"><i aria-hidden="true"></i><span>DISCIPLINE</span></button>
-              <button class="blade blade-right is-lit" data-blade="red" aria-pressed="true" aria-label="Toggle Sith energy blade"><i aria-hidden="true"></i><span>AMBITION</span></button>
-            </div><figcaption class="terminal-label">FIG. 03 / ENERGY SIGNATURES</figcaption></figure>
+              <button class="blade blade-left is-lit" data-blade="blue" aria-pressed="true" aria-label="Toggle Jedi energy blade"><i aria-hidden="true"></i><span>JEDI / DISCIPLINE</span></button>
+              <button class="blade blade-right is-lit" data-blade="red" aria-pressed="true" aria-label="Toggle Sith energy blade"><i aria-hidden="true"></i><span>SITH / AMBITION</span></button>
+            </div><figcaption class="terminal-label"><span>FIG. 03 / ENERGY SIGNATURES</span><span>SELECT TO SWITCH OFF</span></figcaption></figure>
             <div class="faction-row">
               <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M32 9 37 27 55 32 37 37 32 55 27 37 9 32 27 27Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg><span>01 / PATH OF BALANCE</span><h3>Jedi Order</h3><p>Guardians of balance and knowledge.</p></article>
               <article class="faction-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 55 18 55 46 32 59 9 46 9 18Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 17 42 47M44 17 22 47M20 32H44" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg><span>02 / PATH OF POWER</span><h3>Sith Order</h3><p>Power pursued without restraint.</p></article>
