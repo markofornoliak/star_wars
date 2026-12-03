@@ -1,0 +1,5612 @@
+[
+  {
+    "file": "hero.png",
+    "section": "hero",
+    "requestedScrollY": 0,
+    "scrollY": 0,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "STAR WARS / INDEPENDENT GALACTIC ATLAS",
+        "tag": "P",
+        "className": "eyebrow reveal",
+        "section": "hero",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 135.390625,
+          "y": 241.984375,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "BEYONDTHE KNOWN.",
+        "tag": "H1",
+        "className": "hero-title reveal",
+        "section": "hero",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "100.8px",
+        "rect": {
+          "x": 135.390625,
+          "y": 277.171875,
+          "width": 722,
+          "height": 209.65625
+        }
+      },
+      {
+        "text": "Chart distant systems, discover extraordinary worlds and uncover the forces that shape a galaxy far away.",
+        "tag": "P",
+        "className": "hero-copy reveal",
+        "section": "hero",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "20px",
+        "rect": {
+          "x": 135.390625,
+          "y": 502.828125,
+          "width": 722,
+          "height": 66
+        }
+      },
+      {
+        "text": "BEGIN TRANSMISSION↓",
+        "tag": "A",
+        "className": "line-link reveal",
+        "section": "hero",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 135.390625,
+          "y": 592.828125,
+          "width": 173.859375,
+          "height": 44
+        }
+      },
+      {
+        "text": "SECTOR 07 / OUTER RIM",
+        "tag": "SPAN",
+        "className": "",
+        "section": "hero",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 135.390625,
+          "y": 701.828125,
+          "width": 164.640625,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "38° 12′ 04″ / DEEP SPACE",
+        "tag": "SPAN",
+        "className": "",
+        "section": "hero",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 324.03125,
+          "y": 701.828125,
+          "width": 188.171875,
+          "height": 19.1875
+        }
+      }
+    ]
+  },
+  {
+    "file": "transmission.png",
+    "section": "transmission",
+    "requestedScrollY": 900,
+    "scrollY": 900,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "TRANSMISSION 001 / PRIORITY: UNKNOWN",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "transmission",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 389,
+          "y": 177,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "A long time ago, in a galaxy far, far away...",
+        "tag": "P",
+        "className": "crawl-kicker",
+        "section": "transmission",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 492.5,
+          "y": 253.1875,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "THE SIGNALBETWEEN STARS",
+        "tag": "H2",
+        "className": "",
+        "section": "transmission",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 414,
+          "y": 296.375,
+          "width": 612,
+          "height": 224.625
+        }
+      },
+      {
+        "text": "Across the uncharted dark, old routes are waking. Silent worlds turn beneath unfamiliar suns. Beyond the borders of every known map, a new passage has appeared — and with it, a cho",
+        "tag": "P",
+        "className": "",
+        "section": "transmission",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 414,
+          "y": 545,
+          "width": 612,
+          "height": 79.171875
+        }
+      },
+      {
+        "text": "Set your course. The next chapter belongs to those willing to look beyond the horizon.",
+        "tag": "P",
+        "className": "",
+        "section": "transmission",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 414,
+          "y": 640.171875,
+          "width": 612,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SKIP TRANSMISSION ↗",
+        "tag": "BUTTON",
+        "className": "text-button crawl-skip",
+        "section": "transmission",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 588.40625,
+          "y": 757.953125,
+          "width": 166.078125,
+          "height": 44
+        }
+      },
+      {
+        "text": "REPLAY ↻",
+        "tag": "BUTTON",
+        "className": "text-button",
+        "section": "transmission",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 766.484375,
+          "y": 757.953125,
+          "width": 85.109375,
+          "height": 44
+        }
+      }
+    ]
+  },
+  {
+    "file": "transmission-02.png",
+    "section": "transmission",
+    "requestedScrollY": 915.953125,
+    "scrollY": 916,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "TRANSMISSION 001 / PRIORITY: UNKNOWN",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "transmission",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 389,
+          "y": 161,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "A long time ago, in a galaxy far, far away...",
+        "tag": "P",
+        "className": "crawl-kicker",
+        "section": "transmission",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 492.5,
+          "y": 237.1875,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "THE SIGNALBETWEEN STARS",
+        "tag": "H2",
+        "className": "",
+        "section": "transmission",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 414,
+          "y": 280.375,
+          "width": 612,
+          "height": 224.625
+        }
+      },
+      {
+        "text": "Across the uncharted dark, old routes are waking. Silent worlds turn beneath unfamiliar suns. Beyond the borders of every known map, a new passage has appeared — and with it, a cho",
+        "tag": "P",
+        "className": "",
+        "section": "transmission",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 414,
+          "y": 529,
+          "width": 612,
+          "height": 79.171875
+        }
+      },
+      {
+        "text": "Set your course. The next chapter belongs to those willing to look beyond the horizon.",
+        "tag": "P",
+        "className": "",
+        "section": "transmission",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 414,
+          "y": 624.171875,
+          "width": 612,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SKIP TRANSMISSION ↗",
+        "tag": "BUTTON",
+        "className": "text-button crawl-skip",
+        "section": "transmission",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 588.40625,
+          "y": 741.953125,
+          "width": 166.078125,
+          "height": 44
+        }
+      },
+      {
+        "text": "REPLAY ↻",
+        "tag": "BUTTON",
+        "className": "text-button",
+        "section": "transmission",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 766.484375,
+          "y": 741.953125,
+          "width": 85.109375,
+          "height": 44
+        }
+      }
+    ]
+  },
+  {
+    "file": "galaxy.png",
+    "section": "galaxy",
+    "requestedScrollY": 1815.953125,
+    "scrollY": 1816,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "01 / NAVIGATION GRID",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "galaxy",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 176.953125,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "THE GALAXY",
+        "tag": "H2",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 212.140625,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "Eight beacons. Countless stories. Select a system to chart a new course.",
+        "tag": "P",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 303.015625,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "01 Corellia INDUSTRIAL WORLD",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 736,
+          "y": 400.625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "INDUSTRIAL WORLD",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 771,
+          "y": 443.21875,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "02 Tatooine DESERT PLANET",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1007.5,
+          "y": 400.625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "DESERT PLANET",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1042.5,
+          "y": 443.21875,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "03 Hoth OUTER RIM / ICE",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 736,
+          "y": 481.015625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "OUTER RIM / ICE",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 771,
+          "y": 523.609375,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "04 Naboo GREEN WORLD",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1007.5,
+          "y": 481.015625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "GREEN WORLD",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1042.5,
+          "y": 523.609375,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "05 Endor FOREST MOON",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 736,
+          "y": 561.40625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "FOREST MOON",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 771,
+          "y": 604,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "06 Coruscant GALACTIC CAPITAL",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1007.5,
+          "y": 561.40625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "GALACTIC CAPITAL",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1042.5,
+          "y": 604,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "07 Mustafar VOLCANIC WORLD",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 736,
+          "y": 641.796875,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "VOLCANIC WORLD",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 771,
+          "y": 684.390625,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "08 Kessel MINING OUTPOST",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1007.5,
+          "y": 641.796875,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "MINING OUTPOST",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1042.5,
+          "y": 684.390625,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "SELECT A BEACON TO OPEN ITS NAVIGATION RECORD.",
+        "tag": "P",
+        "className": "data-caption",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 761.40625,
+          "width": 455,
+          "height": 53.1875
+        }
+      }
+    ]
+  },
+  {
+    "file": "galaxy-02.png",
+    "section": "galaxy",
+    "requestedScrollY": 1844.59375,
+    "scrollY": 1845,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "01 / NAVIGATION GRID",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "galaxy",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 147.953125,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "THE GALAXY",
+        "tag": "H2",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 183.140625,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "Eight beacons. Countless stories. Select a system to chart a new course.",
+        "tag": "P",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 274.015625,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "01 Corellia INDUSTRIAL WORLD",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 736,
+          "y": 371.625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "INDUSTRIAL WORLD",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 771,
+          "y": 414.21875,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "02 Tatooine DESERT PLANET",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1007.5,
+          "y": 371.625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "DESERT PLANET",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1042.5,
+          "y": 414.21875,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "03 Hoth OUTER RIM / ICE",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 736,
+          "y": 452.015625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "OUTER RIM / ICE",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 771,
+          "y": 494.609375,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "04 Naboo GREEN WORLD",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1007.5,
+          "y": 452.015625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "GREEN WORLD",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1042.5,
+          "y": 494.609375,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "05 Endor FOREST MOON",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 736,
+          "y": 532.40625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "FOREST MOON",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 771,
+          "y": 575,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "06 Coruscant GALACTIC CAPITAL",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1007.5,
+          "y": 532.40625,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "GALACTIC CAPITAL",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1042.5,
+          "y": 575,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "07 Mustafar VOLCANIC WORLD",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 736,
+          "y": 612.796875,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "VOLCANIC WORLD",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 771,
+          "y": 655.390625,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "08 Kessel MINING OUTPOST",
+        "tag": "BUTTON",
+        "className": "system-button",
+        "section": "galaxy",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1007.5,
+          "y": 612.796875,
+          "width": 263.5,
+          "height": 72.390625
+        }
+      },
+      {
+        "text": "MINING OUTPOST",
+        "tag": "SMALL",
+        "className": "",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1042.5,
+          "y": 655.390625,
+          "width": 215.5,
+          "height": 16.796875
+        }
+      },
+      {
+        "text": "SELECT A BEACON TO OPEN ITS NAVIGATION RECORD.",
+        "tag": "P",
+        "className": "data-caption",
+        "section": "galaxy",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 732.40625,
+          "width": 455,
+          "height": 53.1875
+        }
+      }
+    ]
+  },
+  {
+    "file": "worlds.png",
+    "section": "worlds",
+    "requestedScrollY": 2744.59375,
+    "scrollY": 2745,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "02 / PLANETARY SURVEY",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "worlds",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 176.59375,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "WORLDSUNLIKE OURS.",
+        "tag": "H2",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 211.78125,
+          "width": 1102,
+          "height": 149.75
+        }
+      },
+      {
+        "text": "Six environments shaped by light, pressure and time.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 377.53125,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Tatooine",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 594.921875,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Two suns. Endless dunes. A horizon that never rests.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 634.109375,
+          "width": 325.328125,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "Hoth",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 557.328125,
+          "y": 621.3125,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A white silence broken only by the wind.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 557.328125,
+          "y": 660.5,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Endor",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 928.65625,
+          "y": 594.921875,
+          "width": 325.34375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "An ancient canopy hides a world of small wonders.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 928.65625,
+          "y": 634.109375,
+          "width": 325.34375,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "Naboo",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 885.28125,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Coruscant",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 557.328125,
+          "y": 858.890625,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A planet-wide city glowing through the night.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 557.328125,
+          "y": 898.078125,
+          "width": 325.328125,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "Mustafar",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 928.65625,
+          "y": 858.890625,
+          "width": 325.34375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Molten rivers carve paths through black rock.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 928.65625,
+          "y": 898.078125,
+          "width": 325.34375,
+          "height": 52.78125
+        }
+      }
+    ]
+  },
+  {
+    "file": "worlds-02.png",
+    "section": "worlds",
+    "requestedScrollY": 3126.421875,
+    "scrollY": 3126,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "Six environments shaped by light, pressure and time.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": -3.46875,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Tatooine",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 213.921875,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Two suns. Endless dunes. A horizon that never rests.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 253.109375,
+          "width": 325.328125,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "Hoth",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 557.328125,
+          "y": 240.3125,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A white silence broken only by the wind.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 557.328125,
+          "y": 279.5,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Endor",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 928.65625,
+          "y": 213.921875,
+          "width": 325.34375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "An ancient canopy hides a world of small wonders.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 928.65625,
+          "y": 253.109375,
+          "width": 325.34375,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "Naboo",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 504.28125,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Water, stone and a culture built in balance.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 543.46875,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Coruscant",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 557.328125,
+          "y": 477.890625,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A planet-wide city glowing through the night.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 557.328125,
+          "y": 517.078125,
+          "width": 325.328125,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "Mustafar",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 928.65625,
+          "y": 477.890625,
+          "width": 325.34375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Molten rivers carve paths through black rock.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 928.65625,
+          "y": 517.078125,
+          "width": 325.34375,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "PLANETARY RECORD / ARID / DESERT WORLD",
+        "tag": "SPAN",
+        "className": "data-caption",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 194,
+          "y": 641.859375,
+          "width": 297.9375,
+          "height": 15
+        }
+      },
+      {
+        "text": "Tatooine",
+        "tag": "H3",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 194,
+          "y": 669.453125,
+          "width": 514,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A dry frontier beneath twin suns, where settlements cling to the edges of an immense desert.",
+        "tag": "P",
+        "className": "",
+        "section": "worlds",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 194,
+          "y": 708.640625,
+          "width": 514,
+          "height": 52.78125
+        }
+      }
+    ]
+  },
+  {
+    "file": "factions.png",
+    "section": "factions",
+    "requestedScrollY": 4026.421875,
+    "scrollY": 4026,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "03 / IDEOLOGIES IN CONFLICT",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "factions",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 177.421875,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "LIGHT & SHADOW",
+        "tag": "H2",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 212.609375,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "Power is a question of choice. Every path leaves a trace.",
+        "tag": "P",
+        "className": "section-lead",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 303.484375,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "DISCIPLINE",
+        "tag": "BUTTON",
+        "className": "blade blade-left",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 586,
+          "y": 361.875,
+          "width": 104,
+          "height": 196
+        }
+      },
+      {
+        "text": "AMBITION",
+        "tag": "BUTTON",
+        "className": "blade blade-right",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 754,
+          "y": 361.875,
+          "width": 100,
+          "height": 196
+        }
+      },
+      {
+        "text": "Jedi Order",
+        "tag": "H3",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 700.46875,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Guardians of balance and knowledge.",
+        "tag": "P",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 739.65625,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Sith Order",
+        "tag": "H3",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 557.328125,
+          "y": 700.46875,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Power pursued without restraint.",
+        "tag": "P",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 557.328125,
+          "y": 739.65625,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Rebel Alliance",
+        "tag": "H3",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 928.65625,
+          "y": 700.46875,
+          "width": 325.34375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A coalition refusing imperial rule.",
+        "tag": "P",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 928.65625,
+          "y": 739.65625,
+          "width": 325.34375,
+          "height": 26.390625
+        }
+      }
+    ]
+  },
+  {
+    "file": "factions-02.png",
+    "section": "factions",
+    "requestedScrollY": 4228.21875,
+    "scrollY": 4228,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "LIGHT & SHADOW",
+        "tag": "H2",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 10.609375,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "Power is a question of choice. Every path leaves a trace.",
+        "tag": "P",
+        "className": "section-lead",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 101.484375,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "DISCIPLINE",
+        "tag": "BUTTON",
+        "className": "blade blade-left",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 586,
+          "y": 159.875,
+          "width": 104,
+          "height": 196
+        }
+      },
+      {
+        "text": "AMBITION",
+        "tag": "BUTTON",
+        "className": "blade blade-right",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 754,
+          "y": 159.875,
+          "width": 100,
+          "height": 196
+        }
+      },
+      {
+        "text": "Jedi Order",
+        "tag": "H3",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 498.46875,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Guardians of balance and knowledge.",
+        "tag": "P",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 537.65625,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Sith Order",
+        "tag": "H3",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 557.328125,
+          "y": 498.46875,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Power pursued without restraint.",
+        "tag": "P",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 557.328125,
+          "y": 537.65625,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Rebel Alliance",
+        "tag": "H3",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 928.65625,
+          "y": 498.46875,
+          "width": 325.34375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A coalition refusing imperial rule.",
+        "tag": "P",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 928.65625,
+          "y": 537.65625,
+          "width": 325.34375,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Galactic Empire",
+        "tag": "H3",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 703.640625,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Order enforced by central command.",
+        "tag": "P",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 742.828125,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "Mandalorians",
+        "tag": "H3",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 557.328125,
+          "y": 703.640625,
+          "width": 325.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A scattered people bound by creed.",
+        "tag": "P",
+        "className": "",
+        "section": "factions",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 557.328125,
+          "y": 742.828125,
+          "width": 325.328125,
+          "height": 26.390625
+        }
+      }
+    ]
+  },
+  {
+    "file": "characters.png",
+    "section": "characters",
+    "requestedScrollY": 5128.21875,
+    "scrollY": 5128,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "04 / PERSONNEL DATABASE",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "characters",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 177.21875,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "THE PEOPLE IN BETWEEN",
+        "tag": "H2",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 212.40625,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "ALL",
+        "tag": "BUTTON",
+        "className": "filter-chip is-active",
+        "section": "characters",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 311.28125,
+          "width": 48.09375,
+          "height": 44
+        }
+      },
+      {
+        "text": "JEDI",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 225.09375,
+          "y": 311.28125,
+          "width": 55.453125,
+          "height": 44
+        }
+      },
+      {
+        "text": "SITH",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 288.546875,
+          "y": 311.28125,
+          "width": 55.453125,
+          "height": 44
+        }
+      },
+      {
+        "text": "REBEL",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 352,
+          "y": 311.28125,
+          "width": 62.8125,
+          "height": 44
+        }
+      },
+      {
+        "text": "EMPIRE",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 422.8125,
+          "y": 311.28125,
+          "width": 70.171875,
+          "height": 44
+        }
+      },
+      {
+        "text": "CLANS",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 500.984375,
+          "y": 311.28125,
+          "width": 62.8125,
+          "height": 44
+        }
+      },
+      {
+        "text": "OTHER",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 571.796875,
+          "y": 311.28125,
+          "width": 62.8125,
+          "height": 44
+        }
+      },
+      {
+        "text": "Search personnel",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 168,
+          "y": 332.78125,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "JEDI / 001THE WAYFINDERReads the spaces between stars.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 379.28125,
+          "width": 266.5,
+          "height": 261.96875
+        }
+      },
+      {
+        "text": "THE WAYFINDER",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 532.28125,
+          "width": 219.9375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Reads the spaces between stars.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 571.46875,
+          "width": 232.5,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SITH / 002THE VEILED ONEEvery silence has a purpose.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 447.5,
+          "y": 379.28125,
+          "width": 266.5,
+          "height": 261.96875
+        }
+      },
+      {
+        "text": "THE VEILED ONE",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 464.5,
+          "y": 532.28125,
+          "width": 219.546875,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Every silence has a purpose.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 464.5,
+          "y": 571.46875,
+          "width": 205,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "REBEL / 003THE SIGNALA message can move a fleet.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 726,
+          "y": 379.28125,
+          "width": 266.5,
+          "height": 261.96875
+        }
+      },
+      {
+        "text": "THE SIGNAL",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 743,
+          "y": 532.28125,
+          "width": 160.109375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A message can move a fleet.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 743,
+          "y": 571.46875,
+          "width": 211,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "IMPERIAL / 004THE STRATEGISTSees a system, not a battlefield.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1004.5,
+          "y": 379.28125,
+          "width": 266.5,
+          "height": 261.96875
+        }
+      },
+      {
+        "text": "THE STRATEGIST",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 1021.5,
+          "y": 532.28125,
+          "width": 230.546875,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Sees a system, not a battlefield.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1021.5,
+          "y": 571.46875,
+          "width": 231,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "CLAN / 005THE WANDERERA promise is stronger than steel.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 653.25,
+          "width": 266.5,
+          "height": 293.15625
+        }
+      },
+      {
+        "text": "THE WANDERER",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 806.25,
+          "width": 215.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A promise is stronger than steel.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 845.4375,
+          "width": 232.5,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "INDEPENDENT / 006THE CARTOGRAPHERThe unknown is still a destination.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 447.5,
+          "y": 653.25,
+          "width": 266.5,
+          "height": 293.15625
+        }
+      },
+      {
+        "text": "THE CARTOGRAPHER",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 464.5,
+          "y": 806.25,
+          "width": 232.5,
+          "height": 62.375
+        }
+      },
+      {
+        "text": "The unknown is still a destination.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 464.5,
+          "y": 876.625,
+          "width": 232.5,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "JEDI / 007THE ARCHIVISTWhat is remembered can return.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 726,
+          "y": 653.25,
+          "width": 266.5,
+          "height": 293.15625
+        }
+      },
+      {
+        "text": "THE ARCHIVIST",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 743,
+          "y": 806.25,
+          "width": 207.9375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "What is remembered can return.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 743,
+          "y": 845.4375,
+          "width": 232.5,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SITH / 008THE ASHEN VOWResolve leaves a long shadow.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1004.5,
+          "y": 653.25,
+          "width": 266.5,
+          "height": 293.15625
+        }
+      },
+      {
+        "text": "THE ASHEN VOW",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 1021.5,
+          "y": 806.25,
+          "width": 220.9375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Resolve leaves a long shadow.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1021.5,
+          "y": 845.4375,
+          "width": 222,
+          "height": 26.390625
+        }
+      }
+    ]
+  },
+  {
+    "file": "characters-02.png",
+    "section": "characters",
+    "requestedScrollY": 5331.59375,
+    "scrollY": 5332,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "THE PEOPLE IN BETWEEN",
+        "tag": "H2",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 8.40625,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "ALL",
+        "tag": "BUTTON",
+        "className": "filter-chip is-active",
+        "section": "characters",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 107.28125,
+          "width": 48.09375,
+          "height": 44
+        }
+      },
+      {
+        "text": "JEDI",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 225.09375,
+          "y": 107.28125,
+          "width": 55.453125,
+          "height": 44
+        }
+      },
+      {
+        "text": "SITH",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 288.546875,
+          "y": 107.28125,
+          "width": 55.453125,
+          "height": 44
+        }
+      },
+      {
+        "text": "REBEL",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 352,
+          "y": 107.28125,
+          "width": 62.8125,
+          "height": 44
+        }
+      },
+      {
+        "text": "EMPIRE",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 422.8125,
+          "y": 107.28125,
+          "width": 70.171875,
+          "height": 44
+        }
+      },
+      {
+        "text": "CLANS",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 500.984375,
+          "y": 107.28125,
+          "width": 62.8125,
+          "height": 44
+        }
+      },
+      {
+        "text": "OTHER",
+        "tag": "BUTTON",
+        "className": "filter-chip",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 571.796875,
+          "y": 107.28125,
+          "width": 62.8125,
+          "height": 44
+        }
+      },
+      {
+        "text": "Search personnel",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 168,
+          "y": 128.78125,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "JEDI / 001THE WAYFINDERReads the spaces between stars.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 175.28125,
+          "width": 266.5,
+          "height": 261.96875
+        }
+      },
+      {
+        "text": "THE WAYFINDER",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 328.28125,
+          "width": 219.9375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Reads the spaces between stars.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 367.46875,
+          "width": 232.5,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SITH / 002THE VEILED ONEEvery silence has a purpose.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 447.5,
+          "y": 175.28125,
+          "width": 266.5,
+          "height": 261.96875
+        }
+      },
+      {
+        "text": "THE VEILED ONE",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 464.5,
+          "y": 328.28125,
+          "width": 219.546875,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Every silence has a purpose.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 464.5,
+          "y": 367.46875,
+          "width": 205,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "REBEL / 003THE SIGNALA message can move a fleet.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 726,
+          "y": 175.28125,
+          "width": 266.5,
+          "height": 261.96875
+        }
+      },
+      {
+        "text": "THE SIGNAL",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 743,
+          "y": 328.28125,
+          "width": 160.109375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A message can move a fleet.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 743,
+          "y": 367.46875,
+          "width": 211,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "IMPERIAL / 004THE STRATEGISTSees a system, not a battlefield.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1004.5,
+          "y": 175.28125,
+          "width": 266.5,
+          "height": 261.96875
+        }
+      },
+      {
+        "text": "THE STRATEGIST",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 1021.5,
+          "y": 328.28125,
+          "width": 230.546875,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Sees a system, not a battlefield.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1021.5,
+          "y": 367.46875,
+          "width": 231,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "CLAN / 005THE WANDERERA promise is stronger than steel.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 449.25,
+          "width": 266.5,
+          "height": 293.15625
+        }
+      },
+      {
+        "text": "THE WANDERER",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 602.25,
+          "width": 215.328125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A promise is stronger than steel.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 641.4375,
+          "width": 232.5,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "INDEPENDENT / 006THE CARTOGRAPHERThe unknown is still a destination.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 447.5,
+          "y": 449.25,
+          "width": 266.5,
+          "height": 293.15625
+        }
+      },
+      {
+        "text": "THE CARTOGRAPHER",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 464.5,
+          "y": 602.25,
+          "width": 232.5,
+          "height": 62.375
+        }
+      },
+      {
+        "text": "The unknown is still a destination.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 464.5,
+          "y": 672.625,
+          "width": 232.5,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "JEDI / 007THE ARCHIVISTWhat is remembered can return.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 726,
+          "y": 449.25,
+          "width": 266.5,
+          "height": 293.15625
+        }
+      },
+      {
+        "text": "THE ARCHIVIST",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 743,
+          "y": 602.25,
+          "width": 207.9375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "What is remembered can return.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 743,
+          "y": 641.4375,
+          "width": 232.5,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SITH / 008THE ASHEN VOWResolve leaves a long shadow.",
+        "tag": "BUTTON",
+        "className": "character-card",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1004.5,
+          "y": 449.25,
+          "width": 266.5,
+          "height": 293.15625
+        }
+      },
+      {
+        "text": "THE ASHEN VOW",
+        "tag": "H3",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 1021.5,
+          "y": 602.25,
+          "width": 220.9375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "Resolve leaves a long shadow.",
+        "tag": "P",
+        "className": "",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1021.5,
+          "y": 641.4375,
+          "width": 222,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "08 RECORDS / ALL AFFILIATION",
+        "tag": "P",
+        "className": "data-caption",
+        "section": "characters",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 766.40625,
+          "width": 455,
+          "height": 19.1875
+        }
+      }
+    ]
+  },
+  {
+    "file": "archive.png",
+    "section": "archive",
+    "requestedScrollY": 6231.59375,
+    "scrollY": 6232,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "05 / HISTORICAL RECORD",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "archive",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 200.671875,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "AN ERA OF CHANGE",
+        "tag": "H2",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 235.859375,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "A selection of milestones from a much larger history.",
+        "tag": "P",
+        "className": "section-lead",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 326.734375,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "RELEASE CHRONOLOGY / NINE EPISODES + SELECTED SERIES",
+        "tag": "SPAN",
+        "className": "data-caption",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 389.53125,
+          "width": 407.6875,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "←",
+        "tag": "BUTTON",
+        "className": "timeline-arrow",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1175,
+          "y": 377.125,
+          "width": 44,
+          "height": 44
+        }
+      },
+      {
+        "text": "→",
+        "tag": "BUTTON",
+        "className": "timeline-arrow",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1227,
+          "y": 377.125,
+          "width": 44,
+          "height": 44
+        }
+      },
+      {
+        "text": "SKYWALKER SAGA / EPISODE I1999The Phantom MenaceA new generation steps into a galaxy shaped by old tensions.",
+        "tag": "BUTTON",
+        "className": "timeline-card",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 445.125,
+          "width": 320,
+          "height": 250
+        }
+      },
+      {
+        "text": "SKYWALKER SAGA / EPISODE I",
+        "tag": "SPAN",
+        "className": "timeline-category",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 186,
+          "y": 462.125,
+          "width": 182,
+          "height": 18
+        }
+      },
+      {
+        "text": "1999",
+        "tag": "SPAN",
+        "className": "timeline-year",
+        "section": "archive",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "36px",
+        "rect": {
+          "x": 186,
+          "y": 492.125,
+          "width": 92,
+          "height": 43.1875
+        }
+      },
+      {
+        "text": "The Phantom Menace",
+        "tag": "H3",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 186,
+          "y": 547.3125,
+          "width": 273.984375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A new generation steps into a galaxy shaped by old tensions.",
+        "tag": "P",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 186,
+          "y": 590.5,
+          "width": 286,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SKYWALKER SAGA / EPISODE II2002Attack of the ClonesA growing crisis pushes the Republic toward conflict.",
+        "tag": "BUTTON",
+        "className": "timeline-card",
+        "section": "archive",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 501,
+          "y": 445.125,
+          "width": 320,
+          "height": 250
+        }
+      },
+      {
+        "text": "SKYWALKER SAGA / EPISODE II",
+        "tag": "SPAN",
+        "className": "timeline-category",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 518,
+          "y": 462.125,
+          "width": 189,
+          "height": 18
+        }
+      },
+      {
+        "text": "2002",
+        "tag": "SPAN",
+        "className": "timeline-year",
+        "section": "archive",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "36px",
+        "rect": {
+          "x": 518,
+          "y": 492.125,
+          "width": 92,
+          "height": 43.1875
+        }
+      },
+      {
+        "text": "Attack of the Clones",
+        "tag": "H3",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 518,
+          "y": 547.3125,
+          "width": 252.203125,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A growing crisis pushes the Republic toward conflict.",
+        "tag": "P",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 518,
+          "y": 590.5,
+          "width": 286,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SKYWALKER SAGA / EPISODE III2005Revenge of the SithThe Republic transforms as an era of peace comes apart.",
+        "tag": "BUTTON",
+        "className": "timeline-card",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 833,
+          "y": 445.125,
+          "width": 320,
+          "height": 250
+        }
+      },
+      {
+        "text": "SKYWALKER SAGA / EPISODE III",
+        "tag": "SPAN",
+        "className": "timeline-category",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 850,
+          "y": 462.125,
+          "width": 196,
+          "height": 18
+        }
+      },
+      {
+        "text": "2005",
+        "tag": "SPAN",
+        "className": "timeline-year",
+        "section": "archive",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "36px",
+        "rect": {
+          "x": 850,
+          "y": 492.125,
+          "width": 92,
+          "height": 43.1875
+        }
+      },
+      {
+        "text": "Revenge of the Sith",
+        "tag": "H3",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 850,
+          "y": 547.3125,
+          "width": 241.59375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "The Republic transforms as an era of peace comes apart.",
+        "tag": "P",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 850,
+          "y": 590.5,
+          "width": 286,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "SKYWALKER SAGA / EPISODE IV1977A New HopeA daring message gives a scattered resistance new purpose.",
+        "tag": "BUTTON",
+        "className": "timeline-card",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1165,
+          "y": 445.125,
+          "width": 320,
+          "height": 250
+        }
+      },
+      {
+        "text": "SKYWALKER SAGA / EPISODE IV",
+        "tag": "SPAN",
+        "className": "timeline-category",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1182,
+          "y": 462.125,
+          "width": 189,
+          "height": 18
+        }
+      },
+      {
+        "text": "1977",
+        "tag": "SPAN",
+        "className": "timeline-year",
+        "section": "archive",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "36px",
+        "rect": {
+          "x": 1182,
+          "y": 492.125,
+          "width": 92,
+          "height": 43.1875
+        }
+      },
+      {
+        "text": "A New Hope",
+        "tag": "H3",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 1182,
+          "y": 547.3125,
+          "width": 152.109375,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A daring message gives a scattered resistance new purpose.",
+        "tag": "P",
+        "className": "",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1182,
+          "y": 590.5,
+          "width": 286,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "DRAG / SCROLL TO EXPLORE · USE ← → WHEN A RECORD IS FOCUSED",
+        "tag": "P",
+        "className": "timeline-hint",
+        "section": "archive",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 723.125,
+          "width": 455,
+          "height": 38.375
+        }
+      }
+    ]
+  },
+  {
+    "file": "hangar.png",
+    "section": "hangar",
+    "requestedScrollY": 7131.59375,
+    "scrollY": 7132,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "06 / FLEET REGISTRY",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "hangar",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 176.59375,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "THE HANGAR",
+        "tag": "H2",
+        "className": "",
+        "section": "hangar",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 211.78125,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "Original craft designs, built from procedural geometry.",
+        "tag": "P",
+        "className": "section-lead",
+        "section": "hangar",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 302.65625,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "X / Y / Z · ORBIT VIEW",
+        "tag": "SPAN",
+        "className": "ship-axis",
+        "section": "hangar",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 198,
+          "y": 690.046875,
+          "width": 498,
+          "height": 35.1875
+        }
+      },
+      {
+        "text": "01 / DRIVE",
+        "tag": "BUTTON",
+        "className": "ship-hotspot hotspot-drive",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 198,
+          "y": 733.234375,
+          "width": 160.65625,
+          "height": 44
+        }
+      },
+      {
+        "text": "02 / FRAME",
+        "tag": "BUTTON",
+        "className": "ship-hotspot hotspot-frame",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 366.65625,
+          "y": 733.234375,
+          "width": 160.671875,
+          "height": 44
+        }
+      },
+      {
+        "text": "03 / COCKPIT",
+        "tag": "BUTTON",
+        "className": "ship-hotspot hotspot-cockpit",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 535.328125,
+          "y": 733.234375,
+          "width": 160.671875,
+          "height": 44
+        }
+      },
+      {
+        "text": "WRAITH INTERCEPTOR",
+        "tag": "H3",
+        "className": "",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 744,
+          "y": 426.453125,
+          "width": 498,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A compact long-range scout built for deep reconnaissance and rapid course changes.",
+        "tag": "P",
+        "className": "",
+        "section": "hangar",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 744,
+          "y": 469.640625,
+          "width": 498,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "01 / WRAITH",
+        "tag": "BUTTON",
+        "className": "ship-choice is-active",
+        "section": "hangar",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 744,
+          "y": 610.421875,
+          "width": 158,
+          "height": 44
+        }
+      },
+      {
+        "text": "02 / COURIER",
+        "tag": "BUTTON",
+        "className": "ship-choice",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 914,
+          "y": 610.421875,
+          "width": 158,
+          "height": 44
+        }
+      },
+      {
+        "text": "03 / INTERCEPTOR",
+        "tag": "BUTTON",
+        "className": "ship-choice",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1084,
+          "y": 610.421875,
+          "width": 158,
+          "height": 44
+        }
+      },
+      {
+        "text": "04 / BASTION",
+        "tag": "BUTTON",
+        "className": "ship-choice",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 744,
+          "y": 666.421875,
+          "width": 498,
+          "height": 44
+        }
+      },
+      {
+        "text": "SELECT A HOTSPOT TO INSPECT THE CRAFT.",
+        "tag": "P",
+        "className": "ship-annotation",
+        "section": "hangar",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 744,
+          "y": 726.421875,
+          "width": 498,
+          "height": 44
+        }
+      }
+    ]
+  },
+  {
+    "file": "hangar-02.png",
+    "section": "hangar",
+    "requestedScrollY": 7152.234375,
+    "scrollY": 7152,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "06 / FLEET REGISTRY",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "hangar",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 169,
+          "y": 156.59375,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "THE HANGAR",
+        "tag": "H2",
+        "className": "",
+        "section": "hangar",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 169,
+          "y": 191.78125,
+          "width": 1102,
+          "height": 74.875
+        }
+      },
+      {
+        "text": "Original craft designs, built from procedural geometry.",
+        "tag": "P",
+        "className": "section-lead",
+        "section": "hangar",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 169,
+          "y": 282.65625,
+          "width": 715,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "X / Y / Z · ORBIT VIEW",
+        "tag": "SPAN",
+        "className": "ship-axis",
+        "section": "hangar",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 198,
+          "y": 670.046875,
+          "width": 498,
+          "height": 35.1875
+        }
+      },
+      {
+        "text": "01 / DRIVE",
+        "tag": "BUTTON",
+        "className": "ship-hotspot hotspot-drive",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 198,
+          "y": 713.234375,
+          "width": 160.65625,
+          "height": 44
+        }
+      },
+      {
+        "text": "02 / FRAME",
+        "tag": "BUTTON",
+        "className": "ship-hotspot hotspot-frame",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 366.65625,
+          "y": 713.234375,
+          "width": 160.671875,
+          "height": 44
+        }
+      },
+      {
+        "text": "03 / COCKPIT",
+        "tag": "BUTTON",
+        "className": "ship-hotspot hotspot-cockpit",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 535.328125,
+          "y": 713.234375,
+          "width": 160.671875,
+          "height": 44
+        }
+      },
+      {
+        "text": "WRAITH INTERCEPTOR",
+        "tag": "H3",
+        "className": "",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "26px",
+        "rect": {
+          "x": 744,
+          "y": 406.453125,
+          "width": 498,
+          "height": 31.1875
+        }
+      },
+      {
+        "text": "A compact long-range scout built for deep reconnaissance and rapid course changes.",
+        "tag": "P",
+        "className": "",
+        "section": "hangar",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 744,
+          "y": 449.640625,
+          "width": 498,
+          "height": 52.78125
+        }
+      },
+      {
+        "text": "01 / WRAITH",
+        "tag": "BUTTON",
+        "className": "ship-choice is-active",
+        "section": "hangar",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 744,
+          "y": 590.421875,
+          "width": 158,
+          "height": 44
+        }
+      },
+      {
+        "text": "02 / COURIER",
+        "tag": "BUTTON",
+        "className": "ship-choice",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 914,
+          "y": 590.421875,
+          "width": 158,
+          "height": 44
+        }
+      },
+      {
+        "text": "03 / INTERCEPTOR",
+        "tag": "BUTTON",
+        "className": "ship-choice",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1084,
+          "y": 590.421875,
+          "width": 158,
+          "height": 44
+        }
+      },
+      {
+        "text": "04 / BASTION",
+        "tag": "BUTTON",
+        "className": "ship-choice",
+        "section": "hangar",
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 744,
+          "y": 646.421875,
+          "width": 498,
+          "height": 44
+        }
+      },
+      {
+        "text": "SELECT A HOTSPOT TO INSPECT THE CRAFT.",
+        "tag": "P",
+        "className": "ship-annotation",
+        "section": "hangar",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 744,
+          "y": 706.421875,
+          "width": 498,
+          "height": 44
+        }
+      }
+    ]
+  },
+  {
+    "file": "finale.png",
+    "section": "finale",
+    "requestedScrollY": 8052,
+    "scrollY": 8052,
+    "width": 1440,
+    "scrollWidth": 1440,
+    "texts": [
+      {
+        "text": "STAR WARSGALACTIC NAVIGATOR",
+        "tag": "A",
+        "className": "wordmark",
+        "section": null,
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 86.390625,
+          "y": 17.5,
+          "width": 135.046875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Systems",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 514.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Worlds",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 587.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Archive",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 653.90625,
+          "y": 17.5,
+          "width": 65,
+          "height": 44
+        }
+      },
+      {
+        "text": "Hangar",
+        "tag": "A",
+        "className": "",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 726.90625,
+          "y": 17.5,
+          "width": 58,
+          "height": 44
+        }
+      },
+      {
+        "text": "Blade colour",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "Rendering quality",
+        "tag": "LABEL",
+        "className": "sr-only",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 1077.359375,
+          "y": 39,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "text": "AUDIO OFF",
+        "tag": "BUTTON",
+        "className": "micro-toggle",
+        "section": null,
+        "color": "rgb(232, 236, 244)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 1261.359375,
+          "y": 17.5,
+          "width": 92.25,
+          "height": 44
+        }
+      },
+      {
+        "text": "END OF TRANSMISSION / BEGIN AGAIN",
+        "tag": "P",
+        "className": "eyebrow",
+        "section": "finale",
+        "color": "rgb(79, 195, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 135.390625,
+          "y": 257.875,
+          "width": 455,
+          "height": 19.1875
+        }
+      },
+      {
+        "text": "THE NEXTHORIZON.",
+        "tag": "H2",
+        "className": "",
+        "section": "finale",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "72px",
+        "rect": {
+          "x": 135.390625,
+          "y": 293.0625,
+          "width": 722,
+          "height": 149.75
+        }
+      },
+      {
+        "text": "RETURN TO THE STARS↑",
+        "tag": "A",
+        "className": "line-link",
+        "section": "finale",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgb(10, 15, 28)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 135.390625,
+          "y": 466.8125,
+          "width": 181.21875,
+          "height": 44
+        }
+      },
+      {
+        "text": "AN INDEPENDENT STAR WARS FAN EXPERIENCE",
+        "tag": "P",
+        "className": "",
+        "section": "finale",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 135.390625,
+          "y": 610.40625,
+          "width": 586.765625,
+          "height": 26.390625
+        }
+      },
+      {
+        "text": "SOURCE / GITHUB ↗",
+        "tag": "A",
+        "className": "",
+        "section": "finale",
+        "color": "rgb(255, 232, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "12px",
+        "rect": {
+          "x": 738.15625,
+          "y": 588.296875,
+          "width": 119.234375,
+          "height": 44
+        }
+      },
+      {
+        "text": "Unofficial fan project. Star Wars and all related names and characters are trademarks of Lucasfilm Ltd. / Disney. This site is not affiliated with or endorsed by them.",
+        "tag": "P",
+        "className": "legal",
+        "section": "finale",
+        "color": "rgb(154, 167, 189)",
+        "background": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "rect": {
+          "x": 135.390625,
+          "y": 652.796875,
+          "width": 715,
+          "height": 52.78125
+        }
+      }
+    ]
+  }
+]
