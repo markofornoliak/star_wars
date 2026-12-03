@@ -1,10 +1,10 @@
-import '@fontsource/archivo/latin-800.css';
-import '@fontsource/archivo/latin-900.css';
-import '@fontsource/libre-franklin/latin-400.css';
-import '@fontsource/libre-franklin/latin-500.css';
+import '@fontsource-variable/archivo/full.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './styles/main.css';
+import './styles/briefing.css';
 import { CHARACTERS } from './data/characters';
 import { TIMELINE } from './data/timeline';
 import { PLANETS } from './data/planets';
@@ -69,17 +69,35 @@ const audio = new SpaceAudio();
 const preloader = document.querySelector<HTMLElement>('#preloader');
 const startButton = document.querySelector<HTMLButtonElement>('#jump-start');
 const count = document.querySelector<HTMLElement>('#load-count');
-let loadValue = 0;
-const loadingTimer = window.setInterval(() => {
-  loadValue = Math.min(100, loadValue + 8);
-  if (count) count.textContent = String(loadValue).padStart(2, '0');
-  if (loadValue === 100) window.clearInterval(loadingTimer);
-}, 35);
-startButton?.addEventListener('click', () => {
-  preloader?.remove();
-  audio.playJump();
+const intro = document.querySelector<HTMLDialogElement>('#intro-dialog');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let introTimer = 0;
+let fromStart = false;
+function playIntro(initial: boolean): void {
+  if (!intro || intro.open) return;
+  fromStart = initial;
+  intro.classList.toggle('static-intro', motion.matches);
+  intro.classList.remove('playing');
+  intro.showModal();
+  void intro.offsetWidth;
+  intro.classList.add('playing');
+  document.querySelector<HTMLElement>('#intro-skip')?.focus({preventScroll:true});
+  if (!motion.matches) introTimer = window.setTimeout(()=>intro.close(),27000);
+}
+intro?.addEventListener('close',()=>{
+  clearTimeout(introTimer);
+  intro.classList.remove('playing');
+  if (fromStart) document.querySelector<HTMLElement>('.hero-title')?.focus({preventScroll:true});
+  else document.querySelector<HTMLElement>('#crawl-replay')?.focus({preventScroll:true});
 });
-if (startButton) startButton.disabled = false;
+document.querySelector('#intro-skip')?.addEventListener('click',()=>intro?.close());
+const behind = [...document.querySelectorAll<HTMLElement>('.topbar,#main-content,.skip-link')];
+behind.forEach(el=>{el.inert=true;});
+startButton?.addEventListener('click',()=>{
+  preloader?.remove();behind.forEach(el=>{el.inert=false;});playIntro(true);
+});
+if (count) count.textContent='READY / LOCAL ARCHIVE';
+if (startButton) startButton.disabled=false;
 
 const audioToggle = document.querySelector<HTMLButtonElement>('#audio-toggle');
 audioToggle?.addEventListener('click', () => {
@@ -142,17 +160,13 @@ function selectPlanet(id: string): void {
       facts.append(item);
     });
   }
+  const fallback=document.getElementById('planet-fallback');
+  fallback?.style.setProperty('--planet-tone',planet.kind===2?'#b9c3cf':'#78889a');
   document.dispatchEvent(new CustomEvent<string>('navigator-planet-change', { detail: id }));
 }
 
 document.querySelectorAll<HTMLElement>('.planet-card[data-planet]').forEach((card) => {
-  card.addEventListener('click', () => selectPlanet(card.dataset.planet ?? ''));
-  card.addEventListener('keydown', (event: KeyboardEvent) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      selectPlanet(card.dataset.planet ?? '');
-    }
-  });
+  card.addEventListener('click', () => { if (!motion.matches) document.dispatchEvent(new Event('navigator-hyperspace')); selectPlanet(card.dataset.planet ?? ''); });
 });
 selectPlanet('tatooine');
 
@@ -205,7 +219,7 @@ const jumpTo = (target: string): void => {
   document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
 };
 document.querySelector('.crawl-skip')?.addEventListener('click', () => jumpTo('#galaxy'));
-document.querySelector('#crawl-replay')?.addEventListener('click', () => jumpTo('#transmission'));
+document.querySelector('#crawl-replay')?.addEventListener('click', () => playIntro(false));
 
 let activeCharacterFilter = 'all';
 let lastCharacterTrigger: HTMLElement | null = null;
@@ -300,13 +314,14 @@ document.querySelector('#timeline-prev')?.addEventListener('click', () => timeli
 document.querySelector('#timeline-next')?.addEventListener('click', () => timelineViewport?.scrollBy({ left: 320, behavior: 'smooth' }));
 
 // The archive uses a native horizontal scroll region; no pinned layout or synthetic width.
-void import('./engine/experience')
-  .then(({ createExperience }) => createExperience())
+void import('./engine/briefing')
+  .then(({ createBriefing }) => createBriefing())
   .catch((error: unknown) => {
-    console.warn('3D navigation is unavailable; the accessible content remains active.', error);
-    root.classList.add('is-lite');
+    void error;
+    void import('./engine/fallback').then(({createCanvasFallback})=>createCanvasFallback());
   });
 
+document.querySelector('#hero .line-link')?.addEventListener('click',()=>{if(!motion.matches)document.dispatchEvent(new Event('navigator-hyperspace'));});
 const cursor = document.querySelector<HTMLElement>('#cursor-reticle');
 if (cursor && window.matchMedia('(pointer: fine)').matches) {
   window.addEventListener('pointermove', (event: PointerEvent) => {

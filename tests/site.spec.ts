@@ -4,11 +4,13 @@ import { join } from 'node:path';
 
 const sectionIds = ['hero', 'transmission', 'galaxy', 'worlds', 'factions', 'characters', 'archive', 'hangar', 'finale'];
 
-async function startExperience(page: import('@playwright/test').Page, path = '/?lite'): Promise<void> {
+async function startExperience(page: import('@playwright/test').Page, path = '/'): Promise<void> {
   await page.goto(path);
   await expect(page.locator('#jump-start')).toBeEnabled({ timeout: 15000 });
   await page.locator('#jump-start').click();
   await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 15000 });
+  await page.locator('#intro-skip').click();
+  await expect(page.locator('#intro-dialog')).toBeHidden();
 }
 
 test('content, navigation controls and section layout', async ({ page }, testInfo) => {
@@ -82,7 +84,7 @@ test('reduced motion selects the static accessible experience', async ({ browser
   await context.close();
 });
 
-test('WebGL2 starfield and nebula render visible pixels', async ({ page }, testInfo) => {
+test('WebGL2 starfield renders visible pixels', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop');
   test.setTimeout(60_000);
   const diagnostics: string[] = [];
@@ -90,7 +92,7 @@ test('WebGL2 starfield and nebula render visible pixels', async ({ page }, testI
     if (message.type() === 'error' || message.type() === 'warning') diagnostics.push(message.type() + ': ' + message.text());
   });
   page.on('pageerror', (error) => diagnostics.push(error.message));
-  await page.goto('/?test', { waitUntil: 'domcontentloaded' });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   const canvas = page.locator('#universe');
   await expect(canvas).toHaveAttribute('data-rendered', 'true', { timeout: 20_000 });
   const result = await canvas.evaluate((element) => {
@@ -145,6 +147,7 @@ test('capture full WebGL baseline for visual review', async ({ page }, testInfo)
     await page.screenshot({ path: join(output, 'preloader.png'), animations: 'allow', timeout: 45_000 });
     await page.locator('#jump-start').click();
     await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 15_000 });
+    await page.locator('#intro-skip').click();
     const samples: unknown[] = [];
     for (const id of sectionIds) {
       const range = await page.evaluate((sectionId) => {

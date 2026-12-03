@@ -20,13 +20,27 @@
     <div id="app">
       <canvas id="universe" aria-hidden="true"></canvas>
       <canvas id="starfield-fallback" aria-hidden="true"></canvas>
-      <div id="cursor-reticle" aria-hidden="true"></div>
-      <div id="preloader" class="preloader" aria-label="Loading navigation system">
-        <div class="preloader-orbit" aria-hidden="true"></div>
-        <p class="eyebrow">LONG-RANGE NAVIGATION / ONLINE</p>
-        <p class="preloader-count"><span id="load-count">00</span><span class="muted"> / 100</span></p>
-        <button id="jump-start" class="text-button" type="button" disabled>INITIALIZE JOURNEY <span aria-hidden="true">↗</span></button>
+      <div id="preloader" class="preloader" aria-label="Opening transmission">
+        <p class="terminal-label">REBEL ARCHIVE / ACCESS TERMINAL</p>
+        <div class="loader-title">GALACTIC<br>NAVIGATOR</div>
+        <p class="loader-status" id="load-count">INITIALIZING</p>
+        <button id="jump-start" class="text-button" type="button" disabled>OPEN TRANSMISSION <span aria-hidden="true">→</span></button>
+        <p class="terminal-label loader-footer">INDEPENDENT FAN PROJECT / 001</p>
       </div>
+      <dialog id="intro-dialog" class="intro-dialog" aria-label="Opening transmission">
+        <div class="intro-film" aria-hidden="true">
+          <p class="intro-line">A long time ago in a galaxy far, far away…</p>
+          <div class="intro-title"><span>STAR WARS</span><strong>GALACTIC<br>NAVIGATOR</strong></div>
+          <div class="crawl-window"><div class="crawl-plane"><div class="crawl-travel">
+            <p class="crawl-code">TRANSMISSION 001</p><h2>THE SIGNAL<br>BETWEEN STARS</h2>
+            <p>Across the uncharted dark, old routes are waking. Silent worlds turn beneath unfamiliar suns.</p>
+            <p>Beyond the borders of every known map, a new passage has appeared — and with it, a choice that will echo across the stars.</p>
+            <p>Set your course. The next chapter belongs to those willing to look beyond the horizon.</p>
+          </div></div></div>
+        </div>
+        <div class="intro-static-copy"><h2>THE SIGNAL BETWEEN STARS</h2><p>Across the uncharted dark, old routes are waking. Set your course beyond the borders of every known map.</p></div>
+        <div class="intro-controls"><span class="terminal-label">TRANSMISSION / 001</span><button type="button" id="intro-skip" class="text-button">SKIP INTRO →</button></div>
+      </dialog>
       <header class="topbar">
         <a class="wordmark" href="#hero" aria-label="Star Wars Galactic Navigator home"><strong>STAR WARS</strong><span>GALACTIC NAVIGATOR</span></a>
         <nav class="main-nav" aria-label="Main navigation">
@@ -48,11 +62,14 @@
       <main id="main-content">
         <section id="hero" class="scene-section hero-section" data-scene="hero">
           <div class="section-shell hero-shell">
-            <p class="eyebrow reveal">STAR WARS / INDEPENDENT GALACTIC ATLAS</p>
-            <h1 class="hero-title reveal">BEYOND<br /><em>THE KNOWN.</em></h1>
-            <p class="hero-copy reveal">Chart distant systems, discover extraordinary worlds and uncover the forces that shape a galaxy far away.</p>
-            <a class="line-link reveal" href="#transmission"><span>BEGIN TRANSMISSION</span><i>↓</i></a>
-            <div class="hero-coordinates"><span>SECTOR 07 / OUTER RIM</span><span>38° 12′ 04″ / DEEP SPACE</span></div>
+            <div class="hero-copyblock">
+              <p class="eyebrow">STAR WARS / INDEPENDENT GALACTIC ATLAS</p>
+              <h1 class="hero-title" tabindex="-1">BEYOND<br>THE KNOWN.</h1>
+              <p class="hero-copy">Chart distant systems, discover extraordinary worlds and uncover the forces that shape a galaxy far away.</p>
+              <a class="line-link" href="#galaxy"><span>CHART THE GALAXY</span><i aria-hidden="true">→</i></a>
+            </div>
+            <div class="hero-register" aria-hidden="true"><span>07 / OUTER RIM</span><span class="register-cross">+</span><span>38° 12′ 04″</span></div>
+            <div class="hero-baseline"><span>01 — DEEP SPACE</span><span>SCROLL TO EXPLORE ↓</span></div>
           </div>
         </section>
         <section id="transmission" class="scene-section crawl-section" data-scene="crawl">
@@ -91,20 +108,32 @@
           </div>
         </section>
         <section id="worlds" class="scene-section planets-section" data-scene="planets">
-          <div class="section-shell">
-            <p class="eyebrow">02 / PLANETARY SURVEY</p>
-            <div class="section-heading"><h2>WORLDS<br /><em>UNLIKE OURS.</em></h2><p>Six environments shaped by light, pressure and time.</p></div>
-            <div class="planet-grid">
-              <article class="planet-card planet-sand" data-planet="tatooine" role="button" tabindex="0" aria-pressed="false"><span>01 / ARID</span><h3>Tatooine</h3><p>Two suns. Endless dunes. A horizon that never rests.</p></article>
-              <article class="planet-card planet-ice" data-planet="hoth" role="button" tabindex="0" aria-pressed="false"><span>02 / FROZEN</span><h3>Hoth</h3><p>A white silence broken only by the wind.</p></article>
-              <article class="planet-card planet-forest" data-planet="endor" role="button" tabindex="0" aria-pressed="false"><span>03 / TEMPERATE</span><h3>Endor</h3><p>An ancient canopy hides a world of small wonders.</p></article>
-              <article class="planet-card planet-ocean" data-planet="naboo" role="button" tabindex="0" aria-pressed="false"><span>04 / OCEANIC</span><h3>Naboo</h3><p>Water, stone and a culture built in balance.</p></article>
-              <article class="planet-card planet-city" data-planet="coruscant" role="button" tabindex="0" aria-pressed="false"><span>05 / URBAN</span><h3>Coruscant</h3><p>A planet-wide city glowing through the night.</p></article>
-              <article class="planet-card planet-lava" data-planet="mustafar" role="button" tabindex="0" aria-pressed="false"><span>06 / VOLCANIC</span><h3>Mustafar</h3><p>Molten rivers carve paths through black rock.</p></article>
-            </div>
-            <div class="planet-info" id="planet-info" aria-live="polite">
-              <div><span class="data-caption">PLANETARY RECORD / <b id="planet-class">ARID WORLD</b></span><h3 id="planet-name">Tatooine</h3><p id="planet-description">A dry frontier beneath twin suns, where settlements cling to the edges of an immense desert.</p></div>
-              <ul id="planet-facts"><li>Two stars dominate the local sky</li><li>Settlements are scattered across the dune seas</li><li>Moisture farming supports isolated communities</li></ul>
+          <div class="section-shell worlds-shell">
+            <header class="worlds-heading"><p class="eyebrow">02 / PLANETARY SURVEY</p><h2>WORLDS<br>UNLIKE OURS.</h2><p>Six environments shaped by light, pressure and time.</p></header>
+            <div class="worlds-layout">
+              <figure class="orbit-figure">
+                <div class="orbit-screen">
+                  <div class="planet-fallback" id="planet-fallback" aria-hidden="true"></div>
+                  <canvas id="planet-canvas" aria-label="Procedural orbital visualization" role="img"></canvas>
+                  <div class="orbit-cross" aria-hidden="true"></div>
+                  <span class="orbit-code terminal-label">ORBITAL OPTICS / A-02</span>
+                </div>
+                <figcaption class="terminal-label"><span>FIG. 02 / SURFACE PROJECTION</span><span>SIMULATED VIEW</span></figcaption>
+              </figure>
+              <div class="worlds-data">
+                <div class="planet-info" id="planet-info" aria-live="polite">
+                  <span class="data-caption" id="planet-class">ARID WORLD</span><h3 id="planet-name">Tatooine</h3><p id="planet-description">A dry frontier beneath twin suns, where settlements cling to the edges of an immense desert.</p>
+                  <ul id="planet-facts"><li>Two stars dominate the local sky</li><li>Settlements are scattered across the dune seas</li><li>Moisture farming supports isolated communities</li></ul>
+                </div>
+                <div class="planet-list" role="group" aria-label="Select a planet">
+                  <button class="planet-card" data-planet="tatooine" type="button" aria-pressed="true"><span>01</span><strong>Tatooine</strong><span aria-hidden="true">→</span></button>
+<button class="planet-card" data-planet="hoth" type="button" aria-pressed="false"><span>02</span><strong>Hoth</strong><span aria-hidden="true">→</span></button>
+<button class="planet-card" data-planet="endor" type="button" aria-pressed="false"><span>03</span><strong>Endor</strong><span aria-hidden="true">→</span></button>
+<button class="planet-card" data-planet="naboo" type="button" aria-pressed="false"><span>04</span><strong>Naboo</strong><span aria-hidden="true">→</span></button>
+<button class="planet-card" data-planet="coruscant" type="button" aria-pressed="false"><span>05</span><strong>Coruscant</strong><span aria-hidden="true">→</span></button>
+<button class="planet-card" data-planet="mustafar" type="button" aria-pressed="false"><span>06</span><strong>Mustafar</strong><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
             </div>
           </div>
         </section>

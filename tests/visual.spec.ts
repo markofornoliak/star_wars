@@ -21,6 +21,8 @@ test('full WebGL: contrast, text geometry and document overflow', async ({ page 
   expect(await canvas.evaluate((el) => Boolean((el as HTMLCanvasElement).getContext('webgl2')))).toBe(true);
   await page.locator('#jump-start').click();
   await expect(page.locator('#preloader')).toHaveCount(0, { timeout: 15_000 });
+  await page.locator('#intro-skip').click();
+  await expect(page.locator('#intro-dialog')).toBeHidden();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
   const ids = await page.locator('section.scene-section').evaluateAll((els) => els.map((el) => el.id));
