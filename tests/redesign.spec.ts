@@ -4,7 +4,7 @@ import {join} from 'node:path';
 test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  test.skip(info.project.name==='webgl-disabled');
  test.setTimeout(120000);
- const output=join('docs','screens','redesign','round-03',info.project.name);
+ const output=join('docs','screens','redesign','round-04',info.project.name);
  await mkdir(output,{recursive:true});
  const errors:string[]=[];const outside:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -41,6 +41,7 @@ test('vertical slice: actual WebGL desktop and mobile',async({page},info)=>{
  await expect(page.locator('#planet-name')).toHaveText('Hoth');
  await planet.scrollIntoViewIfNeeded();
  await page.waitForTimeout(1200);
+ await page.mouse.move(1,1);
  await page.screenshot({path:join(output,'07-worlds-hoth.png')});
  expect(outside).toEqual([]);expect(errors).toEqual([]);
  await writeFile(join(output,'renderer.json'),JSON.stringify({renderer,viewport:page.viewportSize(),revision:process.env.GITHUB_SHA},null,2));
