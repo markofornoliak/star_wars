@@ -274,12 +274,19 @@ body::after {
   color: var(--ink);
   text-decoration: underline;
 }
+.galaxy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(2rem, 6vw, 6rem);
+}
 .map {
   position: relative;
-  aspect-ratio: 800 / 520;
-  min-width: 0;
+  aspect-ratio: 640 / 430;
+  min-height: 19rem;
 }
 .map svg {
+  color: #555;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -289,23 +296,105 @@ body::after {
   position: absolute;
   left: var(--x);
   top: var(--y);
-  translate: -50% -50%;
+  translate: -50% -23px;
+  min-width: 44px;
   display: grid;
-  place-items: center;
-  width: 44px;
-  padding: 0;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 18px 0.25rem 0.25rem;
+  color: var(--muted);
+  font-size: clamp(0.74rem, 1.05vw, 0.95rem);
+  line-height: 1.15;
+}
+.map-point::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 5px var(--space);
+}
+.map-point:hover,
+.map-point[aria-pressed="true"] {
+  color: var(--ink);
+}
+.map-point[aria-pressed="true"] span {
+  text-decoration: underline;
+  text-underline-offset: 0.27em;
 }
 .map-point span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--muted);
+  background: var(--space);
 }
-.map-point:hover span,
-.map-point[aria-pressed="true"] span {
-  width: 12px;
-  height: 12px;
-  background: var(--ink);
+.world-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 5vw, 5rem);
+  align-items: center;
+  margin-block: clamp(1.25rem, 4vw, 3.25rem);
+}
+.world-story h3 {
+  font-size: clamp(2.5rem, 6.3vw, 6.6rem);
+}
+.planet-marker {
+  justify-self: center;
+  width: min(100%, 22rem, 42vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--world-color);
+}
+#worlds {
+  --world-color: #c99e6e;
+}
+#worlds[data-world="hoth"] {
+  --world-color: #e6e6e6;
+}
+#worlds[data-world="endor"] {
+  --world-color: #586e4c;
+}
+#worlds[data-world="naboo"] {
+  --world-color: #899779;
+}
+#worlds[data-world="coruscant"] {
+  --world-color: #8c8d8e;
+}
+#worlds[data-world="mustafar"] {
+  --world-color: #a23d31;
+}
+#worlds[data-world="mustafar"] .planet-marker {
+  overflow: hidden;
+}
+#worlds[data-world="mustafar"] .planet-marker::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #171411;
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 64% 57%, 28% 51%, 0 81%);
+}
+.world-choices {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.5rem;
+}
+@media (max-width: 760px) {
+  .galaxy-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .map {
+    max-height: 24rem;
+    width: min(100%, 36rem);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 620px) {
+  .world-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planet-marker {
+    grid-row: 1;
+    width: min(48vw, 11rem);
+    justify-self: end;
+  }
 }
 .intelligence-switch {
   margin-bottom: 1.5rem;

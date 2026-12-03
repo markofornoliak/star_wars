@@ -62,6 +62,7 @@ function planet(id: string) {
   if (!p) return;
   if (planetId && planetId !== id) jump();
   planetId = id;
+  document.getElementById("worlds")!.dataset.world = id;
   mark("[data-planet]", "planet", id);
   text("planet-class", p.classification);
   text("planet-name", p.name);
@@ -70,30 +71,16 @@ function planet(id: string) {
 bind("[data-planet]", "planet", planet);
 planet("tatooine");
 function system(id: string) {
-  const s = SYSTEMS.find((x) => x.id === id);
-  if (!s) return;
-  mark("[data-system]", "system", id);
+  const place = SYSTEMS.find((entry) => entry.id === id);
+  if (!place) return;
   mark("[data-map-system]", "mapSystem", id);
-  text("system-class", s.classification);
-  text("system-name", s.name);
-  text("system-description", s.detail);
-  const b = document.querySelector<HTMLElement>(
-    '[data-map-system="' + id + '"]',
-  );
-  if (b)
-    document
-      .getElementById("selected-route")
-      ?.setAttribute(
-        "d",
-        "M416 218.4L" +
-          parseFloat(b.style.getPropertyValue("--x")) * 8 +
-          " " +
-          parseFloat(b.style.getPropertyValue("--y")) * 5.2,
-      );
+  text("system-class", place.region);
+  text("system-name", place.name);
+  text("system-description", place.detail);
 }
-bind("[data-system]", "system", system);
 bind("[data-map-system]", "mapSystem", system);
-system("corellia");
+system("tatooine");
+
 const factions: Record<string, [string, string, string]> = {
   jedi: [
     "Jedi Order",

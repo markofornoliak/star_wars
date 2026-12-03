@@ -4,41 +4,41 @@ export const PLANETS = [
     name: "Tatooine",
     classification: "Desert planet",
     description:
-      "Luke Skywalker grew up on a moisture farm beneath Tatooine’s twin suns.",
+      "Under two suns, Luke Skywalker grew up on his aunt and uncle’s moisture farm. Beyond it lay Mos Eisley and Jabba the Hutt’s palace.",
   },
   {
     id: "hoth",
     name: "Hoth",
     classification: "Ice planet",
     description:
-      "The Rebel Alliance established Echo Base on Hoth before the Imperial assault in The Empire Strikes Back.",
+      "The Rebel Alliance hid at Echo Base until Imperial walkers crossed the ice fields. Rebel snowspeeders used tow cables to bring them down.",
   },
   {
     id: "endor",
     name: "Endor",
     classification: "Forest moon",
     description:
-      "Ewoks helped the Rebels disable the shield generator protecting the second Death Star.",
+      "The Ewoks helped Leia Organa and Han Solo capture the Imperial bunker that protected the second Death Star.",
   },
   {
     id: "naboo",
     name: "Naboo",
     classification: "Home of Padmé Amidala",
     description:
-      "Queen Amidala defended Naboo against the Trade Federation blockade.",
+      "Queen Amidala allied with the Gungans to end the Trade Federation’s occupation of Naboo.",
   },
   {
     id: "coruscant",
     name: "Coruscant",
     classification: "Galactic capital",
     description:
-      "Coruscant housed the Galactic Senate and the Jedi Temple before the rise of the Empire.",
+      "A single city covers Coruscant. Palpatine declared the birth of the Galactic Empire in its Senate chamber.",
   },
   {
     id: "mustafar",
     name: "Mustafar",
     classification: "Volcanic planet",
     description:
-      "Obi-Wan defeated Anakin Skywalker on Mustafar after the fall of the Jedi Order.",
+      "Obi-Wan Kenobi fought Anakin Skywalker beside a lava river on Mustafar. Vader later returned to build his castle there.",
   },
 ] as const;

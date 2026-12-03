@@ -7,9 +7,15 @@
 - Removed superseded screenshots, reports, credit duplicates and image/report generators. The backup retains them.
 - Stage B: refine Galaxy and Worlds. Stage C: refine Factions, Characters and Timeline. Stage D: refine Fleet and Finale.
 
+## Stage B · Galaxy and Worlds
+
+- Replaced invented routes with a sparse, labelled SVG map and eight selectable canonical places.
+- Built the Worlds frame around a single flat color marker and concrete location details. All six selections work.
+- Stage A deployed and verified at the public URL on revision `e3ef788`.
+
 ## Visual review · cycle 0
 
 Open:
 
-- Verify this stage on GitHub Pages.
+- Verify Stage B on GitHub Pages.
 - Inspect every frame on the three requested viewport sizes across at least three live cycles.
