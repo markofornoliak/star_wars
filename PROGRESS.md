@@ -95,3 +95,10 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 ### Open Worlds defects
 
 0
+
+## Saga in Order rebuild
+
+### Phase 0 · Audit
+
+- Original public revision `5383753` confirmed against main. Audit findings, the problem reproduction, and first visual review are in `docs/BASELINE.md` and `docs/REVIEWS.md`.
+- Open work includes delayed destinations, scroll raster work, dossier breadth, missing chronology, and the next responsive visual review. Delivery proceeds in phases 1–7.
