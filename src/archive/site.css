@@ -838,3 +838,28 @@ h2 {
 .scene-title h1 {
   letter-spacing: 0.018em;
 }
+.matte {
+  background: #101015 url("/art/yavin.svg") center right / cover no-repeat;
+}
+.frame-image {
+  position: absolute;
+  inset: 0;
+  background-position: center right;
+  background-size: cover;
+}
+.matte::before {
+  z-index: 1;
+  opacity: 0.31;
+}
+.matte::after {
+  z-index: 2;
+}
+#scene {
+  scroll-margin-block-start: 144px;
+}
+@media (max-width: 600px) {
+  .matte,
+  .frame-image {
+    background-position: 66% center;
+  }
+}

@@ -24,10 +24,38 @@ const locations = [
   "FERRIX · MORLANA SECTOR",
   "YAVIN SYSTEM · THE GALACTIC CIVIL WAR",
   "MANDALORE · THE OUTER RIM",
-  "THE RESISTANCE",
+  "CRAIT · THE RESISTANCE",
   "AFTER EXEGOL",
 ];
 const shot = document.querySelector<HTMLElement>("#shot")!;
+const matte = shot.querySelector<HTMLElement>(".matte")!;
+let frame: HTMLElement | undefined;
+let grade: Animation | undefined;
+function lightScene(id: string) {
+  if (frame?.dataset.era === id) return;
+  grade?.cancel();
+  for (const node of matte.children) if (node !== frame) node.remove();
+  const next = element("span", "frame-image");
+  next.dataset.era = id;
+  const asset = id === "rebellion" ? "yavin" : id;
+  next.style.backgroundImage = `url("${import.meta.env.BASE_URL}art/${asset}.svg")`;
+  matte.append(next);
+  const old = frame;
+  frame = next;
+  if (!old) return;
+  if (reduced.matches || shot.hidden) {
+    old.remove();
+    return;
+  }
+  grade = next.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: 180,
+    easing: "ease-out",
+  });
+  void grade.finished.then(
+    () => old.remove(),
+    () => old.remove(),
+  );
+}
 const docket = document.querySelector<HTMLElement>("#docket")!;
 const scene = document.querySelector<HTMLElement>("#scene")!;
 const slider = document.querySelector<HTMLInputElement>("#era")!;
@@ -70,6 +98,7 @@ function applyEra() {
   const era = eras[eraIndex];
   const root = document.documentElement;
   root.dataset.era = era.id;
+  if (!shot.hidden) lightScene(era.id);
   root.style.setProperty("--accent", era.accent);
   root.style.setProperty("--shade", era.shade);
   root.style.setProperty("--progress", String(eraIndex / (eras.length - 1)));
@@ -111,6 +140,7 @@ function reveal(jump: boolean) {
 }
 
 function home() {
+  lightScene(eras[eraIndex].id);
   const chronology = element("nav", "next-scenes");
   chronology.setAttribute("aria-label", "Saga scenes");
   for (const [section, subtitle] of [
@@ -241,6 +271,13 @@ document.addEventListener("click", (event) => {
   history.pushState(null, "", anchor.hash);
   navigate(anchor.hash, anchor.hasAttribute("data-jump"));
 });
+document
+  .querySelector<HTMLAnchorElement>(".skip")!
+  .addEventListener("click", (event) => {
+    event.preventDefault();
+    scene.focus({ preventScroll: true });
+    scene.scrollIntoView();
+  });
 window.addEventListener("hashchange", () => navigate(location.hash));
 applyEra();
 render();

@@ -28,3 +28,22 @@ Chromium headless shell 158 on Linux, 1440 × 900, 4× CDP CPU slowdown, local p
 | Long tasks during capture       |          12 |  129ms | 549ms |   549ms |
 
 Vite reported 8.20 kB gzip for the entry asset. The 235ms dispatch delay can miss Event Timing because the browser paints the wipe before the delayed destination. The after run must retain a separate destination probe.
+
+## Before and after
+
+Both runs use Playwright traces, Chromium headless shell 158 on Linux at 1440 × 900 and 4× CDP CPU slowdown. The initial benchmark used the original public revision served locally. The after benchmark used a local hardening build with the same interaction paths exercised on the Pages site. An animation-frame probe observed changed destination or visible result content separately from Event Timing. The new tab equivalent is the People/Factions chapter switch. The new era drag used real pointer movements over the range. Entry size is Vite's gzip estimate. Values show observed samples from the specified scripts and executor, and real-device field INP will vary.
+
+| Probe                          | Before median / p95 | After median / p95 | After maximum |
+| ------------------------------ | ------------------: | -----------------: | ------------: |
+| Nav destination                |        257 / 589 ms |         14 / 21 ms |         22 ms |
+| People and factions switch     |          15 / 36 ms |         14 / 18 ms |         21 ms |
+| Entity select                  |          11 / 19 ms |         17 / 28 ms |         30 ms |
+| Search input                   |          11 / 24 ms |          9 / 15 ms |         17 ms |
+| Era drag                       |         Unavailable |          4 / 11 ms |         13 ms |
+| Event Timing groups            |         40 / 104 ms |         32 / 48 ms |         72 ms |
+| Long tasks in measured run     |         12 detected |      None detected |             — |
+| Entrypoint JavaScript, gzipped |             8.20 kB |            8.15 kB |             — |
+
+The after run recorded 24 samples per custom probe and 120 Event Timing interaction groups. An earlier hardening run recorded a 61 ms task overlapping a navigation probe. The latest run did not reproduce it. These samples cover warmed interactions. They do not measure uncached network fetch, motion cadence on phones or rendering performance on a physical GPU. Intro timing is tested independently from the trusted input timestamp to the hidden state mutation.
+
+SwiftShader WebGL 2 rendered Hoth in a separate functional check. Leaving Worlds triggered the context-loss event with the orbit DOM removed. The software renderer's frame rate is excluded from the performance report.

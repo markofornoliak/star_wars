@@ -108,7 +108,7 @@
       ["fleet", "death-star", "Related vehicle"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/second-death-star",
+      "https://www.starwars.com/databank/death-star-ii",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Galactic Empire",
@@ -185,7 +185,7 @@
       ["worlds", "yavin", "Seen at"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/btl-a4-y-wing",
+      "https://www.starwars.com/databank/y-wing-starfighter",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Koensayr Manufacturing",
@@ -261,7 +261,7 @@
       ["fleet", "tie-fighter", "Related vehicle"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/tie-advanced-x1",
+      "https://www.starwars.com/films/star-wars-episode-iv-a-new-hope",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Sienar Fleet Systems",
@@ -376,7 +376,7 @@
       ["fleet", "home-one", "Related vehicle"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/rebel-medical-frigate",
+      "https://www.starwars.com/databank/nebulon-b-frigate",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Drive Yards",
@@ -395,7 +395,7 @@
       ["worlds", "geonosis", "Seen at"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/bobas-fett-starship",
+      "https://www.starwars.com/databank/boba-fetts-starship",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Systems Engineering",
@@ -453,7 +453,7 @@
       ["fleet", "naboo-fighter", "Related vehicle"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/the-mandalorians-n-1-starfighter",
+      "https://www.starwars.com/databank/antique-n-1-starfighter",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Theed Palace Space Vessel Engineering Corps",
@@ -473,7 +473,7 @@
       ["factions", "trade-federation", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/n-1-starfighter",
+      "https://www.starwars.com/databank/naboo-n-1-starfighter",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Theed Palace Space Vessel Engineering Corps",
@@ -530,7 +530,7 @@
       ["worlds", "geonosis", "Seen at"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/acclamator-class-assault-ship",
+      "https://www.starwars.com/films/star-wars-episode-ii-attack-of-the-clones",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Rothana Heavy Engineering",
@@ -587,7 +587,7 @@
       ["factions", "jedi", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/jedi-starfighter",
+      "https://www.starwars.com/databank/delta-7-jedi-starfighter",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Systems Engineering",
@@ -606,7 +606,7 @@
       ["worlds", "coruscant", "Seen at"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/jedi-interceptor",
+      "https://www.starwars.com/databank/eta-2-jedi-starfighter",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Systems Engineering",
@@ -625,7 +625,7 @@
       ["people", "yoda", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/republic-gunship",
+      "https://www.starwars.com/databank/republic-attack-gunship",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Rothana Heavy Engineering",
@@ -663,7 +663,7 @@
       ["people", "chopper", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/the-ghost",
+      "https://www.starwars.com/databank/ghost",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Corellian Engineering Corporation",
@@ -682,7 +682,7 @@
       ["people", "ezra", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/phantom",
+      "https://www.starwars.com/databank/the-phantom",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Corellian Engineering Corporation",
@@ -766,7 +766,7 @@
       ["worlds", "dqar", "Seen at"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/raddus",
+      "https://www.starwars.com/databank/the-raddus",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Mon Calamari Shipyards and Corellian Engineering Corporation",
@@ -804,7 +804,7 @@
       ["factions", "final-order", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/xyston-class-star-destroyer",
+      "https://www.starwars.com/databank/sith-star-destroyer",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Sith Eternal",
@@ -823,7 +823,7 @@
       ["factions", "first-order", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/resurgent-class-star-destroyer",
+      "https://www.starwars.com/databank/first-order-star-destroyer",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat-Entralla Engineering",
@@ -842,7 +842,7 @@
       ["factions", "rebel", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/ut-60d-u-wing",
+      "https://www.starwars.com/databank/u-wing",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Incom Corporation",
@@ -861,7 +861,7 @@
       ["factions", "rebel", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/rebel-transport",
+      "https://www.starwars.com/databank/gr-75-medium-transport",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Gallofree Yards",
@@ -880,7 +880,7 @@
       ["people", "nute", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/multi-troop-transport",
+      "https://www.starwars.com/films/star-wars-episode-i-the-phantom-menace",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Baktoid Armor Workshop",
@@ -899,7 +899,7 @@
       ["people", "nute", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/armored-assault-tank",
+      "https://www.starwars.com/databank/aat-battle-tank-history-gallery",
       "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Baktoid Armor Workshop",

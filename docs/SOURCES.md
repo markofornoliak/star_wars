@@ -17,3 +17,18 @@ Each JSON record carries source pointers for checking its text and data. A struc
 
 - [Star Wars Complete Vehicles, New Edition](https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571) anchors specifications. A published dimension is included only with its axis identified where the craft has conflicting length, width, or height conventions.
 - [Lucasfilm Databank, including Maul – Shadow Lord and The Mandalorian and Grogu](https://www.starwars.com/databank) anchors the 2026 records.
+
+## Verification and uncertainties
+
+The 4 December 2026 Lucasfilm sitemap was used to replace stale Databank and official series URL slugs. Some records cite a surrounding film, series or licensed companion where Lucasfilm publishes no dedicated dossier. A source link's presence and a valid internal relation are distinct from independent confirmation of every sentence.
+
+The era rail uses Lucasfilm's named periods. The official web era guide supplies the names and assignments of productions but does not publish numerical boundaries. The dates shown are editorial bands, with approximate or overlapping years identified on individual records. Anthologies and shorter programmes with unknown dates retain an undated or multi-era placement.
+
+- The Mandalorian and Grogu and Maul – Shadow Lord have official era assignments. Their exact BBY or ABY anchors remain provisional.
+- Galaxy of Creatures and Galactic Pals are recorded with their real release dates. Their in-universe placement is unconfirmed.
+- The first screen appearance of Anakin, Boba Fett, Jabba or Quinlan Vos varies with the identity or edition being counted. Their dossiers carry the convention used.
+- Peridea and Mortis lack a position in the main map. Where the appendix gives no grid or sector, the site leaves the field unconfirmed.
+- Revised X-wing and TIE dimensions differ among published references. Supremacy length and width use different axes. Unconfirmed manufacturers and lengths remain marked in the relevant dossier.
+- Visions and the Visions Presents continuation stay outside the main screen chronology. The Lucasfilm chronological viewing guide does not place them alongside the saga.
+
+Sources for individual precision checks include the [13.4 m X-wing Databank entry](https://www.starwars.com/databank/x-wing-starfighter), the [Supremacy Databank entry](https://www.starwars.com/databank/the-supremacy), the [official Season 3 Young Jedi Adventures announcement](https://www.starwars.com/news/young-jedi-adventures-season-3) and [Lucasfilm's Maul production page](https://www.lucasfilm.com/productions/star-wars-maul-shadow-lord/).

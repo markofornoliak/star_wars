@@ -72,7 +72,7 @@
       ["worlds", "exegol", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/sith-order",
+      "https://www.starwars.com/databank/sith",
       "https://starwars.fandom.com/wiki/Sith_Order"
     ],
     "appearances": ["ep1", "ep3", "ep6", "ep9"]
@@ -140,7 +140,7 @@
       ["worlds", "kamino", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/grand-army-of-the-republic",
+      "https://www.starwars.com/databank/clone-troopers",
       "https://starwars.fandom.com/wiki/Grand_Army_of_the_Republic"
     ],
     "appearances": ["ep2", "clone-wars-film", "ep3", "bad-batch-1"]
@@ -182,7 +182,7 @@
       ["people", "barriss", "Related person"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/imperial-inquisitorius",
+      "https://www.starwars.com/news/star-wars-inside-intel-the-inquisitorius",
       "https://starwars.fandom.com/wiki/Imperial_Inquisitorius"
     ],
     "appearances": ["rebels-1", "kenobi", "tales-empire"]
@@ -199,7 +199,7 @@
       ["worlds", "tatooine", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/hutt-cartel",
+      "https://www.starwars.com/databank/hutt-clan",
       "https://starwars.fandom.com/wiki/Hutt_Cartel"
     ],
     "appearances": ["clone-wars-film", "ep6", "boba-fett", "mandalorian-grogu"]
@@ -216,8 +216,8 @@
       ["worlds", "nevarro", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/bounty-hunters-guild",
-      "https://starwars.fandom.com/wiki/Bounty_Hunters’_Guild"
+      "https://www.starwars.com/series/the-mandalorian",
+      "https://starwars.fandom.com/wiki/Bounty_Hunters'_Guild"
     ],
     "appearances": ["ep5", "mandalorian-1", "mandalorian-2"]
   },
@@ -301,7 +301,7 @@
       ["worlds", "mandalore", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/mandalorian-clans",
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
       "https://starwars.fandom.com/wiki/Mandalorian_clans"
     ],
     "appearances": [
@@ -340,7 +340,7 @@
       ["worlds", "naboo", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/gungans",
+      "https://www.starwars.com/databank/gungan",
       "https://starwars.fandom.com/wiki/Gungans"
     ],
     "appearances": ["ep1", "clone-wars-4"]
@@ -357,7 +357,7 @@
       ["worlds", "endor", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/ewoks",
+      "https://www.starwars.com/databank/ewok",
       "https://starwars.fandom.com/wiki/Ewoks"
     ],
     "appearances": ["ep6", "ep9"]
@@ -374,7 +374,7 @@
       ["worlds", "kashyyyk", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/wookiees",
+      "https://www.starwars.com/databank/wookiee",
       "https://starwars.fandom.com/wiki/Wookiees"
     ],
     "appearances": ["ep3", "solo", "ep4"]
@@ -391,7 +391,7 @@
       ["people", "ward", "Related person"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/new-republic",
+      "https://www.starwars.com/databank/the-new-republic",
       "https://starwars.fandom.com/wiki/New_Republic"
     ],
     "appearances": ["mandalorian-3", "ahsoka-1", "ep7", "mandalorian-grogu"]
@@ -408,7 +408,7 @@
       ["people", "kylo", "Related person"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/first-order",
+      "https://www.starwars.com/databank/the-first-order",
       "https://starwars.fandom.com/wiki/First_Order"
     ],
     "appearances": ["resistance-1", "ep7", "ep8", "ep9"]
@@ -425,7 +425,7 @@
       ["worlds", "dqar", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/resistance",
+      "https://www.starwars.com/databank/the-resistance",
       "https://starwars.fandom.com/wiki/Resistance"
     ],
     "appearances": ["ep7", "ep8", "ep9", "resistance-1"]
@@ -459,7 +459,7 @@
       ["fleet", "xyston", "Related craft"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/final-order",
+      "https://www.starwars.com/films/star-wars-episode-ix-the-rise-of-skywalker",
       "https://starwars.fandom.com/wiki/Final_Order"
     ],
     "appearances": ["ep9"]
@@ -476,7 +476,7 @@
       ["worlds", "jedha", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/partisans",
+      "https://www.starwars.com/databank/saw-gerrera",
       "https://starwars.fandom.com/wiki/Partisans"
     ],
     "appearances": ["rebels-3", "rogue-one"]
@@ -493,7 +493,7 @@
       ["worlds", "jedha", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/guardians-of-the-whills",
+      "https://www.starwars.com/news/new-novels-rebel-rising-and-guardians-of-the-whills-will-explore-rogue-one-backstories",
       "https://starwars.fandom.com/wiki/Guardians_of_the_Whills"
     ],
     "appearances": ["rogue-one"]
@@ -544,7 +544,7 @@
       ["fleet", "marauder", "Related craft"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/clone-force-99",
+      "https://www.starwars.com/databank/clone-force-99-bad-batch",
       "https://starwars.fandom.com/wiki/Clone_Force_99"
     ],
     "appearances": ["clone-wars-7", "bad-batch-1", "bad-batch-2", "bad-batch-3"]

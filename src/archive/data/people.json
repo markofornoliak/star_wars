@@ -259,7 +259,7 @@
       ["worlds", "janix", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/darth-maul",
+      "https://www.starwars.com/databank/maul",
       "https://starwars.fandom.com/wiki/Maul"
     ],
     "appearances": ["ep1"],
@@ -354,7 +354,7 @@
       ["worlds", "tatooine", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/shmi-skywalker",
+      "https://www.starwars.com/databank/shmi-skywalker-lars",
       "https://starwars.fandom.com/wiki/Shmi_Skywalker"
     ],
     "appearances": ["ep1"],
@@ -468,7 +468,7 @@
       ["worlds", "mandalore", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/satine-kryze",
+      "https://www.starwars.com/databank/duchess-satine-kryze",
       "https://starwars.fandom.com/wiki/Satine_Kryze"
     ],
     "appearances": ["clone-wars-2"],
@@ -619,7 +619,7 @@
       ["people", "kallus", "Related person"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/garazeb-zeb-orrelios",
+      "https://www.starwars.com/databank/zeb-orrelios",
       "https://starwars.fandom.com/wiki/Garazeb_Orrelios"
     ],
     "appearances": ["rebels-1"],
@@ -732,7 +732,7 @@
       ["worlds", "scarif", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/k-2so",
+      "https://www.starwars.com/databank/k-2so-kay-tuesso",
       "https://starwars.fandom.com/wiki/K-2SO"
     ],
     "appearances": ["rogue-one"],
@@ -807,7 +807,7 @@
       ["fleet", "death-star", "Related craft"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/orson-krennic",
+      "https://www.starwars.com/databank/director-orson-krennic",
       "https://starwars.fandom.com/wiki/Orson_Krennic"
     ],
     "appearances": ["rogue-one"],
@@ -998,7 +998,7 @@
       ["people", "vader", "Related person"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/admiral-firmus-piett",
+      "https://www.starwars.com/databank/admiral-piett",
       "https://starwars.fandom.com/wiki/Firmus_Piett"
     ],
     "appearances": ["ep5"],
@@ -1017,7 +1017,7 @@
       ["people", "piett", "Related person"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/general-maximilian-veers",
+      "https://www.starwars.com/databank/general-veers",
       "https://starwars.fandom.com/wiki/Maximilian_Veers"
     ],
     "appearances": ["ep5"],
@@ -1036,7 +1036,7 @@
       ["factions", "rebel", "Related faction"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/general-carlist-rieekan",
+      "https://www.starwars.com/databank/general-rieekan",
       "https://starwars.fandom.com/wiki/Carlist_Rieekan"
     ],
     "appearances": ["ep5"],
@@ -1093,8 +1093,8 @@
       ["people", "maul", "Related person"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/qira",
-      "https://starwars.fandom.com/wiki/Qi’ra"
+      "https://www.starwars.com/databank/qi-ra",
+      "https://starwars.fandom.com/wiki/Qi'ra"
     ],
     "appearances": ["solo"],
     "affiliations": ["crimson-dawn"],
@@ -1245,7 +1245,7 @@
       ["fleet", "supremacy", "Related craft"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/snoke",
+      "https://www.starwars.com/databank/supreme-leader-snoke",
       "https://starwars.fandom.com/wiki/Snoke"
     ],
     "appearances": ["ep7"],
@@ -1264,7 +1264,7 @@
       ["factions", "first-order", "Related faction"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/armitage-hux",
+      "https://www.starwars.com/databank/general-hux",
       "https://starwars.fandom.com/wiki/Armitage_Hux"
     ],
     "appearances": ["ep7"],
@@ -1568,7 +1568,7 @@
       ["factions", "inquisitorius", "Related faction"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/third-sister",
+      "https://www.starwars.com/databank/reva-third-sister",
       "https://starwars.fandom.com/wiki/Reva_Sevander"
     ],
     "appearances": ["kenobi"],
@@ -2021,7 +2021,7 @@
       ["worlds", "brendok", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/osha-aniseya",
+      "https://www.starwars.com/databank/osha",
       "https://starwars.fandom.com/wiki/Osha_Aniseya"
     ],
     "appearances": ["acolyte"],
@@ -2040,7 +2040,7 @@
       ["worlds", "brendok", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/mae-aniseya",
+      "https://www.starwars.com/databank/mae",
       "https://starwars.fandom.com/wiki/Mae_Aniseya"
     ],
     "appearances": ["acolyte"],
@@ -2059,7 +2059,7 @@
       ["worlds", "brendok", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/master-sol",
+      "https://www.starwars.com/databank/sol",
       "https://starwars.fandom.com/wiki/Sol"
     ],
     "appearances": ["acolyte"],
@@ -2116,7 +2116,7 @@
       ["factions", "jedi", "Related faction"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/vernestra-rwoh",
+      "https://www.starwars.com/databank/vernestra-vern-rwoh",
       "https://starwars.fandom.com/wiki/Vernestra_Rwoh"
     ],
     "appearances": ["acolyte"],
@@ -2135,7 +2135,7 @@
       ["worlds", "tenoo", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/kai-brightstar",
+      "https://www.starwars.com/series/star-wars-young-jedi-adventures",
       "https://starwars.fandom.com/wiki/Kai_Brightstar"
     ],
     "appearances": ["young-jedi-1"],
@@ -2154,7 +2154,7 @@
       ["worlds", "tenoo", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/lys-solay",
+      "https://www.starwars.com/series/star-wars-young-jedi-adventures",
       "https://starwars.fandom.com/wiki/Lys_Solay"
     ],
     "appearances": ["young-jedi-1"],
@@ -2173,7 +2173,7 @@
       ["people", "nash", "Related person"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/nubs",
+      "https://www.starwars.com/series/star-wars-young-jedi-adventures",
       "https://starwars.fandom.com/wiki/Nubs"
     ],
     "appearances": ["young-jedi-1"],
@@ -2192,7 +2192,7 @@
       ["worlds", "tenoo", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/nash-durango",
+      "https://www.starwars.com/series/star-wars-young-jedi-adventures",
       "https://starwars.fandom.com/wiki/Nash_Durango"
     ],
     "appearances": ["young-jedi-1"],
@@ -2401,7 +2401,7 @@
       ["factions", "resistance", "Related faction"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/kazuda-xiono",
+      "https://www.starwars.com/databank/kazuda-kaz-xiono",
       "https://starwars.fandom.com/wiki/Kazuda_Xiono"
     ],
     "appearances": ["resistance-1"],
@@ -2666,7 +2666,7 @@
       ["worlds", "coruscant", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/chancellor-valorum",
+      "https://www.starwars.com/databank/supreme-chancellor-valorum",
       "https://starwars.fandom.com/wiki/Chancellor_Valorum"
     ],
     "appearances": ["ep1"],
@@ -2802,5 +2802,114 @@
     "firstAppearance": "galactic-pals",
     "affiliations": [],
     "note": "Exact in-universe placement is unconfirmed. The dossier is accessible across the modern era rail."
+  },
+  {
+    "id": "rylee",
+    "name": "Rylee Lawson",
+    "role": "Son of the Janix police captain",
+    "eras": ["empire"],
+    "description": "Rylee grew up on Janix with his father, Captain Brander Lawson. The investigation surrounding Maul strained the balance between his father’s work and their life at home.",
+    "links": [
+      ["people", "lawson", "Father"],
+      ["worlds", "janix", "Homeworld"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/captain-brander-lawson",
+      "https://starwars.fandom.com/wiki/Rylee_Lawson"
+    ],
+    "appearances": ["maul-shadow-lord-1"],
+    "affiliations": [],
+    "firstAppearance": "maul-shadow-lord-1"
+  },
+  {
+    "id": "daki",
+    "name": "Eeko-Dio Daki",
+    "role": "Jedi Master in hiding",
+    "eras": ["empire"],
+    "description": "Daki and his Padawan Devon survived the early Imperial purge. On Janix he tried to keep her away from the entanglements that followed Maul’s arrival.",
+    "links": [
+      ["people", "devon", "Taught"],
+      ["worlds", "janix", "Took refuge on"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/eeko-dio-daki",
+      "https://starwars.fandom.com/wiki/Eeko-Dio_Daki"
+    ],
+    "appearances": ["maul-shadow-lord-1"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "maul-shadow-lord-1"
+  },
+  {
+    "id": "indara",
+    "name": "Indara",
+    "role": "Jedi Master",
+    "eras": ["high"],
+    "description": "Indara led a Jedi mission to Brendok and was among the few to leave its fortress alive. Years later, Mae targeted her as one of the Jedi tied to the events there.",
+    "links": [
+      ["people", "mae", "Confronted by"],
+      ["worlds", "brendok", "Investigated on"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/indara",
+      "https://starwars.fandom.com/wiki/Indara"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "jecki",
+    "name": "Jecki Lon",
+    "role": "Padawan to Sol",
+    "eras": ["high"],
+    "description": "Jecki trained as Sol’s Padawan and accompanied the investigation into the attacks on Jedi. She fought the Stranger when the Jedi search took them to Khofar.",
+    "links": [
+      ["people", "sol", "Student of"],
+      ["people", "qimir", "Fought"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jecki-lon",
+      "https://starwars.fandom.com/wiki/Jecki_Lon"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "yord",
+    "name": "Yord Fandar",
+    "role": "Jedi Knight",
+    "eras": ["high"],
+    "description": "Yord helped investigate the death of Indara and initially suspected Osha. He later joined Sol’s expedition to Khofar and encountered the Stranger there.",
+    "links": [
+      ["people", "osha", "Investigated"],
+      ["people", "qimir", "Fought"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/yord-fandar",
+      "https://starwars.fandom.com/wiki/Yord_Fandar"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "aniseya",
+    "name": "Mother Aniseya",
+    "role": "Brendok coven leader",
+    "eras": ["high"],
+    "description": "Aniseya led a coven and raised Osha and Mae on Brendok. Her response to the arrival of Jedi shaped what the sisters were later told about their home.",
+    "links": [
+      ["people", "osha", "Daughter"],
+      ["people", "mae", "Daughter"],
+      ["worlds", "brendok", "Lived on"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mother-aniseya",
+      "https://starwars.fandom.com/wiki/Mother_Aniseya"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": [],
+    "firstAppearance": "acolyte"
   }
 ]

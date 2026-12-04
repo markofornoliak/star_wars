@@ -1,4 +1,10 @@
-import type { WorldId } from "../data/planets";
+type WorldId =
+  | "tatooine"
+  | "hoth"
+  | "endor"
+  | "naboo"
+  | "coruscant"
+  | "mustafar";
 
 export type RGB = readonly [number, number, number];
 export type Vec = readonly [number, number, number];

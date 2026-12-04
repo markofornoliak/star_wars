@@ -142,3 +142,10 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 - Added 66 release and event records, including microseries seasons with unconfirmed galactic dates, and a switch between in-universe and release order. 148 people now include more of the 2026 casts and animated microseries.
 - The date axis keeps the same selected dossier. It can be limited to the persistent era or expanded to all eras. Battles and productions cross-link to their people, ships, factions and worlds.
 - The three browser profiles passed 30 production checks before final layout adjustments. In-universe anchor uncertainty and differing publication editions are called out with record notes.
+
+### Phase 7 · Hardening
+
+- Phases 5 and 6 were verified at public revisions `bf67d78` and `3e0088c`. The latter Pages workflow finished successfully.
+- Added matching mattes for the nine era grades, reconciled first-party links against the official sitemap, and removed the retired scroll-rendering and timed navigation code.
+- The current schema validates 154 people, 32 factions, 57 worlds, 47 fleet records and 66 Chronicle entries. The opening system contains 11 original texts. The public review targets desktop, tablet and phone emulation.
+- Browser and automated accessibility checks, a warmed 4× CPU trace and a functional SwiftShader WebGL disposal check are documented. Hardware performance, independent validation of every individual canon assertion and the remaining composition weaknesses are open.

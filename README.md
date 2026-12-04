@@ -1,9 +1,17 @@
-# Star Wars
+# Star Wars / The Saga in Order
 
-An independent English-language fan site built with HTML, CSS, TypeScript, Vite and Canvas 2D. Libre Franklin is bundled from Fontsource under the SIL Open Font License.
+An unofficial English-language Star Wars archive. The age rail changes the colour grade and historical scope of the galaxy map, people, factions, worlds and fleet. Follow cross-links into dossiers or switch between galactic and release order in Chronicle.
 
-Run `npm ci` and `npm run dev` to develop. Run `npm run build` and `npm run test:e2e` to verify the production build. Main deploys to [GitHub Pages](https://markofornoliak.github.io/star_wars/).
+[Visit the public site](https://markofornoliak.github.io/star_wars/) · [Pages builds and captured frames](https://github.com/markofornoliak/star_wars/actions)
 
-The final published frames are available for [desktop](docs/screens/desktop) and [mobile](docs/screens/mobile). [PROGRESS.md](PROGRESS.md) records the three-device reviews.
+## Development
 
-Canon references are the [Star Wars Databank](https://www.starwars.com/databank) and [The Star Wars Galaxy](https://www.starwars.com/star-wars-galaxy-map).
+Run `npm ci`, then `npm run dev`. Run `npm run build` for catalogue validation, TypeScript checking and a production bundle. Run `npx playwright install chromium` and `npm run test:e2e` to check the production build at the three requested viewports. Production uses static files and hash routes under GitHub Pages.
+
+The local SVG art and orbital terrains were created for this fan site. The bundled fonts are Libre Franklin and Source Sans 3, distributed under the SIL Open Font License.
+
+- [Design and era grades](docs/DESIGN.md)
+- [Canon sources and date conventions](docs/SOURCES.md)
+- [Baseline and measurements](docs/BASELINE.md)
+- [Visual review](docs/REVIEWS.md)
+- [Deployment record](PROGRESS.md)

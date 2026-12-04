@@ -215,7 +215,7 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   body.classList.add("map-body");
   const active = worlds.filter((world) => world.eras.includes(era));
   const selected =
-    active.find((world) => world.id === id) ??
+    worlds.find((world) => world.id === id) ??
     active.find((world) => world.id === "yavin") ??
     active[0];
   const chart = element("div", "cartogram");
@@ -241,6 +241,11 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
         "This era has no mapped world dossier in the screen chronology.",
     ),
   );
+  if (selected && !active.includes(selected)) {
+    panel.append(
+      element("p", "record-note", "This world has records in a different era."),
+    );
+  }
   if (selected)
     panel.append(
       link("Open the world dossier", address("worlds", selected.id), "entry"),
@@ -249,8 +254,10 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   label.htmlFor = "map-system";
   const select = element("select", "system-select");
   select.id = "map-system";
-  select.disabled = !active.length;
-  for (const world of active)
+  select.disabled = !selected;
+  const choices =
+    selected && !active.includes(selected) ? [selected, ...active] : active;
+  for (const world of choices)
     select.add(new Option(world.name, world.id, false, world === selected));
   select.addEventListener("change", () => {
     location.hash = address("galaxy", select.value);

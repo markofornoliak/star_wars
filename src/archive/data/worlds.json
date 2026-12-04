@@ -12,6 +12,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/tatooine",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -42,6 +43,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/hoth",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ice",
@@ -63,6 +65,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/endor",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -84,6 +87,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/naboo",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "temperate",
@@ -105,6 +109,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/coruscant",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "city",
@@ -126,6 +131,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/mustafar",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "volcanic",
@@ -147,6 +153,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/alderaan",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "temperate",
@@ -168,6 +175,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/yavin-4",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -189,6 +197,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/bespin",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "gas",
@@ -210,6 +219,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/dagobah",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "swamp",
@@ -231,6 +241,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/kamino",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ocean",
@@ -253,6 +264,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/geonosis",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -274,6 +286,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/kashyyyk",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -295,6 +308,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/utapau",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "temperate",
@@ -316,6 +330,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/polis-massa",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "rock",
@@ -337,6 +352,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/ryloth",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -358,6 +374,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/mandalore",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "rock",
@@ -385,6 +402,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/dathomir",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -406,6 +424,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/mortis",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "rock",
@@ -428,6 +447,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/ilum",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ice",
@@ -450,6 +470,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/jedha",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -471,6 +492,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/scarif",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ocean",
@@ -492,6 +514,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/eadu",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "rock",
@@ -513,6 +536,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/lah-mu",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "temperate",
@@ -534,6 +558,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/corellia",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "city",
@@ -555,6 +580,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/kessel",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "rock",
@@ -576,6 +602,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/vandor",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ice",
@@ -597,6 +624,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/savareen",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -618,6 +646,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/lothal",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "temperate",
@@ -639,6 +668,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/atollon",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -660,6 +690,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/malachor",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "rock",
@@ -681,6 +712,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/ferrix",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "city",
@@ -702,6 +734,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/aldhani",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "temperate",
@@ -723,6 +756,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/narkina-5",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ocean",
@@ -743,6 +777,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/kenari",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -763,6 +798,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/niamos",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ocean",
@@ -784,6 +820,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/nevarro",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "volcanic",
@@ -805,6 +842,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/sorgan",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -825,6 +863,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/trask",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ocean",
@@ -846,7 +885,8 @@
       ["people", "din", "Connected record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/tython",
+      "https://www.starwars.com/series/the-mandalorian",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "temperate",
@@ -869,6 +909,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/peridea",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "rock",
@@ -891,6 +932,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/seatos",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -912,6 +954,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/jakku",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -934,6 +977,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/takodana",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -954,7 +998,8 @@
       ["people", "poe", "Connected record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/dqar",
+      "https://www.starwars.com/databank/d-qar",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -976,6 +1021,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/ahch-to",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ocean",
@@ -998,6 +1044,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/crait",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "salt",
@@ -1018,6 +1065,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/cantonica",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -1039,6 +1087,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/pasaana",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "desert",
@@ -1060,6 +1109,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/kef-bir",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "ocean",
@@ -1082,6 +1132,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/exegol",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "rock",
@@ -1104,6 +1155,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/ajan-kloss",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -1125,6 +1177,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/brendok",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -1147,6 +1200,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/olega",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "city",
@@ -1167,7 +1221,8 @@
       ["people", "nubs", "Connected record"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/tenoo",
+      "https://www.starwars.com/series/star-wars-young-jedi-adventures",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "forest",
@@ -1189,6 +1244,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/at-attin",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "temperate",
@@ -1210,6 +1266,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/janix",
+      "https://dk.com/en-us/products/9780593967102-star-wars-complete-locations-new-edition",
       "https://www.starwars.com/star-wars-galaxy-map"
     ],
     "planetClass": "city",

@@ -132,3 +132,53 @@ test("dossier links and global search navigate between collections", async ({
     page.locator(".dossier-links").getByRole("link", { name: /Din Djarin/ }),
   ).toBeVisible();
 });
+
+test("opening dismisses within a single response budget on keyboard and click", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const testWindow = window as typeof window & { skipLatency?: number };
+    let start = 0;
+    for (const type of ["click", "keydown"]) {
+      document.addEventListener(
+        type,
+        (event) => {
+          if (
+            type === "click" &&
+            !(event.target as Element).closest("#intro-skip")
+          )
+            return;
+          if (
+            type === "keydown" &&
+            !["Escape", "Enter", " "].includes((event as KeyboardEvent).key)
+          )
+            return;
+          start = event.timeStamp;
+        },
+        true,
+      );
+    }
+    const observer = new MutationObserver(() => {
+      const opening = document.querySelector<HTMLElement>("#opening");
+      if (start && opening?.hidden)
+        testWindow.skipLatency = performance.now() - start;
+    });
+    observer.observe(document, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+  });
+  for (const [index, key] of ["Escape", " ", "Enter", "click"].entries()) {
+    await page.goto("./?intro=" + (index + 2));
+    await expect(page.locator("#opening")).toBeVisible();
+    if (key === "click")
+      await page.getByRole("button", { name: "Skip opening" }).click();
+    else await page.keyboard.press(key);
+    await expect(page.locator("#opening")).toBeHidden();
+    const ms = await page.evaluate(
+      () => (window as typeof window & { skipLatency: number }).skipLatency,
+    );
+    expect(ms).toBeLessThan(100);
+  }
+});
