@@ -1,562 +1,97 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-era="rebellion">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#05070c" />
+    <meta name="site-revision" content="__SITE_REVISION__" />
     <meta
       name="description"
-      content="The worlds, characters, films and ships of Star Wars. An independent fan site."
+      content="The Star Wars saga arranged by the years before and after the Battle of Yavin."
     />
-    <meta name="site-revision" content="__SITE_REVISION__" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>STAR WARS</title>
+    <link rel="icon" href="./favicon.svg" />
+    <title>Star Wars / The Saga in Order</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <canvas id="universe" aria-hidden="true"></canvas>
-    <div id="wipe" aria-hidden="true"></div>
-    <dialog id="intro-dialog" aria-label="Opening crawl">
-      <p class="intro-line">A long time ago in a galaxy far, far away…</p>
-      <div class="crawl-window">
-        <div class="crawl-plane">
-          <div class="crawl-travel">
-            <h2>STAR WARS</h2>
-            <p>
-              Princess Leia carries the stolen plans to the Death Star. Darth
-              Vader is closing in.
-            </p>
-            <p>
-              Before Imperial troops reach her, Leia sends two droids to
-              Tatooine with the plans and a message for Obi-Wan Kenobi.
-            </p>
-            <p>
-              Luke Skywalker finds the droids on his uncle’s farm. By the time
-              he leaves Tatooine, the Empire will have given him a reason to
-              fight.
-            </p>
-          </div>
+    <a class="skip" href="#scene">Skip to scene</a>
+    <header class="mast">
+      <div class="topline">
+        <a class="wordmark" href="#/" aria-label="Star Wars, The Saga in Order"
+          >STAR WARS</a
+        >
+        <nav class="sections" aria-label="Main navigation">
+          <a href="#/galaxy">Galaxy</a>
+          <a href="#/people">People</a>
+          <a href="#/factions">Factions</a>
+          <a href="#/worlds">Worlds</a>
+          <a href="#/fleet">Fleet</a>
+          <a href="#/chronicle">Chronicle</a>
+        </nav>
+        <div class="utilities">
+          <button type="button" class="opening-button" id="intro-replay">
+            Opening
+          </button>
         </div>
       </div>
-      <button id="intro-skip" type="button" autofocus>Skip intro</button>
-    </dialog>
-    <header class="topbar">
-      <a class="wordmark" href="#hero">STAR WARS</a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#galaxy">Galaxy</a>
-        <a href="#worlds">Worlds</a>
-        <a href="#factions">People</a>
-        <a href="#archive">Timeline</a>
-        <a href="#hangar">Fleet</a>
-      </nav>
-      <button id="crawl-replay" type="button">Replay intro</button>
+      <div class="transport">
+        <div class="clock">
+          <span id="era-name">Age of Rebellion</span>
+          <span id="era-date">0–5 ABY</span>
+        </div>
+        <div class="transport-rail">
+          <label class="sr-only" for="era">Galactic era</label>
+          <input type="range" min="0" max="8" value="5" id="era" />
+          <div
+            class="era-stops"
+            id="era-stops"
+            aria-label="Era shortcuts"
+          ></div>
+        </div>
+      </div>
     </header>
-    <main id="main-content" tabindex="-1">
-      <section id="hero" class="scene-section" aria-labelledby="hero-title">
-        <div class="frame hero-frame">
-          <h1 id="hero-title">A NEW<br />HOPE</h1>
-          <div class="hero-caption">
-            <p>
-              Princess Leia has the Death Star plans. The Empire will tear the
-              galaxy apart to get them back.
-            </p>
-            <a class="action" href="#galaxy">Enter the galaxy</a>
-          </div>
+    <main id="scene" tabindex="-1">
+      <section id="shot" class="opening-shot" aria-labelledby="main-title">
+        <div class="matte" aria-hidden="true"></div>
+        <div class="shot-copy">
+          <p class="eyebrow">
+            <span id="shot-era">AGE OF REBELLION</span
+            ><span class="slash"></span><span id="shot-date">0 ABY</span>
+          </p>
+          <h1 id="main-title">The Saga<br />in Order</h1>
+          <p class="shot-line" id="shot-line">
+            At Yavin, the Rebel Alliance destroyed the first Death Star. The
+            years before and after that battle mark the galaxy’s history.
+          </p>
+          <a data-jump class="entry" href="#/galaxy">Chart the galaxy</a>
+        </div>
+        <div class="shot-caption">
+          <span class="cross" aria-hidden="true">+</span
+          ><span id="shot-caption">YAVIN SYSTEM · THE GALACTIC CIVIL WAR</span>
         </div>
       </section>
-      <section id="galaxy" class="scene-section" aria-labelledby="galaxy-title">
-        <div class="frame galaxy-frame">
-          <h2 id="galaxy-title">Galaxy</h2>
-          <div class="galaxy-layout">
-            <div
-              class="map"
-              role="group"
-              aria-label="Select a place on the galaxy map"
-            >
-              <svg
-                viewBox="0 0 640 430"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <g fill="none" stroke="currentColor">
-                  <ellipse cx="288" cy="188" rx="101" ry="81" />
-                  <path
-                    d="M56 222C68 109 173 35 308 40c153 4 269 101 279 209M110 315c104 83 293 89 414 0"
-                  />
-                </g>
-              </svg>
-              <button
-                type="button"
-                class="map-point"
-                data-map-system="coruscant"
-                style="--x: 36%; --y: 34%"
-                aria-pressed="false"
-              >
-                <span>Coruscant</span>
-              </button>
-              <button
-                type="button"
-                class="map-point"
-                data-map-system="corellia"
-                style="--x: 55%; --y: 48%"
-                aria-pressed="false"
-              >
-                <span>Corellia</span>
-              </button>
-              <button
-                type="button"
-                class="map-point"
-                data-map-system="kessel"
-                style="--x: 83%; --y: 22%"
-                aria-pressed="false"
-              >
-                <span>Kessel</span>
-              </button>
-              <button
-                type="button"
-                class="map-point"
-                data-map-system="endor"
-                style="--x: 13%; --y: 51%"
-                aria-pressed="false"
-              >
-                <span>Endor</span>
-              </button>
-              <button
-                type="button"
-                class="map-point"
-                data-map-system="hoth"
-                style="--x: 24%; --y: 70%"
-                aria-pressed="false"
-              >
-                <span>Hoth</span>
-              </button>
-              <button
-                type="button"
-                class="map-point"
-                data-map-system="mustafar"
-                style="--x: 38%; --y: 87%"
-                aria-pressed="false"
-              >
-                <span>Mustafar</span>
-              </button>
-              <button
-                type="button"
-                class="map-point"
-                data-map-system="naboo"
-                style="--x: 69%; --y: 67%"
-                aria-pressed="false"
-              >
-                <span>Naboo</span>
-              </button>
-              <button
-                type="button"
-                class="map-point"
-                data-map-system="tatooine"
-                style="--x: 85%; --y: 83%"
-                aria-pressed="true"
-              >
-                <span>Tatooine</span>
-              </button>
-            </div>
-            <div class="record galaxy-story" aria-live="polite">
-              <p class="eyebrow" id="system-class">Outer Rim</p>
-              <h3 id="system-name">Tatooine</h3>
-              <p id="system-description">
-                Mos Eisley is the spaceport where Luke Skywalker and Obi-Wan
-                Kenobi hire Han Solo.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section
-        id="worlds"
-        class="scene-section"
-        aria-labelledby="worlds-title"
-        data-world="tatooine"
-      >
-        <div class="frame worlds-frame">
-          <h2 id="worlds-title">Worlds</h2>
-          <div class="world-visual" aria-hidden="true">
-            <canvas class="world-canvas"></canvas>
-          </div>
-          <div class="world-choices" role="tablist" aria-label="Select a world">
-            <button
-              type="button"
-              class="planet-card"
-              data-planet="tatooine"
-              role="tab"
-              id="world-tab-tatooine"
-              aria-controls="world-detail"
-              aria-selected="true"
-              tabindex="0"
-            >
-              Tatooine
-            </button>
-            <button
-              type="button"
-              class="planet-card"
-              data-planet="hoth"
-              role="tab"
-              id="world-tab-hoth"
-              aria-controls="world-detail"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              Hoth
-            </button>
-            <button
-              type="button"
-              class="planet-card"
-              data-planet="endor"
-              role="tab"
-              id="world-tab-endor"
-              aria-controls="world-detail"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              Endor
-            </button>
-            <button
-              type="button"
-              class="planet-card"
-              data-planet="naboo"
-              role="tab"
-              id="world-tab-naboo"
-              aria-controls="world-detail"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              Naboo
-            </button>
-            <button
-              type="button"
-              class="planet-card"
-              data-planet="coruscant"
-              role="tab"
-              id="world-tab-coruscant"
-              aria-controls="world-detail"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              Coruscant
-            </button>
-            <button
-              type="button"
-              class="planet-card"
-              data-planet="mustafar"
-              role="tab"
-              id="world-tab-mustafar"
-              aria-controls="world-detail"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              Mustafar
-            </button>
-          </div>
-          <div
-            class="world-story"
-            id="world-detail"
-            role="tabpanel"
-            aria-labelledby="world-tab-tatooine"
-            tabindex="0"
-          >
-            <h3 id="planet-name">Tatooine</h3>
-            <p id="planet-description">
-              Settlements on Tatooine grew around moisture farms and spaceports
-              under twin suns. In Mos Eisley, Luke Skywalker and Obi-Wan Kenobi
-              found a pilot to take them offworld.
-            </p>
-            <dl class="world-facts">
-              <div>
-                <dt>Region</dt>
-                <dd id="world-region">Outer Rim</dd>
-              </div>
-              <div>
-                <dt>System</dt>
-                <dd id="world-system">Tatoo</dd>
-              </div>
-              <div>
-                <dt>Landscape</dt>
-                <dd id="world-landscape">Hot desert, dunes and canyons</dd>
-              </div>
-              <div>
-                <dt>Inhabitants</dt>
-                <dd id="world-inhabitants">
-                  Jawas, Tuskens and human settlers
-                </dd>
-              </div>
-              <div class="world-wide">
-                <dt>Places</dt>
-                <dd id="world-places">Mos Eisley, Mos Espa, Dune Sea</dd>
-              </div>
-            </dl>
-            <div class="world-event">
-              <p id="world-event">
-                Luke leaves Tatooine aboard the Millennium Falcon.
-              </p>
-              <cite id="world-film">A New Hope</cite>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section
-        id="factions"
-        class="scene-section"
-        aria-labelledby="people-title"
-      >
-        <div class="frame people-frame">
-          <h2 id="people-title">Light &amp; Shadow</h2>
-          <div
-            class="people-tabs"
-            role="tablist"
-            aria-label="Factions and characters"
-          >
-            <button
-              id="tab-factions"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              aria-controls="faction-panel"
-            >
-              Factions
-            </button>
-            <button
-              id="tab-characters"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="characters"
-              tabindex="-1"
-            >
-              Characters
-            </button>
-          </div>
-          <div
-            id="faction-panel"
-            role="tabpanel"
-            aria-labelledby="tab-factions"
-            class="split"
-            data-affiliation="rebel"
-          >
-            <div class="record faction-story" aria-live="polite">
-              <h3 id="faction-name">Rebel Alliance</h3>
-              <p id="faction-description">
-                Mon Mothma led the alliance against the Empire. The Rebels used
-                the plans carried by Leia Organa to destroy the first Death Star
-                at Yavin.
-              </p>
-            </div>
-            <div
-              class="choices vertical faction-choices"
-              role="group"
-              aria-label="Select a faction"
-            >
-              <button type="button" data-faction="rebel" aria-pressed="true">
-                Rebel Alliance
-              </button>
-              <button type="button" data-faction="empire" aria-pressed="false">
-                Galactic Empire
-              </button>
-              <button type="button" data-faction="jedi" aria-pressed="false">
-                Jedi Order
-              </button>
-              <button type="button" data-faction="sith" aria-pressed="false">
-                Sith Order
-              </button>
-              <button type="button" data-faction="clans" aria-pressed="false">
-                Mandalorians
-              </button>
-            </div>
-          </div>
-          <div
-            id="characters"
-            class="character-stage"
-            role="tabpanel"
-            aria-labelledby="tab-characters"
-            hidden
-          >
-            <div
-              class="record character-story"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              <p id="character-role" class="eyebrow"></p>
-              <h3 id="character-name"></h3>
-              <p id="character-bio"></p>
-            </div>
-            <div class="character-tools">
-              <label for="character-search">Search characters</label>
-              <input
-                id="character-search"
-                type="search"
-                placeholder="Name or role"
-                autocomplete="off"
-              />
-              <div
-                class="choices character-filters"
-                role="group"
-                aria-label="Filter by affiliation"
-              >
-                <button type="button" data-filter="all" aria-pressed="true">
-                  All
-                </button>
-                <button type="button" data-filter="jedi" aria-pressed="false">
-                  Jedi
-                </button>
-                <button type="button" data-filter="sith" aria-pressed="false">
-                  Sith
-                </button>
-                <button type="button" data-filter="rebel" aria-pressed="false">
-                  Rebels
-                </button>
-                <button type="button" data-filter="empire" aria-pressed="false">
-                  Empire
-                </button>
-                <button type="button" data-filter="clans" aria-pressed="false">
-                  Mandalorians
-                </button>
-                <button
-                  type="button"
-                  data-filter="independent"
-                  aria-pressed="false"
-                >
-                  Independent
-                </button>
-              </div>
-              <div
-                id="character-grid"
-                class="choices"
-                role="group"
-                aria-label="Matching characters"
-              ></div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section
-        id="archive"
-        class="scene-section"
-        aria-labelledby="timeline-heading"
-      >
-        <div class="frame">
-          <h2 id="timeline-heading">Timeline</h2>
-          <div
-            class="timeline"
-            tabindex="0"
-            aria-label="Film and series release chronology"
-          >
-            <div class="release" aria-live="polite" aria-atomic="true">
-              <p id="timeline-year" class="year">1977</p>
-              <div class="record">
-                <p id="timeline-category" class="eyebrow">Episode IV</p>
-                <h3 id="timeline-title">A New Hope</h3>
-                <p id="timeline-description">
-                  Luke Skywalker joins the Rebel Alliance and destroys the Death
-                  Star at Yavin.
-                </p>
-              </div>
-            </div>
-            <div class="timeline-controls">
-              <button id="timeline-prev" type="button" disabled>
-                Previous
-              </button>
-              <label class="sr-only" for="timeline-select"
-                >Select release</label
-              >
-              <select id="timeline-select"></select>
-              <button id="timeline-next" type="button">Next</button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="hangar" class="scene-section" aria-labelledby="fleet-title">
-        <div class="frame fleet-frame">
-          <h2 id="fleet-title">Fleet</h2>
-          <div class="fleet-feature">
-            <div class="record fleet-story" aria-live="polite">
-              <p class="eyebrow" id="ship-class">Rebel starfighter</p>
-              <h3 id="ship-name">X-Wing</h3>
-              <p id="ship-description">
-                Luke Skywalker flew his X-wing with R2-D2 in the attack on the
-                first Death Star.
-              </p>
-            </div>
-            <div class="fleet-detail">
-              <div
-                class="choices fleet-topics"
-                role="group"
-                aria-label="Ship details"
-              >
-                <button type="button" data-hotspot="drive" aria-pressed="false">
-                  Drive
-                </button>
-                <button type="button" data-hotspot="frame" aria-pressed="true">
-                  Design
-                </button>
-                <button
-                  type="button"
-                  data-hotspot="cockpit"
-                  aria-pressed="false"
-                >
-                  Crew
-                </button>
-              </div>
-              <p id="ship-annotation" aria-live="polite">
-                The wings open into an X for combat.
-              </p>
-            </div>
-          </div>
-          <div
-            class="choices ship-choices"
-            role="group"
-            aria-label="Select a ship"
-          >
-            <button type="button" data-ship="x-wing" aria-pressed="true">
-              X-Wing
-            </button>
-            <button type="button" data-ship="falcon" aria-pressed="false">
-              Millennium Falcon
-            </button>
-            <button type="button" data-ship="tie-fighter" aria-pressed="false">
-              TIE Fighter
-            </button>
-            <button
-              type="button"
-              data-ship="star-destroyer"
-              aria-pressed="false"
-            >
-              Star Destroyer
-            </button>
-          </div>
-        </div>
-      </section>
-      <section id="finale" class="scene-section" aria-labelledby="finale-title">
-        <div class="frame finale-frame">
-          <div class="finale-scene">
-            <h2 id="finale-title">The End</h2>
-            <p>
-              After the battle at Endor, Luke sees Anakin again, standing beside
-              Obi-Wan and Yoda.
-            </p>
-            <a class="action" href="#hero">Back to the beginning</a>
-          </div>
-          <footer>
-            <p>
-              Unofficial fan site. Star Wars and related names belong to
-              Lucasfilm and Disney. This site is not affiliated with or endorsed
-              by them.
-            </p>
-            <a href="https://github.com/markofornoliak/star_wars"
-              >Source code</a
-            >
-          </footer>
-        </div>
-      </section>
+      <div id="docket" class="docket"></div>
     </main>
-    <script type="module" src="./src/main.ts"></script>
+    <footer class="footer">
+      <p>
+        Unofficial Star Wars fan site. Star Wars belongs to Lucasfilm and
+        Disney.
+      </p>
+      <a
+        href="https://github.com/markofornoliak/star_wars/blob/main/docs/SOURCES.md"
+        >Canon sources</a
+      >
+    </footer>
+    <div id="shutter" aria-hidden="true"></div>
+    <aside id="opening" aria-label="Opening sequence" hidden>
+      <div class="opening-frame">
+        <div class="opening-story">
+          <p class="opening-tag eyebrow"></p>
+          <h2 class="opening-title"></h2>
+          <p class="opening-text"></p>
+        </div>
+      </div>
+      <button type="button" id="intro-skip">Skip opening <kbd>Esc</kbd></button>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

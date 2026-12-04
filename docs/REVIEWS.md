@@ -47,3 +47,23 @@ Screens captured at the exact public revision using a local production build in 
 11. “The End” spends almost a full section to send the user back to the top without another chronological choice.
 
 Across these views the headings could belong to any film fan site. The map, dossier and timeline do not share an evolving state. The public original’s real Worlds globe is the one scene with a deliberately rendered subject.
+
+## Phase 1 · Opening and shared transport
+
+The first contact sheets, captured at all three target sizes, show a clear opening and repeated temporary record layouts. The map, dossier, fleet and time-axis phases will replace those layouts.
+
+| Location            | Desktop                                                             | Tablet                                                       | Phone                                                                          |
+| ------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Masthead            | Wordmark weight competes with the navigation at the centre          | Opening is farther from the rail than from the section links | Opening needs a clearer label once search joins it                             |
+| Era rail            | Short labels lose the distinction between Republic eras             | No visible stops until the range control moves               | No direct choice of a named era outside the range                              |
+| Hero limb           | Cloud bands are too evenly slanted                                  | The brightest face sits too close to the right edge          | The upper planet crops above the frame                                         |
+| Hero foreground     | The Yavin temple reads as a single blunt silhouette                 | The forest is almost entirely in shadow                      | The caption sits below the visible forest rather than describing it            |
+| Hero copy           | Letterspacing is too tight in the large display                     | The last line has more width than the rhythm needs           | The opening action showed a missing glyph in Chromium. Removed before release. |
+| Galaxy              | The temporary list lacks a star chart                               | Blank right half after the selected record                   | The system list takes over the bottom of the view                              |
+| People and factions | Dossier letterspacing and open space look inherited from a template | Related groups are absent from the record                    | The selected name appears twice within a short scroll                          |
+| Worlds              | Globe in a letterbox sits too far from the world name               | Rows above the fold are sparse for six choices               | Orbit and dossier are readable but have no coordinate connection               |
+| Fleet               | The large dark area is where the first side elevation belongs       | No visual difference between a fighter and a capital ship    | The same title band takes room from specifications                             |
+| Chronicle           | Default Episode I still contradicts the selected era                | Dates appear only in the dossier                             | Release-only list reads as a reusable menu                                     |
+| Footer              | Canon source appears detached from the record it backs              | Footer arrives too early on short lists                      | It occupies multiple lines and has little editorial structure                  |
+
+The home frame makes the idea legible through Yavin and the era rail. The temporary chapter interiors still need content and specific art direction to share that identity.

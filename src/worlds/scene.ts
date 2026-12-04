@@ -145,7 +145,7 @@ export function geometry(id: WorldId, width: number, height: number) {
 }
 
 export const SKY = "#05070c";
-export const transitionTime = 700;
+export const transitionTime = 260;
 export interface Texture {
   width: number;
   height: number;

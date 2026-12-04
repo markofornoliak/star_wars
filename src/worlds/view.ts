@@ -39,6 +39,8 @@ export class WorldsView {
   private transition = -1;
   private activeSince = 0;
   private frozenAngle = 0;
+  private observer: ResizeObserver;
+  private listeners = new AbortController();
 
   constructor(
     private stage: HTMLElement,
@@ -59,17 +61,34 @@ export class WorldsView {
     this.worker.onerror = () => {
       this.stage.dataset.renderError = "texture";
     };
-    this.motion.addEventListener("change", () => {
-      this.previous = undefined;
-      this.transition = -1;
-      if (motion.matches) this.useCanvas("reduced-motion");
-      this.renderer.invalidate();
-      this.schedule();
+    this.motion.addEventListener(
+      "change",
+      () => {
+        this.previous = undefined;
+        this.transition = -1;
+        if (motion.matches) this.useCanvas("reduced-motion");
+        this.renderer.invalidate();
+        this.schedule();
+      },
+      { signal: this.listeners.signal },
+    );
+    this.observer = new ResizeObserver(() => this.resize());
+    this.observer.observe(stage);
+    document.addEventListener("visibilitychange", () => this.schedule(), {
+      signal: this.listeners.signal,
     });
-    new ResizeObserver(() => this.resize()).observe(stage);
-    document.addEventListener("visibilitychange", () => this.schedule());
     this.resize();
     this.preload(initial);
+  }
+
+  dispose() {
+    this.visible = false;
+    cancelAnimationFrame(this.tick);
+    this.listeners.abort();
+    this.observer.disconnect();
+    this.worker.terminate();
+    this.gpu?.dispose();
+    this.gpu = undefined;
   }
 
   select(id: WorldId, direction: number) {
@@ -87,6 +106,7 @@ export class WorldsView {
 
   setVisible(visible: boolean) {
     this.visible = visible;
+    if (!visible && this.gpu) this.useCanvas("offscreen");
     this.schedule();
   }
 
@@ -158,7 +178,8 @@ export class WorldsView {
   private useCanvas(reason: string) {
     this.stage.dataset.renderer = "2d";
     this.stage.dataset.fallback = reason;
-    if (reason !== "reduced-motion") this.gpuBlocked = true;
+    if (reason !== "reduced-motion" && reason !== "offscreen")
+      this.gpuBlocked = true;
     if (!this.gpu) return;
     this.frozenAngle = (this.clock - this.activeSince) / 120000;
     this.gpu.dispose();

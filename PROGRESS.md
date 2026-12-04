@@ -102,3 +102,10 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 
 - Original public revision `5383753` confirmed against main. Audit findings, the problem reproduction, and first visual review are in `docs/BASELINE.md` and `docs/REVIEWS.md`.
 - Open work includes delayed destinations, scroll raster work, dossier breadth, missing chronology, and the next responsive visual review. Delivery proceeds in phases 1–7.
+
+### Phase 1 · Foundation
+
+- Introduced immediate hash navigation, local typography, a static Yavin matte, an interruptible reveal, a persistent transport and eleven original openings.
+- Preserved the six existing Worlds render profiles, scoped their worker and scene to the Worlds route, and dispose the WebGL context when it leaves the viewport.
+- Twelve Chromium checks passed against the local production build across the three viewports. Browser rules cover opening history, route restoration, reduced motion, overflow and local requests.
+- Open work remains the canonical map paths, section-specific compositions and complete chronology-backed records. The Phase 1 art review records interim weaknesses.
