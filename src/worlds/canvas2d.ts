@@ -62,11 +62,11 @@ function portrait(scene: Scene, angle: number, frozen: boolean): Portrait {
       const u = 0.5 + Math.atan2(nx, z) / TAU + angle;
       const v = 0.5 - Math.asin(ny) / Math.PI;
       const index = sample(u, v);
-      const cloudIndex = sample(u + 0.012, v);
+      const cloudIndex = sample(u + 0.012, v) / 2;
       const material = map.pixels[index + 3] / 255;
       const relief =
-        (map.weather[sample(u + 0.004, v) + 1] -
-          map.weather[sample(u - 0.004, v) + 1]) /
+        (map.weather[sample(u + 0.004, v) / 2 + 1] -
+          map.weather[sample(u - 0.004, v) / 2 + 1]) /
         255;
       const incidence = dot(x, y, z, p.light) + relief * 0.18;
       const daylight = smooth(-0.13, 0.14, incidence);

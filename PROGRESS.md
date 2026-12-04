@@ -86,6 +86,12 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 - Cached the stationary backdrop and limited shader work to the projected disk and its atmosphere between transitions. The desktop preview measured 60.0 fps for every world, with the full-resolution first three frames and adaptive scaling on the heavier scenes.
 - The fitted contact sheets retain distinct palettes and silhouettes. The WebGL view adds moving surface detail, cloud drift and sharper lighting at the terminator.
 
+### Cycle 5 · sustained performance
+
+- Pinned public revision `17f17af` and captured all 36 combinations of world, viewport and renderer. All disk color checks passed. Verified 2D recovery after WebGL context loss and simulated slow frames, plus a static frame with reduced motion.
+- A longer software WebGL run revealed desktop dips on Coruscant and Mustafar at full resolution. Packed the cloud and relief channels into an RG8 texture, bounded the initial raster area and made repeated delays above 20 ms reduce the resolution sooner.
+- Repeated the longer desktop run after these changes. All six worlds sustained 60.0 fps over 180 rendered frames apiece. The benchmark also verified that drawing pauses offscreen and in a hidden tab.
+
 ### Open Worlds defects
 
 0

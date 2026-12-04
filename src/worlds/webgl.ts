@@ -236,11 +236,11 @@ export class GpuRenderer {
         gl.texImage2D(
           gl.TEXTURE_2D,
           0,
-          gl.RGBA8,
+          index === 1 ? gl.RG8 : gl.RGBA8,
           map.width,
           map.height,
           0,
-          gl.RGBA,
+          index === 1 ? gl.RG : gl.RGBA,
           gl.UNSIGNED_BYTE,
           source,
         );

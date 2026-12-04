@@ -46,7 +46,7 @@ function terrain(id: WorldId): Texture {
   const width = SIZE;
   const height = SIZE / 2;
   const pixels = new Uint8Array(width * height * 4);
-  const weather = new Uint8Array(width * height * 4);
+  const weather = new Uint8Array(width * height * 2);
 
   function write(
     index: number,
@@ -62,9 +62,8 @@ function terrain(id: WorldId): Texture {
         255 * clamp(mix(base[channel], peak[channel], clamp(value))),
       );
     pixels[index + 3] = Math.round(255 * clamp(material));
-    weather[index] = Math.round(255 * clamp(cloud));
-    weather[index + 1] = Math.round(255 * clamp(relief));
-    weather[index + 3] = 255;
+    weather[index / 2] = Math.round(255 * clamp(cloud));
+    weather[index / 2 + 1] = Math.round(255 * clamp(relief));
   }
 
   for (let y = 0; y < height; y++) {

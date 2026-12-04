@@ -5,6 +5,9 @@ import type { Scene, Shot, Texture } from "./scene";
 import type { GpuRenderer } from "./webgl";
 import type { WorldId } from "../data/planets";
 
+const maxRasterRadius = 210;
+const minimumQuality = 0.38;
+
 export class WorldsView {
   private canvas: HTMLCanvasElement;
   private renderer: CanvasRenderer;
@@ -13,7 +16,7 @@ export class WorldsView {
   private gpuBlocked = false;
   private quality = 1;
   private fpsSamples: number[] = [];
-  private slowerFrames = 0;
+  private slowWindows = 0;
   private previousAngle = 0;
   private gpuWarmup = 0;
   private nextCanvasDraw = -1;
@@ -47,7 +50,6 @@ export class WorldsView {
     this.renderer = new CanvasRenderer(this.canvas);
     this.stage.dataset.renderer = "2d";
     if (motion.matches) this.stage.dataset.fallback = "reduced-motion";
-    this.stage.dataset.renderer = "2d";
     this.worker.onmessage = ({
       data,
     }: MessageEvent<{ id: WorldId; texture: Texture }>) => {
@@ -92,19 +94,29 @@ export class WorldsView {
     this.width = Math.max(1, this.stage.clientWidth);
     this.height = Math.max(1, this.stage.clientHeight);
     this.ratio = Math.min(2, window.devicePixelRatio || 1);
-    this.resizeRenderer();
-    this.fpsSamples.length = 0;
-    this.gpuWarmup = 8;
     if (this.scene) this.scene = this.makeScene(this.scene.id);
     if (this.previous) this.previous = this.makeScene(this.previous.id);
+    this.resizeRenderer();
+    this.resetTiming();
     this.schedule();
   }
 
   private resizeRenderer() {
     this.nextCanvasDraw = -1;
-    if (this.gpu)
-      this.gpu.resize(this.width, this.height, this.ratio * this.quality);
+    if (this.gpu) this.gpu.resize(this.width, this.height, this.gpuRatio());
     else this.renderer.resize(this.width, this.height, this.ratio);
+  }
+
+  private gpuRatio() {
+    // Limit the cost of the largest sphere before timing the GPU at screen refresh.
+    const radius = this.scene?.sphere[2] ?? maxRasterRadius;
+    return Math.min(this.ratio, maxRasterRadius / radius) * this.quality;
+  }
+
+  private resetTiming() {
+    this.fpsSamples.length = 0;
+    this.slowWindows = 0;
+    this.gpuWarmup = 8;
   }
 
   private async tryGpu(shots: readonly Shot[]) {
@@ -124,7 +136,7 @@ export class WorldsView {
       }
       const canvas = this.canvas.cloneNode() as HTMLCanvasElement;
       const gpu = new GpuRenderer(canvas);
-      gpu.resize(this.width, this.height, this.ratio);
+      gpu.resize(this.width, this.height, this.gpuRatio());
       gpu.draw(shots, this.clock);
       canvas.addEventListener("webglcontextlost", (event) => {
         event.preventDefault();
@@ -166,26 +178,25 @@ export class WorldsView {
       return;
     }
     if (!delta) return;
-    this.slowerFrames =
-      delta > 20 ? this.slowerFrames + 1 : Math.max(0, this.slowerFrames - 1);
-    if (this.slowerFrames >= 6 && this.quality > 0.38) {
-      this.quality = Math.max(0.38, this.quality * 0.8);
-      this.slowerFrames = 0;
-      this.fpsSamples.length = 0;
-      this.gpuWarmup = 8;
+    this.fpsSamples.push(delta);
+    if (this.fpsSamples.length < 36) return;
+    const slowFrames = this.fpsSamples.filter((time) => time > 20);
+    const fps =
+      (1000 * this.fpsSamples.length) /
+      this.fpsSamples.reduce((sum, value) => sum + value, 0);
+    this.stage.dataset.fps = fps.toFixed(1);
+    this.stage.dataset.renderScale = (this.gpuRatio() / this.ratio).toFixed(2);
+    this.fpsSamples.length = 0;
+
+    // Repeated delays above 20 ms lower raster cost.
+    if (slowFrames.length >= 2 && fps < 59 && this.quality > minimumQuality) {
+      this.quality = Math.max(minimumQuality, this.quality * 0.8);
+      this.resetTiming();
       this.resizeRenderer();
       return;
     }
-    this.fpsSamples.push(delta);
-    if (this.fpsSamples.length < 65) return;
-    const fps =
-      1000 /
-      (this.fpsSamples.reduce((sum, value) => sum + value, 0) /
-        this.fpsSamples.length);
-    this.stage.dataset.fps = fps.toFixed(1);
-    this.stage.dataset.renderScale = this.quality.toFixed(2);
-    this.fpsSamples.length = 0;
-    if (fps < 30) this.useCanvas("performance");
+    this.slowWindows = fps < 30 ? this.slowWindows + 1 : 0;
+    if (this.slowWindows === 2) this.useCanvas("performance");
   }
 
   private makeScene(id: WorldId): Scene {
@@ -206,8 +217,8 @@ export class WorldsView {
       : 0;
     this.scene = this.makeScene(id);
     this.nextCanvasDraw = -1;
-    this.gpuWarmup = 8;
-    this.fpsSamples.length = 0;
+    this.resetTiming();
+    if (this.gpu) this.resizeRenderer();
     this.transition = this.previous ? this.clock : -1;
     this.activeSince = this.clock;
     this.frozenAngle = 0;
