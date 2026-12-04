@@ -1,4 +1,3 @@
-import { PROFILES } from "./scene";
 import type { Scene, Shot } from "./scene";
 
 const vertex = `#version 300 es
@@ -205,7 +204,7 @@ export class GpuRenderer {
 
   private prepare(slot: GpuScene, scene: Scene) {
     const gl = this.gl;
-    const p = PROFILES[scene.id];
+    const p = scene.profile;
     const { uniforms } = slot;
     const sky = scene.sky;
     const map = scene.map;
@@ -269,7 +268,7 @@ export class GpuRenderer {
   private drawShot(slot: GpuScene, shot: Shot, time: number) {
     const gl = this.gl;
     if (slot.scene !== shot.scene) this.prepare(slot, shot.scene);
-    const tilt = PROFILES[shot.scene.id].tilt;
+    const tilt = shot.scene.profile.tilt;
     gl.uniform4f(
       slot.uniforms("pose"),
       Math.cos(tilt),
@@ -319,5 +318,6 @@ export class GpuRenderer {
     this.incoming.textures.forEach((texture) => this.gl.deleteTexture(texture));
     this.outgoing.textures.forEach((texture) => this.gl.deleteTexture(texture));
     this.gl.deleteProgram(this.pipeline);
+    this.gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
 }

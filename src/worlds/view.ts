@@ -1,9 +1,8 @@
 import { paintBackdrop } from "./backdrop";
 import { CanvasRenderer } from "./canvas2d";
-import { clamp, geometry, PROFILES, transitionTime } from "./scene";
-import type { Scene, Shot, Texture } from "./scene";
+import { clamp, geometry, transitionTime, worldLook } from "./scene";
+import type { Scene, Shot, Texture, WorldLook } from "./scene";
 import type { GpuRenderer } from "./webgl";
-import type { WorldId } from "../data/planets";
 
 const maxRasterRadius = 210;
 const minimumQuality = 0.38;
@@ -23,11 +22,12 @@ export class WorldsView {
   private worker = new Worker(new URL("./texture.worker.ts", import.meta.url), {
     type: "module",
   });
-  private maps = new Map<WorldId, Texture>();
-  private requested = new Set<WorldId>();
+  private maps = new Map<string, Texture>();
+  private requested = new Set<string>();
   private scene?: Scene;
   private previous?: Scene;
-  private wanted: WorldId;
+  private wanted: string;
+  private looks = new Map<string, WorldLook>();
   private direction = 1;
   private width = 1;
   private height = 1;
@@ -45,16 +45,26 @@ export class WorldsView {
   constructor(
     private stage: HTMLElement,
     private motion: MediaQueryList,
-    initial: WorldId,
+    initial: string,
+    initialClass = "rock",
   ) {
     this.wanted = initial;
+    this.looks.set(initial, worldLook(initial, initialClass));
     this.canvas = stage.querySelector("canvas")!;
     this.renderer = new CanvasRenderer(this.canvas);
     this.stage.dataset.renderer = "2d";
     if (motion.matches) this.stage.dataset.fallback = "reduced-motion";
     this.worker.onmessage = ({
       data,
-    }: MessageEvent<{ id: WorldId; texture: Texture }>) => {
+    }: MessageEvent<{ id: string; texture: Texture }>) => {
+      while (this.maps.size >= 4) {
+        const stale = [...this.maps.keys()].find(
+          (id) => id !== this.scene?.id && id !== this.wanted,
+        );
+        if (!stale) break;
+        this.maps.delete(stale);
+        this.requested.delete(stale);
+      }
       this.maps.set(data.id, data.texture);
       if (data.id === this.wanted) this.activate(data.id);
     };
@@ -91,17 +101,18 @@ export class WorldsView {
     this.gpu = undefined;
   }
 
-  select(id: WorldId, direction: number) {
+  select(id: string, direction: number, planetClass = "rock") {
     this.direction = direction;
     this.wanted = id;
+    if (!this.looks.has(id)) this.looks.set(id, worldLook(id, planetClass));
     if (this.maps.has(id)) this.activate(id);
     else this.preload(id);
   }
 
-  private preload(id: WorldId) {
+  private preload(id: string) {
     if (this.requested.has(id)) return;
     this.requested.add(id);
-    this.worker.postMessage(id);
+    this.worker.postMessage(this.looks.get(id));
   }
 
   setVisible(visible: boolean) {
@@ -172,6 +183,7 @@ export class WorldsView {
       this.useCanvas("unavailable");
     } finally {
       this.gpuPending = false;
+      if (!this.gpuBlocked) this.schedule();
     }
   }
 
@@ -220,20 +232,22 @@ export class WorldsView {
     if (this.slowWindows === 2) this.useCanvas("performance");
   }
 
-  private makeScene(id: WorldId): Scene {
+  private makeScene(id: string): Scene {
+    const profile = this.looks.get(id)!.profile;
     return {
       id,
+      profile,
       map: this.maps.get(id)!,
-      sky: paintBackdrop(id, this.width, this.height),
-      sphere: geometry(id, this.width, this.height),
+      sky: paintBackdrop(id, profile, this.width, this.height),
+      sphere: geometry(profile, this.width, this.height),
     };
   }
 
-  private activate(id: WorldId) {
+  private activate(id: string) {
     if (this.scene?.id === id) return;
     this.previous = this.motion.matches ? undefined : this.scene;
     this.previousAngle = this.previous
-      ? PROFILES[this.previous.id].rotation +
+      ? this.previous.profile.rotation +
         (this.clock - this.activeSince) / 120000
       : 0;
     this.scene = this.makeScene(id);
@@ -284,7 +298,7 @@ export class WorldsView {
       offset: this.previous ? shift * (1 - ease) : 0,
       opacity: this.previous ? ease : 1,
       angle:
-        PROFILES[this.scene.id].rotation +
+        this.scene.profile.rotation +
         (this.gpu
           ? (this.clock - this.activeSince) / 120000
           : this.frozenAngle),
@@ -311,7 +325,11 @@ export class WorldsView {
       this.stage.dataset.renderedWorld = this.scene.id;
       if (!this.gpu) void this.tryGpu(shots);
     }
-    if (!this.motion.matches) this.schedule();
+    if (
+      !this.motion.matches &&
+      (this.gpu || progress < 1 || (!this.gpuBlocked && !this.gpuPending))
+    )
+      this.schedule();
     else this.lastFrame = 0;
   };
 }

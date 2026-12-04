@@ -1,4 +1,4 @@
-import { clamp, PROFILES, SKY, smooth, TAU, unit } from "./scene";
+import { clamp, SKY, smooth, TAU, unit } from "./scene";
 import type { Scene, Shot, Vec } from "./scene";
 
 interface Portrait {
@@ -18,7 +18,7 @@ function portrait(scene: Scene, angle: number, frozen: boolean): Portrait {
     Math.min(360, Math.ceil(scene.sphere[2] * 1.12)),
   );
   const size = Math.ceil(radius * 2 * cloudMargin);
-  const p = PROFILES[id];
+  const p = scene.profile;
   const body = document.createElement("canvas");
   const clouds = document.createElement("canvas");
   body.width = body.height = clouds.width = clouds.height = size;

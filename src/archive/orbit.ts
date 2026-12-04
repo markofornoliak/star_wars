@@ -1,0 +1,118 @@
+import { element, address, link } from "./catalog";
+import { describeDossier, getNames } from "./records";
+import type { EraId } from "./eras";
+import type { WorldEntry } from "./map";
+import data from "./data/worlds.json";
+import { WorldsView } from "../worlds/view";
+import "./orbit.css";
+
+const records = data as unknown as readonly WorldEntry[];
+
+export async function makeOrbit(
+  body: HTMLElement,
+  era: EraId,
+  initial: string | undefined,
+  motion: MediaQueryList,
+) {
+  const index = await getNames();
+  if (!body.isConnected) return;
+  body.classList.add("orbit-deck");
+  const collection = records.filter((record) => record.eras.includes(era));
+  const controls = element("div", "orbit-controls");
+  const label = element("label", "eyebrow", "Worlds in this era");
+  label.htmlFor = "orbit-picker";
+  const picker = element("select", "system-select");
+  picker.id = "orbit-picker";
+  const span = element("span", "orbit-order");
+  const prev = link("Previous orbit", address("worlds"), "orbit-step");
+  const next = link("Next orbit", address("worlds"), "orbit-step");
+  controls.append(label, picker, span, prev, next);
+  picker.addEventListener("change", () => {
+    location.hash = address("worlds", picker.value);
+  });
+  const image = element("figure", "orbit-frame");
+  const stage = element("div", "planet-stage");
+  stage.append(element("canvas"));
+  stage.setAttribute("role", "img");
+  const caption = element("figcaption", "orbit-caption");
+  image.append(stage, caption);
+  const dossier = element("div", "orbit-dossier");
+  body.append(controls, image, dossier);
+  let view: WorldsView | undefined;
+  let previous: WorldEntry | undefined;
+  const visibility = new IntersectionObserver(([entry]) =>
+    view?.setVisible(entry.isIntersecting),
+  );
+  let showing: readonly WorldEntry[] = collection;
+  function select(id?: string) {
+    const chosen = records.find((record) => record.id === id) ?? collection[0];
+    stage.hidden = !chosen;
+    controls.hidden = !chosen;
+    if (!chosen) {
+      dossier.replaceChildren(
+        element("h2", "", "No worlds catalogued for this era"),
+      );
+      return;
+    }
+    const options = collection.includes(chosen)
+      ? collection
+      : [chosen, ...collection];
+    if (
+      !picker.options.length ||
+      options.length !== showing.length ||
+      options[0] !== showing[0]
+    ) {
+      picker.replaceChildren(
+        ...options.map((item) => new Option(item.name, item.id)),
+      );
+      showing = options;
+    }
+    picker.value = chosen.id;
+    const i = options.indexOf(chosen);
+    const jump = (node: HTMLAnchorElement, target: WorldEntry | undefined) => {
+      node.hidden = !target;
+      if (target) node.href = address("worlds", target.id);
+    };
+    jump(prev, options[i - 1]);
+    jump(next, options[i + 1]);
+    span.textContent = `${i + 1} / ${options.length}`;
+    stage.setAttribute("aria-label", "Procedural orbit view of " + chosen.name);
+    caption.textContent = [chosen.name, chosen.grid, chosen.role + " terrain"]
+      .filter(Boolean)
+      .join(" / ");
+    if (!view) {
+      view = new WorldsView(stage, motion, chosen.id, chosen.planetClass);
+      visibility.observe(stage);
+    } else if (previous !== chosen) {
+      view.select(
+        chosen.id,
+        i < options.indexOf(previous!) ? -1 : 1,
+        chosen.planetClass,
+      );
+    }
+    previous = chosen;
+    const details = element("dl", "orbit-spec");
+    for (const [key, value] of [
+      ["Region", chosen.region],
+      ["Sector", chosen.sector ?? "Unconfirmed"],
+      ["Grid", chosen.grid ?? "Uncharted"],
+      ["Surface", chosen.role],
+    ])
+      details.append(element("dt", "eyebrow", key), element("dd", "", value));
+    const sheet = describeDossier(chosen, "worlds", era, index);
+    const mapLink = link(
+      "Locate on the galaxy map",
+      address("galaxy", chosen.id),
+      "entry",
+    );
+    dossier.replaceChildren(sheet, details, mapLink);
+  }
+  select(initial);
+  return {
+    select,
+    dispose: () => {
+      visibility.disconnect();
+      view?.dispose();
+    },
+  };
+}

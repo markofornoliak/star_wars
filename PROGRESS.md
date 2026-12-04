@@ -122,3 +122,10 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 - Published a lazy JSON catalogue containing 142 people, 32 factions, 57 worlds, 47 vehicles and 63 Chronicle records. A build check validates schema fields and cross-collection references. Fleet and Chronicle use browsable dossier layouts while their specialist views are built.
 - People and Factions filter by era. Keyed directory rows survive typing and selection. Dossiers link people, factions, worlds, craft and events, with source references. Global search reads a compact name index.
 - Open work includes individual source verification, additional faction seals, expanded orbital render profiles, fleet schematics and the two-axis Chronicle.
+
+### Phase 4 · Orbital dossiers
+
+- Extended render profiles to all 57 worlds and preserved the original six scene profiles. Added gas, ocean, swamp, salt and rock texture branches, plus seeded variants across the existing classes.
+- One orbit view holds a bounded texture cache and updates the portrait when the dossier changes. It disposes workers and graphics resources on exit. The fallback stays available under reduced motion.
+- The atlas links selected worlds to their orbital dossiers and back. Uncharted locations and unconfirmed sectors stay explicit.
+- The 21-test production build passed three viewports before the final presentation adjustments. Current unresolved work includes graphics verification on physical hardware and comparisons of every class portrait.

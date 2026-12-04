@@ -138,8 +138,8 @@ export const PROFILES: Record<WorldId, Profile> = {
   },
 };
 
-export function geometry(id: WorldId, width: number, height: number) {
-  const [x, y, radius] = PROFILES[id].center;
+export function geometry(profile: Profile, width: number, height: number) {
+  const [x, y, radius] = profile.center;
   const scale = Math.min(width, height);
   return [width * x, height * y, scale * radius] as const;
 }
@@ -153,7 +153,8 @@ export interface Texture {
   weather: Uint8Array;
 }
 export interface Scene {
-  id: WorldId;
+  id: string;
+  profile: Profile;
   map: Texture;
   sky: HTMLCanvasElement;
   sphere: readonly [number, number, number];
@@ -164,3 +165,53 @@ export interface Shot {
   opacity: number;
   angle: number;
 }
+
+const variants: Record<string, WorldId> = {
+  desert: "tatooine",
+  ice: "hoth",
+  forest: "endor",
+  temperate: "naboo",
+  city: "coruscant",
+  volcanic: "mustafar",
+  gas: "naboo",
+  ocean: "naboo",
+  rock: "hoth",
+  swamp: "endor",
+  salt: "hoth",
+};
+
+export function worldLook(id: string, planetClass = "rock") {
+  if (Object.hasOwn(PROFILES, id))
+    return { id, model: id, profile: PROFILES[id as WorldId], authored: true };
+  const base = PROFILES[variants[planetClass] ?? "hoth"];
+  let seed = 8099;
+  for (const char of id) seed = Math.imul(seed, 31) + char.charCodeAt(0);
+  const rng = random(seed);
+  const warm = planetClass === "gas" || planetClass === "volcanic";
+  const ocean = planetClass === "ocean" || planetClass === "temperate";
+  const profile: Profile = {
+    ...base,
+    seed: Math.abs(seed),
+    rotation: rng(),
+    tilt: (rng() - 0.5) * 0.8,
+    center: [0.43 + rng() * 0.16, 0.46 + rng() * 0.12, 0.34 + rng() * 0.125],
+    light: unit(
+      (rng() > 0.72 ? 1 : -1) * (0.46 + rng() * 0.4),
+      0.21 + rng() * 0.54,
+      0.3 + rng() * 0.42,
+    ),
+    air: warm ? [0.9, 0.45, 0.27] : ocean ? [0.27, 0.61, 0.92] : base.air,
+    clouds:
+      planetClass === "rock" || planetClass === "salt"
+        ? 0.04
+        : base.clouds * (0.55 + rng() * 0.63),
+    atmosphere:
+      planetClass === "rock" ? 0.13 : base.atmosphere * (0.73 + rng() * 0.27),
+    emission:
+      planetClass === "volcanic" || planetClass === "city"
+        ? base.emission
+        : noLight,
+  };
+  return { id, model: planetClass, profile, authored: false };
+}
+export type WorldLook = ReturnType<typeof worldLook>;

@@ -160,6 +160,20 @@ function render() {
     });
     return;
   }
+  if (section === "worlds") {
+    void import("./archive/orbit").then(async ({ makeOrbit }) => {
+      if (serial !== request) return;
+      const orbit = await makeOrbit(body, eras[eraIndex].id, route.id, reduced);
+      if (!orbit) return;
+      if (serial !== request) {
+        orbit.dispose();
+        return;
+      }
+      selectRecord = orbit.select;
+      cleanup = orbit.dispose;
+    });
+    return;
+  }
   void import("./archive/records").then(
     async ({ getCollection, getNames, mountRecords }) => {
       const [records, names] = await Promise.all([
@@ -175,40 +189,6 @@ function render() {
         names,
         route.id,
       );
-      if (section !== "worlds") return;
-      const { PLANETS } = await import("./data/planets");
-      if (serial !== request) return;
-      const select = selectRecord;
-      selectRecord = (id) => {
-        cleanup?.();
-        select(id);
-        const selected =
-          PLANETS.find((world) => world.id === id) ??
-          (!id ? PLANETS[0] : undefined);
-        if (!selected) return;
-        const sheet = body.querySelector(".record-sheet")!;
-        const stage = element("div", "planet-stage");
-        stage.append(element("canvas"));
-        stage.setAttribute(
-          "aria-label",
-          "Procedural orbit view of " + selected.name,
-        );
-        stage.setAttribute("role", "img");
-        sheet.prepend(stage);
-        void import("./worlds/view").then(({ WorldsView }) => {
-          if (serial !== request || !stage.isConnected) return;
-          const view = new WorldsView(stage, reduced, selected.id);
-          const visibility = new IntersectionObserver(([entry]) =>
-            view.setVisible(entry.isIntersecting),
-          );
-          visibility.observe(stage);
-          cleanup = () => {
-            visibility.disconnect();
-            view.dispose();
-          };
-        });
-      };
-      selectRecord(route.id);
     },
   );
 }

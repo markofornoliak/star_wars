@@ -1,6 +1,6 @@
-import { clamp, mix, PROFILES, random, SKY, smooth, TAU } from "./scene";
+import { clamp, mix, random, SKY, smooth, TAU } from "./scene";
 import type { RGB } from "./scene";
-import type { WorldId } from "../data/planets";
+import type { Profile } from "./scene";
 
 function reliefDisk(
   ctx: CanvasRenderingContext2D,
@@ -79,14 +79,19 @@ function reliefDisk(
   ctx.drawImage(buffer, cx - size / 2, cy - size / 2);
 }
 
-export function paintBackdrop(id: WorldId, width: number, height: number) {
+export function paintBackdrop(
+  id: string,
+  profile: Profile,
+  width: number,
+  height: number,
+) {
   const sky = document.createElement("canvas");
   const scale = Math.min(1, 960 / Math.max(width, height));
   const w = (sky.width = Math.max(1, Math.round(width * scale)));
   const h = (sky.height = Math.max(1, Math.round(height * scale)));
   const s = Math.min(w, h);
   const ctx = sky.getContext("2d")!;
-  const rng = random(PROFILES[id].seed * 43);
+  const rng = random(profile.seed * 43);
   ctx.fillStyle = SKY;
   ctx.fillRect(0, 0, w, h);
   for (let i = 0; i < 145; i++) {

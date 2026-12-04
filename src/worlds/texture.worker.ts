@@ -1,6 +1,5 @@
-import { PROFILES, TAU, clamp, mix, random, smooth } from "./scene";
-import type { RGB, Texture } from "./scene";
-import type { WorldId } from "../data/planets";
+import { TAU, clamp, mix, random, smooth } from "./scene";
+import type { RGB, Texture, WorldLook } from "./scene";
 
 const SIZE = 2048;
 
@@ -41,10 +40,10 @@ function noise(seed: number) {
   return { n, fbm };
 }
 
-function terrain(id: WorldId): Texture {
-  const { n, fbm } = noise(PROFILES[id].seed);
-  const width = SIZE;
-  const height = SIZE / 2;
+function terrain(look: WorldLook): Texture {
+  const { n, fbm } = noise(look.profile.seed);
+  const width = look.authored ? SIZE : SIZE / 2;
+  const height = width / 2;
   const pixels = new Uint8Array(width * height * 4);
   const weather = new Uint8Array(width * height * 2);
 
@@ -89,8 +88,9 @@ function terrain(id: WorldId): Texture {
         0.745,
         drift + 0.095 * n(3, u + 0.42, v) + 0.062 * detail - 0.072 * pole,
       );
-      switch (id) {
-        case "tatooine": {
+      switch (look.model) {
+        case "tatooine":
+        case "desert": {
           const winding =
             y / height +
             0.112 * n(0, xx, yy) +
@@ -103,10 +103,11 @@ function terrain(id: WorldId): Texture {
           const fine =
             0.5 + 0.5 * Math.sin(TAU * (winding * 116 + 0.27 * n(5, u, v)));
           const erg = smooth(
-            0.43,
-            0.66,
-            broad + 0.12 * detail + 0.14 * n(2, u + 0.32, v),
+            0.48,
+            0.71,
+            broad + 0.12 * detail + 0.22 * n(2, u + 0.32, v),
           );
+          const ridges = smooth(0.5, 0.71, n(1, xx + 0.28, yy)) * 0.15;
           const basin = smooth(
             0.54,
             0.71,
@@ -116,8 +117,9 @@ function terrain(id: WorldId): Texture {
           const value =
             0.14 +
             0.41 * broad +
-            0.25 * erg * bands +
-            0.08 * fine +
+            0.21 * erg * bands +
+            0.055 * fine +
+            ridges +
             0.15 * detail +
             0.47 * salt;
           write(
@@ -131,7 +133,8 @@ function terrain(id: WorldId): Texture {
           );
           break;
         }
-        case "hoth": {
+        case "hoth":
+        case "ice": {
           const fissure = Math.abs(
             n(2, xx + 0.022 * n(3, u, v), yy) - 0.5 + 0.092 * (detail - 0.5),
           );
@@ -156,7 +159,8 @@ function terrain(id: WorldId): Texture {
           );
           break;
         }
-        case "endor": {
+        case "endor":
+        case "forest": {
           const forest = broad + 0.11 * n(2, u + 0.13, v) + 0.2 * detail;
           const ridge =
             (1 - smooth(0.01, 0.13, Math.abs(n(2, xx, yy) - 0.51))) *
@@ -179,7 +183,8 @@ function terrain(id: WorldId): Texture {
           );
           break;
         }
-        case "naboo": {
+        case "naboo":
+        case "temperate": {
           const plate =
             broad +
             0.15 * n(1, xx + 0.39, yy) +
@@ -211,7 +216,8 @@ function terrain(id: WorldId): Texture {
           }
           break;
         }
-        case "coruscant": {
+        case "coruscant":
+        case "city": {
           const lon = u * 28;
           const lat = v * 13;
           const col = Math.floor(lon);
@@ -279,7 +285,8 @@ function terrain(id: WorldId): Texture {
           );
           break;
         }
-        case "mustafar": {
+        case "mustafar":
+        case "volcanic": {
           const lavaField = n(
             1,
             xx + 0.049 * (n(2, xx, yy) - 0.5),
@@ -316,16 +323,90 @@ function terrain(id: WorldId): Texture {
           );
           break;
         }
+        case "gas": {
+          const ripple = 0.022 * n(1, u, v) + 0.013 * broad;
+          const jet =
+            0.5 + 0.5 * Math.sin(TAU * (18 * (v + ripple) + 0.1 * detail));
+          const folds = 0.5 + 0.5 * Math.sin(TAU * (55 * (v + 0.017 * w)));
+          write(
+            index,
+            [0.19, 0.095, 0.073],
+            [0.98, 0.74, 0.5],
+            0.17 + 0.42 * jet + 0.15 * folds + 0.24 * broad,
+            0.08,
+            0.28 + detail * 0.32,
+            cloud * 0.33,
+          );
+          break;
+        }
+        case "ocean": {
+          const coast = broad + 0.19 * n(1, xx + 0.17, yy);
+          const islet = smooth(0.68, 0.75, coast);
+          write(
+            index,
+            [0.024, 0.09, 0.19],
+            [0.31, 0.53, 0.58],
+            0.32 * broad + 0.27 * detail + 0.35 * islet,
+            0.94 - 0.88 * islet,
+            0.51 + 0.06 * detail,
+            cloud * 0.97,
+          );
+          break;
+        }
+        case "swamp": {
+          const channels =
+            1 - smooth(0.012, 0.091, Math.abs(n(1, xx, yy) - 0.56));
+          write(
+            index,
+            [0.048, 0.1, 0.079],
+            [0.37, 0.48, 0.28],
+            0.17 + 0.52 * broad + 0.19 * channels,
+            0.12 + 0.53 * channels,
+            0.28 + 0.37 * detail,
+            cloud,
+          );
+          break;
+        }
+        case "salt": {
+          const rift =
+            1 - smooth(0.012, 0.051, Math.abs(n(2, xx + 0.016 * w, yy) - 0.49));
+          const breach = smooth(0.55, 0.73, broad) * rift;
+          write(
+            index,
+            [0.42, 0.15, 0.13],
+            [1, 0.93, 0.87],
+            0.7 + 0.26 * detail - 0.64 * breach,
+            0.09,
+            0.56 + 0.22 * detail - 0.32 * breach,
+            cloud * 0.04,
+          );
+          break;
+        }
+        default: {
+          const cells = n(2, xx, yy);
+          const craters =
+            (1 - smooth(0.015, 0.063, Math.abs(cells - 0.44))) *
+            smooth(0.2, 0.8, broad);
+          write(
+            index,
+            [0.095, 0.09, 0.111],
+            [0.53, 0.47, 0.42],
+            0.24 + 0.32 * broad + 0.22 * detail + 0.17 * craters,
+            0.021,
+            0.41 + 0.38 * detail - 0.29 * craters,
+            cloud * 0.08,
+          );
+        }
       }
     }
   }
   return { width, height, pixels, weather };
 }
 
-self.onmessage = ({ data }: MessageEvent<WorldId>) => {
+self.onmessage = ({ data }: MessageEvent<WorldLook>) => {
   const texture = terrain(data);
   self.postMessage(
-    { id: data, texture },
+    { id: data.id, texture },
     { transfer: [texture.pixels.buffer, texture.weather.buffer] },
   );
 };
