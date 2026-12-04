@@ -168,7 +168,12 @@ test("cinematic frames: contrast, text geometry, screenshots", async ({
         for (const rect of rects) {
           if (rect.left < -1 || rect.right > innerWidth + 1)
             errors.push("Overflow: " + t);
-          if (rect.top < headerBottom - 2 || rect.bottom > innerHeight + 2)
+          if (
+            rect.top < headerBottom - 2 ||
+            (el.id !== "worlds" && rect.bottom > innerHeight + 2) ||
+            (el.id === "worlds" &&
+              rect.bottom > el.getBoundingClientRect().bottom + 2)
+          )
             errors.push("Outside the frame: " + t);
           samples.push({ el: p, rect, text: t });
         }

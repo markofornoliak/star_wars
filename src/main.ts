@@ -2,7 +2,7 @@ import "@fontsource/libre-franklin/latin-400.css";
 import "@fontsource/libre-franklin/latin-900.css";
 import "./styles/main.css";
 import { CHARACTERS, FACTIONS } from "./data/characters";
-import { PLANETS } from "./data/planets";
+import { setupWorlds } from "./worlds/controls";
 import { SHIPS } from "./data/ships";
 import { SYSTEMS } from "./data/systems";
 import { TIMELINE } from "./data/timeline";
@@ -53,17 +53,7 @@ motion.addEventListener("change", () => {
     intro.classList.add("static-intro");
   }
 });
-function planet(id: string) {
-  const p = PLANETS.find((entry) => entry.id === id);
-  if (!p) return;
-  document.getElementById("worlds")!.dataset.world = id;
-  mark("[data-planet]", "planet", id);
-  text("planet-class", p.classification);
-  text("planet-name", p.name);
-  text("planet-description", p.description);
-}
-bind("[data-planet]", "planet", planet);
-planet("tatooine");
+setupWorlds(motion);
 function system(id: string) {
   const place = SYSTEMS.find((entry) => entry.id === id);
   if (!place) return;
@@ -85,7 +75,7 @@ function faction(id: string) {
 }
 bind("[data-faction]", "faction", faction);
 faction("rebel");
-const tabs = all("[role=tab]");
+const tabs = all("#factions [role=tab]");
 function tab(index: number, focus = false) {
   tabs.forEach((b, i) => {
     const active = i === index;

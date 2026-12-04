@@ -62,3 +62,24 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 ## Open defects
 
 0
+
+## Worlds redesign
+
+### Cycle 1 · procedural 2D and canon review
+
+- Replaced the flat marker with a separate visual stage and structured all six records.
+- Reviewing 2D compositions before introducing the WebGL renderer.
+
+### Open Worlds defects
+
+- Procedural frames, color measurements and live viewport evidence pending.
+- WebGL, performance and fallback verification pending.
+
+### Cycle 1 findings
+
+- All six fallback scenes read distinctly without labels. The initial lava network was too sparse for the color check, and the sand bands were too evenly spaced.
+- Broadened the lava channels and varied the dune fields. Added relief lighting and projected cloud shadows in the WebGL renderer.
+
+### Cycle 2 · responsive layouts and renderer
+
+- Checking texture and lighting parity, mobile swipe, renderer fallback and frame timing.

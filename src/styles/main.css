@@ -323,56 +323,6 @@ body::after {
 .map-point span {
   background: var(--space);
 }
-.world-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(1.25rem, 5vw, 5rem);
-  align-items: center;
-  margin-block: clamp(1.25rem, 4vw, 3.25rem);
-}
-.world-story h3 {
-  font-size: clamp(2.35rem, 5.4vw, 5.65rem);
-}
-.planet-marker {
-  justify-self: center;
-  width: min(100%, 22rem, 42vh);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--world-color);
-}
-#worlds {
-  --world-color: #c99e6e;
-}
-#worlds[data-world="hoth"] {
-  --world-color: #e6e6e6;
-}
-#worlds[data-world="endor"] {
-  --world-color: #586e4c;
-}
-#worlds[data-world="naboo"] {
-  --world-color: #899779;
-}
-#worlds[data-world="coruscant"] {
-  --world-color: #8c8d8e;
-}
-#worlds[data-world="mustafar"] {
-  --world-color: #a23d31;
-}
-#worlds[data-world="mustafar"] .planet-marker {
-  overflow: hidden;
-}
-#worlds[data-world="mustafar"] .planet-marker::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #171411;
-  clip-path: polygon(0 0, 100% 0, 100% 30%, 64% 57%, 28% 51%, 0 81%);
-}
-.world-choices {
-  border-top: 1px solid var(--rule);
-  padding-top: 0.5rem;
-}
 @media (max-width: 760px) {
   .galaxy-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -382,16 +332,6 @@ body::after {
     max-height: 24rem;
     width: min(100%, 36rem);
     margin-inline: auto;
-  }
-}
-@media (max-width: 620px) {
-  .world-stage {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .planet-marker {
-    grid-row: 1;
-    width: min(48vw, 11rem);
-    justify-self: end;
   }
 }
 .people-tabs {
