@@ -63,3 +63,5 @@
 ### Hardening follow-up
 
 - The long-task outlier recurred in a repeated public trace. Kept the newest People and Factions directories in a bounded cache and reduced selection updates to the previous and current rows. The wipe now reuses a compositor layer.
+
+- Revision `f43475f` passed the destination response checks but still produced long tasks in the full public trace. Removed unconditional scroll and focus layout operations from pointer navigation. Keyboard and history navigation still focus the new scene.

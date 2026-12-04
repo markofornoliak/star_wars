@@ -254,15 +254,15 @@ function render() {
   );
 }
 
-function navigate(hash: string, jump = false) {
+function navigate(hash: string, jump = false, focus = true) {
   const next = parseRoute(hash);
   const sceneChange = route.section !== next.section;
+  if (sceneChange && window.scrollY > 0) window.scrollTo(0, 0);
   route = next;
   if (!sceneChange && selectRecord) selectRecord(route.id);
   else render();
   if (sceneChange) {
-    window.scrollTo(0, 0);
-    scene.focus({ preventScroll: true });
+    if (focus) scene.focus({ preventScroll: true });
     reveal(jump && !travelled);
     if (jump) travelled = true;
   }
@@ -284,7 +284,7 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   if (anchor.hash === location.hash) return;
   history.pushState(null, "", anchor.hash);
-  navigate(anchor.hash, anchor.hasAttribute("data-jump"));
+  navigate(anchor.hash, anchor.hasAttribute("data-jump"), event.detail === 0);
 });
 document
   .querySelector<HTMLAnchorElement>(".skip")!
