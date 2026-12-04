@@ -67,19 +67,25 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 
 ### Cycle 1 · procedural 2D and canon review
 
-- Replaced the flat marker with a separate visual stage and structured all six records.
-- Reviewing 2D compositions before introducing the WebGL renderer.
-
-### Open Worlds defects
-
-- Procedural frames, color measurements and live viewport evidence pending.
-- WebGL, performance and fallback verification pending.
-
-### Cycle 1 findings
-
-- All six fallback scenes read distinctly without labels. The initial lava network was too sparse for the color check, and the sand bands were too evenly spaced.
-- Broadened the lava channels and varied the dune fields. Added relief lighting and projected cloud shadows in the WebGL renderer.
+- Replaced the flat marker with a separate visual stage. Cross-checked the six records and documented their sources in `docs/canon-worlds.md`.
+- Reviewed the six fallback scenes side by side. The first Mustafar frame failed the lava color check, and Tatooine’s dune bands were too regular.
+- Widened the lava channels and varied the dune fields. All six fallback scenes now pass the color checks at the three requested sizes.
 
 ### Cycle 2 · responsive layouts and renderer
 
-- Checking texture and lighting parity, mobile swipe, renderer fallback and frame timing.
+- Public revision `25aa320` passed the Pages build and live review. Its `site-revision` matched the commit. The viewport checks covered 1440 × 900, 768 × 1024 and 390 × 844.
+- Confirmed mobile swipe and the keyboard tab order. Measured 40.2–52.7 fps on desktop and 36.1–60.0 fps in mobile emulation with software WebGL. The desktop result was below the target.
+
+### Cycle 3 · shader and composition review
+
+- Reduced texture reads in the shader. Improved the join between the planetary disk and its atmosphere. Added larger avenues to the Coruscant texture so that the amber grid reads from orbit.
+- Rechecked the mobile frames. Rendering held 57.4–60.0 fps with device pixel ratio 2. Some desktop runs still missed the target.
+
+### Cycle 4 · steady-frame rendering
+
+- Cached the stationary backdrop and limited shader work to the projected disk and its atmosphere between transitions. The desktop preview measured 60.0 fps for every world, with the full-resolution first three frames and adaptive scaling on the heavier scenes.
+- The fitted contact sheets retain distinct palettes and silhouettes. The WebGL view adds moving surface detail, cloud drift and sharper lighting at the terminator.
+
+### Open Worlds defects
+
+0

@@ -152,6 +152,7 @@ export class WorldsView {
     this.gpu.dispose();
     this.gpu = undefined;
     const canvas = this.canvas.cloneNode() as HTMLCanvasElement;
+    canvas.style.backgroundImage = "";
     this.renderer = new CanvasRenderer(canvas);
     this.canvas.replaceWith(canvas);
     this.canvas = canvas;
@@ -167,8 +168,8 @@ export class WorldsView {
     if (!delta) return;
     this.slowerFrames =
       delta > 20 ? this.slowerFrames + 1 : Math.max(0, this.slowerFrames - 1);
-    if (this.slowerFrames >= 6 && this.quality > 0.52) {
-      this.quality = Math.max(0.52, this.quality * 0.8);
+    if (this.slowerFrames >= 6 && this.quality > 0.38) {
+      this.quality = Math.max(0.38, this.quality * 0.8);
       this.slowerFrames = 0;
       this.fpsSamples.length = 0;
       this.gpuWarmup = 8;

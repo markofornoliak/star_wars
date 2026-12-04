@@ -35,14 +35,14 @@ float shine(vec3 n, vec3 sun, float exponent) {
   return pow(max(0.,dot(n,normalize(sun + vec3(0.,0.,1.)))),exponent);
 }
 
-vec3 illuminate(vec2 xy, Orbit orbit, sampler2D ground, sampler2D weather, sampler2D sky) {
+vec4 illuminate(vec2 xy, Orbit orbit, sampler2D ground, sampler2D weather, sampler2D sky, bool drawSky) {
   xy.x -= orbit.shift.x;
   vec2 uv = xy / viewport;
-  if (uv.x < 0. || uv.x > 1.) return space;
-  vec3 stars = texture(sky, uv).rgb;
+  if (uv.x < 0. || uv.x > 1.) return vec4(space,1.);
+  vec3 stars = drawSky ? texture(sky, uv).rgb : space;
   vec2 p = vec2(xy.x - orbit.sphere.x, orbit.sphere.y - xy.y) / orbit.sphere.z;
   float r2 = dot(p,p);
-  if (r2 > 1.2321) return stars;
+  if (r2 > 1.2321) return vec4(stars, drawSky ? 1. : 0.);
   float r = sqrt(r2);
   vec2 edge = p / max(.001,r);
   float litRim = smoothstep(-.25,.83,dot(edge,orbit.sun.xy));
@@ -51,7 +51,7 @@ vec3 illuminate(vec2 xy, Orbit orbit, sampler2D ground, sampler2D weather, sampl
   float limb = .67*litRim + .43*twinRim + .036;
   if (r2 >= 1.) {
     float scattering = exp(-(r-1.)*55.) * orbit.surface.x * limb;
-    return mix(stars,orbit.air,scattering);
+    return drawSky ? vec4(mix(stars,orbit.air,scattering),1.) : vec4(orbit.air,scattering);
   }
   float z = sqrt(1.-r2);
   vec3 n = vec3(p,z);
@@ -60,9 +60,9 @@ vec3 illuminate(vec2 xy, Orbit orbit, sampler2D ground, sampler2D weather, sampl
   vec2 ll = vec2(.5+atan(x,z)/6.283185307+orbit.pose.z,.5-asin(y)/3.141592654);
   vec4 rock = texture(ground,ll);
   vec2 haze = texture(weather, ll+vec2(.012+orbit.pose.w,0.)).rg;
-  float relief = texture(weather,ll+vec2(.0028,0.)).g - texture(weather,ll-vec2(.0028,0.)).g;
-  float ridges = texture(weather,ll+vec2(0.,.0028)).g - texture(weather,ll-vec2(0.,.0028)).g;
-  float incidence = dot(n,orbit.sun) - relief * orbit.sun.x * .27 + ridges * orbit.sun.y * .21;
+  float height = texture(weather,ll).g;
+  vec2 gradient = vec2(dFdx(height), -dFdy(height));
+  float incidence = dot(n,orbit.sun) - clamp(dot(gradient,orbit.sun.xy),-.25,.25)*.37;
   float day = smoothstep(-.13,.14,incidence);
   float diffuse = day * (.178+.80*max(0.,incidence)) + .27*max(0.,dot(n,orbit.twin));
   float darkening = .65 + .35*sqrt(z);
@@ -76,24 +76,26 @@ vec3 illuminate(vec2 xy, Orbit orbit, sampler2D ground, sampler2D weather, sampl
   }
   vec3 shade = orbit.world == 0 ? vec3(1.,.92,.79) : vec3(1.);
   float emission = rock.a*(orbit.world == 5 ? .68+.57*(1.-day) : 1.03*(1.-smoothstep(-.15,.42,incidence)));
-  float cloudShadow = texture(weather,ll+vec2(.019+orbit.pose.w,.017)).r * orbit.surface.y;
+  float cloudShadow = haze.r * orbit.surface.y;
   vec3 color = rock.rgb*(diffuse*(1.0-.18*cloudShadow)*shade+orbit.surface.z*orbit.shadow)*darkening
     +orbit.air*(fresnel+rimGlint)+glint*vec3(.79,.90,1.)+emission*orbit.fire;
   float vapor = haze.r * orbit.surface.y;
   vec3 cloud = orbit.ash*(.16+.80*max(0.,incidence))+fresnel*orbit.air;
   color = mix(color,cloud,vapor*(.68+.32*z));
   float contour = smoothstep(0.,max(fwidth(r),.001),1.-r);
-  return mix(mix(stars,orbit.air,orbit.surface.x*limb),color,contour);
+  vec4 lit = vec4(color,1.);
+  vec4 rim = drawSky ? vec4(mix(stars,orbit.air,orbit.surface.x*limb),1.) : vec4(orbit.air,orbit.surface.x*limb);
+  return mix(rim,lit,contour);
 }
 
 void main() {
   vec2 xy = vec2(gl_FragCoord.x,pixelSize.y-gl_FragCoord.y)*viewport/pixelSize;
-  vec3 color = illuminate(xy,incoming,incomingMap,incomingAir,incomingSky);
+  vec4 color = illuminate(xy,incoming,incomingMap,incomingAir,incomingSky,transition);
   if (transition) {
-    vec3 last = illuminate(xy,outgoing,outgoingMap,outgoingAir,outgoingSky);
-    color = mix(mix(space,last,outgoing.shift.y),color,incoming.shift.y);
+    vec3 last = illuminate(xy,outgoing,outgoingMap,outgoingAir,outgoingSky,true).rgb;
+    color = vec4(mix(mix(space,last,outgoing.shift.y),color.rgb,incoming.shift.y),1.);
   }
-  fragmentColor = vec4(color,1.);
+  fragmentColor = color;
 }`;
 
 interface GpuScene {
@@ -140,9 +142,13 @@ export class GpuRenderer {
   private viewport: WebGLUniformLocation | null;
   private pixelSize: WebGLUniformLocation | null;
   private transition: WebGLUniformLocation | null;
+  private backdrop?: Scene;
+  private cssWidth = 1;
+  private cssHeight = 1;
   constructor(private canvas: HTMLCanvasElement) {
     const gl = canvas.getContext("webgl2", {
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: false,
       antialias: false,
       depth: false,
       stencil: false,
@@ -190,6 +196,8 @@ export class GpuRenderer {
   resize(width: number, height: number, ratio: number) {
     this.canvas.width = Math.max(1, Math.round(width * ratio));
     this.canvas.height = Math.max(1, Math.round(height * ratio));
+    this.cssWidth = width;
+    this.cssHeight = height;
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     this.gl.uniform2f(this.viewport, width, height);
     this.gl.uniform2f(this.pixelSize, this.canvas.width, this.canvas.height);
@@ -223,7 +231,7 @@ export class GpuRenderer {
         gl.texParameteri(
           gl.TEXTURE_2D,
           gl.TEXTURE_MIN_FILTER,
-          gl.LINEAR_MIPMAP_LINEAR,
+          gl.LINEAR_MIPMAP_NEAREST,
         );
         gl.texImage2D(
           gl.TEXTURE_2D,
@@ -273,10 +281,38 @@ export class GpuRenderer {
   }
 
   draw(shots: readonly Shot[], time: number) {
-    this.drawShot(this.incoming, shots[shots.length - 1], time);
-    this.gl.uniform1i(this.transition, Number(shots.length === 2));
-    if (shots.length === 2) this.drawShot(this.outgoing, shots[0], time);
-    this.gl.drawArrays(this.gl.TRIANGLES, 0, 3);
+    const gl = this.gl;
+    const shot = shots[shots.length - 1];
+    this.drawShot(this.incoming, shot, time);
+    const moving = shots.length === 2;
+    gl.uniform1i(this.transition, Number(moving));
+    gl.disable(gl.SCISSOR_TEST);
+    if (moving) {
+      this.drawShot(this.outgoing, shots[0], time);
+    } else {
+      if (this.backdrop !== shot.scene) {
+        this.canvas.style.backgroundImage = `url("${shot.scene.sky.toDataURL()}")`;
+        this.backdrop = shot.scene;
+      }
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      const [x, y, r] = shot.scene.sphere;
+      const rx = this.canvas.width / this.cssWidth;
+      const ry = this.canvas.height / this.cssHeight;
+      const radius = r * 1.112;
+      const left = Math.max(0, Math.floor((x - radius) * rx));
+      const right = Math.min(this.canvas.width, Math.ceil((x + radius) * rx));
+      const bottom = Math.max(
+        0,
+        Math.floor((this.cssHeight - y - radius) * ry),
+      );
+      const top = Math.min(
+        this.canvas.height,
+        Math.ceil((this.cssHeight - y + radius) * ry),
+      );
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(left, bottom, right - left, top - bottom);
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
   dispose() {
