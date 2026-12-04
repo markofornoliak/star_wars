@@ -2,6 +2,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { collectLiveTiming } from "./live-timing";
 
+test.use({ trace: "off" });
+
 const sizes = [
   { width: 1440, height: 900, columns: 4, thumbnail: 440 },
   { width: 768, height: 1024, columns: 4, thumbnail: 360 },
