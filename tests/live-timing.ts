@@ -17,11 +17,12 @@ export async function collectLiveTiming(browser: Browser, baseURL: string, outpu
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   try {
     await context.addInitScript(() => {
-      const current = window as MeasuredWindow;
+      const current = window as unknown as MeasuredWindow;
       current.samples = [];
       current.timing = [];
       const observer = new PerformanceObserver((list) => current.timing.push(...list.getEntries()));
-      observer.observe({ type: "event", durationThreshold: 16 });
+      const eventOptions = { type: "event", durationThreshold: 16 };
+      observer.observe(eventOptions);
       observer.observe({ type: "longtask" });
       current.arm = (name, type, target, field) => {
         const read = () => field === ".record-list" ?
@@ -55,15 +56,15 @@ export async function collectLiveTiming(browser: Browser, baseURL: string, outpu
     for (const section of ["Galaxy", "People", "Factions", "People"]) await visit(section);
     await context.tracing.start({ screenshots: false, snapshots: false });
     await page.evaluate(() => {
-      const w = window as MeasuredWindow;
+      const w = window as unknown as MeasuredWindow;
       w.samples.length = 0;
       w.timing.length = 0;
     });
     const arm = (name: string, type: string, target: string, field: string) =>
-      page.evaluate(([n, t, s, f]) => (window as MeasuredWindow).arm(n, t, s, f), [name, type, target, field]);
+      page.evaluate(([n, t, s, f]) => (window as unknown as MeasuredWindow).arm(n, t, s, f), [name, type, target, field]);
     let count = 0;
     const sampled = () =>
-      page.waitForFunction((n) => (window as MeasuredWindow).samples.length >= n, ++count);
+      page.waitForFunction((n) => (window as unknown as MeasuredWindow).samples.length >= n, ++count);
     for (let cycle = 0; cycle < 12; cycle++) {
       for (const [section, name] of [
         ["Galaxy", "Navigation"], ["People", "Navigation"],
@@ -97,10 +98,10 @@ export async function collectLiveTiming(browser: Browser, baseURL: string, outpu
       await visit("People");
     }
     const result = await page.evaluate(() => {
-      const { samples, timing } = window as MeasuredWindow;
+      const { samples, timing } = window as unknown as MeasuredWindow;
       const interaction = new Map<number, number>();
       for (const item of timing) {
-        const entry = item as PerformanceEventTiming;
+        const entry = item as PerformanceEventTiming & { interactionId?: number };
         if (!entry.interactionId) continue;
         interaction.set(entry.interactionId, Math.max(entry.duration, interaction.get(entry.interactionId) ?? 0));
       }
