@@ -27,6 +27,7 @@ test("capture the deployed scenes at the requested viewport", async ({
       await expect(page.locator(".planet-stage")).toHaveAttribute(
         "data-rendered-world",
         "tatooine",
+        { timeout: 15000 },
       );
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({

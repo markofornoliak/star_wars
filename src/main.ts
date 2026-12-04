@@ -146,11 +146,17 @@ function render() {
     return;
   }
 
-  const header = element("header", "scene-title");
+  const header = element("header", "scene-title scene-title-" + section);
   const sub = element("p", "eyebrow", eras[eraIndex].name);
   header.append(sub, element("h1", "", labels[section]));
   const body = element("div", "scene-body");
   docket.replaceChildren(header, body);
+  if (section === "galaxy") {
+    void import("./archive/map").then(({ mountMap }) => {
+      if (serial === request) mountMap(body, eras[eraIndex].id, active.id);
+    });
+    return;
+  }
   void import("./archive/legacy").then(({ legacyRecords }) => {
     if (serial !== request) return;
     const records = legacyRecords(section);

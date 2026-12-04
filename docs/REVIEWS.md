@@ -67,3 +67,20 @@ The first contact sheets, captured at all three target sizes, show a clear openi
 | Footer              | Canon source appears detached from the record it backs              | Footer arrives too early on short lists                      | It occupies multiple lines and has little editorial structure                  |
 
 The home frame makes the idea legible through Yavin and the era rail. The temporary chapter interiors still need content and specific art direction to share that identity.
+
+## Phase 2 · Galaxy
+
+| Location          | Desktop                                                                  | Tablet                                                                | Phone                                                                                |
+| ----------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Scene header      | Tall headline pushed the entire southern rim below the fold. Reduced it. | Header consumed room needed by the chart.                             | A landscape-size heading left little room for map and controls.                      |
+| Selected result   | Yavin's detailed prose made the route key start too low.                 | The chosen system arrived after a tall chart.                         | The first frame lacked a visible system selection control. Moved it above the chart. |
+| Points            | Only landmark dots carried labels.                                       | Outer systems were small relative to the frame.                       | Dots were too close to serve as the only touch targets.                              |
+| Grid              | The lower rows were cut off in the first capture.                        | Grid cells required leaning in at normal scale.                       | The tiny letters are useful chiefly at higher zoom.                                  |
+| Region boundaries | Core contours could be mistaken for precise political borders.           | Colonies and Core labels could be read as belonging to the same ring. | The Unknown Regions title was too small. Increased region label size on phone.       |
+| Route strokes     | Five trade routes share a line weight.                                   | Parallel lanes through the Core are difficult to follow.              | The view has no comfortable room for route naming on the chart.                      |
+| Key               | Located outside the map, so connecting it to a line takes effort.        | Arrives after the selected dossier summary.                           | Keeps the screen readable at the cost of another scroll to the key.                  |
+| Era rail          | Selected position works, but dates are concentrated at one end.          | Rail has room for more date guidance.                                 | Title and rail still take separate rows.                                             |
+| Footer            | Disclaimer and source are separated by the full width.                   | Does not lead back into the chronology.                               | Wraps without a stronger alignment cue.                                              |
+| Dossier link      | More prominent than the position selector before the second pass.        | No direct clue that the destination will carry a portrait.            | It follows the chart and summary rather than offering an immediate jump.             |
+
+The filter and Yavin coordinates now visibly implement the site's chronological premise. Exact orbit positions and ship routes across individual grid cells are beyond this schematic.

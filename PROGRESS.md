@@ -109,3 +109,9 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 - Preserved the six existing Worlds render profiles, scoped their worker and scene to the Worlds route, and dispose the WebGL context when it leaves the viewport.
 - Twelve Chromium checks passed against the local production build across the three viewports. Browser rules cover opening history, route restoration, reduced motion, overflow and local requests.
 - Open work remains the canonical map paths, section-specific compositions and complete chronology-backed records. The Phase 1 art review records interim weaknesses.
+
+### Phase 2 · Galaxy and era filtering
+
+- Phase 1 deployed at `e96d9c9`. Its GitHub Pages workflow succeeded and the public revision matched the commit.
+- Added 57 canonical world records to the data module used by the chart. The rail changes the rendered era and plotted systems. The selector provides a native alternative to the SVG points.
+- The live chart awaits the richer orbit view and resolved related records in the following phases.

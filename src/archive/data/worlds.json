@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "tatooine",
+    "name": "Tatooine",
+    "role": "Desert",
+    "eras": ["fall", "empire", "rebellion", "new"],
+    "description": "Twin suns heat a world of canyons, moisture farms and settlements carved into the sand. Luke Skywalker left Mos Eisley with an old Jedi and two droids the Empire wanted back.",
+    "links": [
+      ["people", "luke", "Connected record"],
+      ["people", "anakin", "Connected record"],
+      ["fleet", "falcon", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tatooine",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": [
+      "ep1",
+      "ep2",
+      "ep3",
+      "ep4",
+      "ep6",
+      "kenobi",
+      "mandalorian-1",
+      "boba-fett"
+    ],
+    "region": "Outer Rim Territories",
+    "sector": "Arkanis",
+    "grid": "R-16"
+  },
+  {
+    "id": "hoth",
+    "name": "Hoth",
+    "role": "Ice",
+    "eras": ["rebellion"],
+    "description": "The Rebel Alliance dug Echo Base into the ice of Hoth. An Imperial probe located the base, forcing the Rebels to evacuate while the shield still stood.",
+    "links": [
+      ["factions", "rebel", "Connected record"],
+      ["fleet", "at-at", "Connected record"],
+      ["people", "veers", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/hoth",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ice",
+    "appearances": ["ep5", "battle-hoth"],
+    "region": "Outer Rim Territories",
+    "sector": "Javin (Anoat)",
+    "grid": "K-18"
+  },
+  {
+    "id": "endor",
+    "name": "Forest Moon of Endor",
+    "role": "Forest",
+    "eras": ["rebellion"],
+    "description": "The second Death Star orbited the system while an Imperial shield generator stood among the trees. Ewoks from Bright Tree Village helped Han Solo's team reach the bunker.",
+    "links": [
+      ["people", "wicket", "Connected record"],
+      ["people", "leia", "Connected record"],
+      ["factions", "ewoks", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/endor",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["ep6", "battle-endor"],
+    "region": "Outer Rim Territories",
+    "sector": "Zuma (Moddell)",
+    "grid": "H-16"
+  },
+  {
+    "id": "naboo",
+    "name": "Naboo",
+    "role": "Temperate",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Theed and the submerged city of Otoh Gunga housed societies that had long kept their distance. The Trade Federation invasion gave Queen Amidala and Boss Nass a common enemy.",
+    "links": [
+      ["people", "padme", "Connected record"],
+      ["factions", "gungans", "Connected record"],
+      ["fleet", "naboo-fighter", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/naboo",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "temperate",
+    "appearances": ["ep1", "ep2", "ep3", "battle-naboo"],
+    "region": "Mid Rim",
+    "sector": "Chommell",
+    "grid": "O-17"
+  },
+  {
+    "id": "coruscant",
+    "name": "Coruscant",
+    "role": "City",
+    "eras": ["high", "fall", "empire", "rebellion", "new"],
+    "description": "The Senate and Jedi Temple occupied the same city-covered world. After Palpatine proclaimed the Empire, the institutions below his apartments still functioned but answered to a different authority.",
+    "links": [
+      ["factions", "republic", "Connected record"],
+      ["people", "palpatine", "Connected record"],
+      ["factions", "jedi", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/coruscant",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "city",
+    "appearances": ["ep1", "ep2", "ep3", "andor-1", "mandalorian-3"],
+    "region": "Core Worlds",
+    "sector": "Corusca (Coruscant)",
+    "grid": "L-9"
+  },
+  {
+    "id": "mustafar",
+    "name": "Mustafar",
+    "role": "Volcanic",
+    "eras": ["fall", "empire", "first"],
+    "description": "Anakin Skywalker and Obi-Wan Kenobi fought above its lava on the day the Republic became an Empire. Vader later built a fortress on the world where he had nearly died.",
+    "links": [
+      ["people", "vader", "Connected record"],
+      ["people", "obi-wan", "Connected record"],
+      ["factions", "sith", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mustafar",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "volcanic",
+    "appearances": ["ep3", "rogue-one", "ep9"],
+    "region": "Outer Rim Territories",
+    "sector": "Atravis",
+    "grid": "L-19"
+  },
+  {
+    "id": "alderaan",
+    "name": "Alderaan",
+    "role": "Temperate",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Alderaan hid a Rebel connection behind its place in the Imperial Senate. Tarkin chose the planet as the first target for a full-power Death Star strike.",
+    "links": [
+      ["people", "bail", "Connected record"],
+      ["people", "leia", "Connected record"],
+      ["fleet", "death-star", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/alderaan",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "temperate",
+    "appearances": ["ep3", "kenobi", "ep4"],
+    "region": "Core Worlds",
+    "sector": "Alderaan",
+    "grid": "M-10"
+  },
+  {
+    "id": "yavin",
+    "name": "Yavin 4",
+    "role": "Forest",
+    "eras": ["empire", "rebellion"],
+    "description": "The Rebel Alliance moved pilots and supplies into the old temples on Yavin 4. The moon was still at risk when Luke Skywalker flew the Death Star trench.",
+    "links": [
+      ["factions", "rebel", "Connected record"],
+      ["people", "luke", "Connected record"],
+      ["fleet", "x-wing", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/yavin-4",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["andor-2", "rogue-one", "ep4", "battle-yavin"],
+    "region": "Outer Rim Territories",
+    "sector": "Gordian Reach",
+    "grid": "P-6"
+  },
+  {
+    "id": "bespin",
+    "name": "Bespin",
+    "role": "Gas",
+    "eras": ["rebellion"],
+    "description": "Cloud City floats in a habitable layer of Bespin's atmosphere and draws tibanna gas from below. Lando Calrissian's administration became a trap when Vader came looking for the Falcon.",
+    "links": [
+      ["people", "lando", "Connected record"],
+      ["people", "han", "Connected record"],
+      ["people", "vader", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/bespin",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "gas",
+    "appearances": ["ep5"],
+    "region": "Outer Rim Territories",
+    "sector": "Javin (Anoat)",
+    "grid": "K-18"
+  },
+  {
+    "id": "dagobah",
+    "name": "Dagobah",
+    "role": "Swamp",
+    "eras": ["fall", "rebellion"],
+    "description": "The swamps hid Yoda after the Republic fell. Luke trained among the roots and water, and found a cave that showed him a face he recognized.",
+    "links": [
+      ["people", "yoda", "Connected record"],
+      ["people", "luke", "Connected record"],
+      ["factions", "jedi", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/dagobah",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "swamp",
+    "appearances": ["ep3", "ep5", "ep6"],
+    "region": "Outer Rim Territories",
+    "sector": "Sluis",
+    "grid": "M-19"
+  },
+  {
+    "id": "kamino",
+    "name": "Kamino",
+    "role": "Ocean",
+    "eras": ["fall", "empire"],
+    "description": "The laboratories of Tipoca City raised soldiers from Jango Fett's genetic template. The Empire chose to end the programme and its fleet bombarded the city.",
+    "links": [
+      ["people", "jango", "Connected record"],
+      ["factions", "clone-army", "Connected record"],
+      ["people", "omega", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kamino",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ocean",
+    "appearances": ["ep2", "clone-wars-1", "bad-batch-1"],
+    "region": "Beyond the Outer Rim",
+    "sector": null,
+    "grid": null,
+    "note": "A sector and main-galaxy grid position have not been established here."
+  },
+  {
+    "id": "geonosis",
+    "name": "Geonosis",
+    "role": "Desert",
+    "eras": ["fall", "empire"],
+    "description": "The Separatist leadership gathered near the planet's droid factories. A rescue attempt at the arena became a battle between clone troops and a mobilized droid army.",
+    "links": [
+      ["factions", "separatists", "Connected record"],
+      ["people", "dooku", "Connected record"],
+      ["people", "poggle", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/geonosis",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": ["ep2", "clone-wars-2", "rebels-3", "battle-geonosis"],
+    "region": "Outer Rim Territories",
+    "sector": "Arkanis",
+    "grid": "R-16"
+  },
+  {
+    "id": "kashyyyk",
+    "name": "Kashyyyk",
+    "role": "Forest",
+    "eras": ["fall", "empire"],
+    "description": "Wookiee settlements extend through a forest of enormous trees. Yoda fought alongside the Wookiees there, and Chewbacca helped him escape when his clones turned.",
+    "links": [
+      ["people", "chewbacca", "Connected record"],
+      ["factions", "wookiees", "Connected record"],
+      ["people", "yoda", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kashyyyk",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["ep3", "bad-batch-2"],
+    "region": "Mid Rim",
+    "sector": "Mytaranor",
+    "grid": "P-9"
+  },
+  {
+    "id": "utapau",
+    "name": "Utapau",
+    "role": "Temperate",
+    "eras": ["fall"],
+    "description": "Settlements line the walls of deep sinkholes. Obi-Wan Kenobi tracked General Grievous to one of them before the clones commanded by Cody turned their guns on him.",
+    "links": [
+      ["people", "grievous", "Connected record"],
+      ["people", "cody", "Connected record"],
+      ["people", "obi-wan", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/utapau",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "temperate",
+    "appearances": ["ep3"],
+    "region": "Outer Rim Territories",
+    "sector": "Tarabba",
+    "grid": "N-19"
+  },
+  {
+    "id": "polis-massa",
+    "name": "Polis Massa",
+    "role": "Rock",
+    "eras": ["fall"],
+    "description": "A medical installation in the asteroid field provided shelter in the last hours of the Republic. Padmé Amidala gave birth there, and the twins left with different guardians.",
+    "links": [
+      ["people", "padme", "Connected record"],
+      ["people", "leia", "Connected record"],
+      ["people", "luke", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/polis-massa",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "rock",
+    "appearances": ["ep3"],
+    "region": "Outer Rim Territories",
+    "sector": "Subterrel",
+    "grid": "K-20"
+  },
+  {
+    "id": "ryloth",
+    "name": "Ryloth",
+    "role": "Desert",
+    "eras": ["fall", "empire"],
+    "description": "Occupation changed hands while Twi'lek resistance persisted. Cham Syndulla fought Separatist forces alongside Republic troops and later took up arms against the Empire.",
+    "links": [
+      ["people", "hera", "Connected record"],
+      ["people", "cham", "Connected record"],
+      ["factions", "republic", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ryloth",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": ["clone-wars-1", "bad-batch-1", "rebels-3"],
+    "region": "Outer Rim Territories",
+    "sector": "Gaulus (Ryloth)",
+    "grid": "R-17"
+  },
+  {
+    "id": "mandalore",
+    "name": "Mandalore",
+    "role": "Rock",
+    "eras": ["fall", "empire", "new"],
+    "description": "Some Mandalorian cities stood under domes before the Imperial purge wrecked much of the surface. Bo-Katan Kryze led an expedition back to the planet after the Empire fell.",
+    "links": [
+      ["people", "bo-katan", "Connected record"],
+      ["factions", "clans", "Connected record"],
+      ["people", "din", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mandalore",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "rock",
+    "appearances": [
+      "clone-wars-2",
+      "clone-wars-7",
+      "rebels-4",
+      "mandalorian-3",
+      "siege-mandalore"
+    ],
+    "region": "Outer Rim Territories",
+    "sector": "Mandalore",
+    "grid": "O-7"
+  },
+  {
+    "id": "dathomir",
+    "name": "Dathomir",
+    "role": "Forest",
+    "eras": ["fall", "empire", "new"],
+    "description": "The Nightsisters used the planet as a home and a source of power. General Grievous assaulted their stronghold during the Clone Wars, and Morgan Elsbeth later sought to bring its exiles back.",
+    "links": [
+      ["factions", "nightsisters", "Connected record"],
+      ["people", "ventress", "Connected record"],
+      ["people", "morgan", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/dathomir",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["clone-wars-3", "clone-wars-4", "ahsoka-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Quelii",
+    "grid": "O-6"
+  },
+  {
+    "id": "mortis",
+    "name": "Mortis",
+    "role": "Rock",
+    "eras": ["fall"],
+    "description": "Anakin, Obi-Wan and Ahsoka entered a realm with its own violent weather and changing seasons. Its three inhabitants treated the balance of the Force as a family responsibility.",
+    "links": [
+      ["people", "anakin", "Connected record"],
+      ["people", "ahsoka", "Connected record"],
+      ["people", "obi-wan", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mortis",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "rock",
+    "appearances": ["clone-wars-3"],
+    "region": "Uncharted realm",
+    "sector": null,
+    "grid": null,
+    "note": "A sector and main-galaxy grid position have not been established here."
+  },
+  {
+    "id": "ilum",
+    "name": "Ilum",
+    "role": "Ice",
+    "eras": ["high", "fall", "empire", "first"],
+    "description": "Young Jedi went to Ilum to find crystals for their lightsabers. Successive Imperial and First Order projects turned the world into the weapon based at Starkiller.",
+    "links": [
+      ["factions", "jedi", "Connected record"],
+      ["factions", "first-order", "Connected record"],
+      ["people", "rey", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ilum",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ice",
+    "appearances": ["clone-wars-5", "ep7"],
+    "region": "Unknown Regions",
+    "sector": null,
+    "grid": "G-7",
+    "note": "The published appendix supplies no sector."
+  },
+  {
+    "id": "jedha",
+    "name": "Jedha",
+    "role": "Desert",
+    "eras": ["high", "empire", "rebellion"],
+    "description": "Pilgrims came to the moon long before Imperial forces seized shipments of kyber. Tarkin's test of the Death Star destroyed the Holy City, and Saw Gerrera died there.",
+    "links": [
+      ["people", "saw", "Connected record"],
+      ["people", "jyn", "Connected record"],
+      ["fleet", "death-star", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jedha",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": ["rogue-one"],
+    "region": "Mid Rim",
+    "sector": "(Terrabe)",
+    "grid": "H-10"
+  },
+  {
+    "id": "scarif",
+    "name": "Scarif",
+    "role": "Ocean",
+    "eras": ["rebellion"],
+    "description": "The Empire kept high-value technical records in a tower above its coastal facilities. Rogue One breached the vault while an Alliance fleet contested the shield gate.",
+    "links": [
+      ["people", "jyn", "Connected record"],
+      ["people", "cassian", "Connected record"],
+      ["people", "krennic", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/scarif",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ocean",
+    "appearances": ["rogue-one", "battle-scarif"],
+    "region": "Outer Rim Territories",
+    "sector": "Abrion",
+    "grid": "S-15"
+  },
+  {
+    "id": "eadu",
+    "name": "Eadu",
+    "role": "Rock",
+    "eras": ["empire", "rebellion"],
+    "description": "An Imperial research installation occupied cliffs darkened by almost constant weather. Galen Erso met his daughter there shortly before a Rebel airstrike killed him.",
+    "links": [
+      ["people", "galen", "Connected record"],
+      ["people", "jyn", "Connected record"],
+      ["people", "krennic", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/eadu",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "rock",
+    "appearances": ["rogue-one"],
+    "region": "Outer Rim Territories",
+    "sector": "Bheriz",
+    "grid": "U-10"
+  },
+  {
+    "id": "lahmu",
+    "name": "Lah’mu",
+    "role": "Temperate",
+    "eras": ["empire"],
+    "description": "The Erso family tried to disappear among the dark coastal fields. Krennic arrived at their farm and took Galen back into the Death Star programme.",
+    "links": [
+      ["people", "galen", "Connected record"],
+      ["people", "jyn", "Connected record"],
+      ["people", "krennic", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/lah-mu",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "temperate",
+    "appearances": ["rogue-one"],
+    "region": "Outer Rim Territories",
+    "sector": "Raioballo",
+    "grid": "L-3"
+  },
+  {
+    "id": "corellia",
+    "name": "Corellia",
+    "role": "City",
+    "eras": ["empire", "rebellion"],
+    "description": "Han Solo and Qi'ra grew up among the traffic and industry of Corellia's shipyards. Han escaped the planet through an Imperial recruitment line.",
+    "links": [
+      ["people", "han", "Connected record"],
+      ["people", "qira", "Connected record"],
+      ["fleet", "falcon", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/corellia",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "city",
+    "appearances": ["solo"],
+    "region": "Core Worlds",
+    "sector": "Corellian",
+    "grid": "M-11"
+  },
+  {
+    "id": "kessel",
+    "name": "Kessel",
+    "role": "Rock",
+    "eras": ["empire", "rebellion"],
+    "description": "The Pyke Syndicate ran mines on a world protected from most traffic by dangerous space. Han's crew stole coaxium there as the miners revolted.",
+    "links": [
+      ["factions", "pykes", "Connected record"],
+      ["people", "han", "Connected record"],
+      ["people", "l3", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kessel",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "rock",
+    "appearances": ["solo", "rebels-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Kessel",
+    "grid": "T-10"
+  },
+  {
+    "id": "vandor",
+    "name": "Vandor",
+    "role": "Ice",
+    "eras": ["empire"],
+    "description": "The mountains carry rail lines used to transport Imperial supplies. Beckett's gang attempted to lift a shipment of coaxium from a moving train.",
+    "links": [
+      ["people", "beckett", "Connected record"],
+      ["people", "han", "Connected record"],
+      ["people", "val", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/vandor",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ice",
+    "appearances": ["solo"],
+    "region": "Mid Rim",
+    "sector": "Sloo",
+    "grid": "P-14"
+  },
+  {
+    "id": "savareen",
+    "name": "Savareen",
+    "role": "Desert",
+    "eras": ["empire"],
+    "description": "Refinery workers on Savareen could stabilize the unrefined coaxium lifted from Kessel. Enfys Nest met Han's crew there and told them what Crimson Dawn had done to the people she represented.",
+    "links": [
+      ["people", "enfys", "Connected record"],
+      ["people", "han", "Connected record"],
+      ["factions", "crimson-dawn", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/savareen",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": ["solo"],
+    "region": "Outer Rim Territories",
+    "sector": "Savareen",
+    "grid": "Q-16"
+  },
+  {
+    "id": "lothal",
+    "name": "Lothal",
+    "role": "Temperate",
+    "eras": ["empire", "rebellion"],
+    "description": "The Empire built industrial installations among Lothal's plains. The Ghost crew helped local resistance cells drive it off, while Ezra Bridger took Thrawn out of the system.",
+    "links": [
+      ["people", "ezra", "Connected record"],
+      ["people", "thrawn", "Connected record"],
+      ["fleet", "ghost", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/lothal",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "temperate",
+    "appearances": ["rebels-1", "rebels-4", "ahsoka-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Lothal",
+    "grid": "U-7"
+  },
+  {
+    "id": "atollon",
+    "name": "Atollon",
+    "role": "Desert",
+    "eras": ["empire"],
+    "description": "Rebel crews established Chopper Base among Atollon's rocky spires. Thrawn located the base while its inhabitants learned what lived beneath the surface.",
+    "links": [
+      ["people", "kanan", "Connected record"],
+      ["people", "hera", "Connected record"],
+      ["people", "thrawn", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/atollon",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": ["rebels-2", "rebels-3", "battle-atollon"],
+    "region": "Outer Rim Territories",
+    "sector": "Lothal",
+    "grid": "T-7"
+  },
+  {
+    "id": "malachor",
+    "name": "Malachor",
+    "role": "Rock",
+    "eras": ["old", "empire"],
+    "description": "Battlefield remains surround an old Sith temple on Malachor. Ezra met Maul in the ruins, and Ahsoka faced Vader deeper inside.",
+    "links": [
+      ["people", "ezra", "Connected record"],
+      ["people", "maul", "Connected record"],
+      ["people", "ahsoka", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/malachor",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "rock",
+    "appearances": ["rebels-2"],
+    "region": "Outer Rim Territories",
+    "sector": "Chorlian",
+    "grid": "S-4"
+  },
+  {
+    "id": "ferrix",
+    "name": "Ferrix",
+    "role": "City",
+    "eras": ["empire"],
+    "description": "Ferrix earned a living by salvaging machinery. Its residents carried Maarva Andor's ashes to her funeral and used the gathering to confront Imperial troops.",
+    "links": [
+      ["people", "maarva", "Connected record"],
+      ["people", "cassian", "Connected record"],
+      ["people", "bix", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ferrix",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "city",
+    "appearances": ["andor-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Xappyh (Morlana)",
+    "grid": "Q-3"
+  },
+  {
+    "id": "aldhani",
+    "name": "Aldhani",
+    "role": "Temperate",
+    "eras": ["empire"],
+    "description": "The Empire kept sector payroll in a fortress built into an Aldhani dam. The robbery depended on a celestial display that drew the guards' attention toward the sky.",
+    "links": [
+      ["people", "cassian", "Connected record"],
+      ["people", "vel", "Connected record"],
+      ["factions", "empire", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/aldhani",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "temperate",
+    "appearances": ["andor-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Cademimu",
+    "grid": "M-6"
+  },
+  {
+    "id": "narkina",
+    "name": "Narkina 5",
+    "role": "Ocean",
+    "eras": ["empire"],
+    "description": "An Imperial prison complex stood in the water. Cassian and Kino Loy led an uprising after discovering the authorities would recycle prisoners between floors instead of releasing them.",
+    "links": [
+      ["people", "kino", "Connected record"],
+      ["people", "cassian", "Connected record"],
+      ["factions", "empire", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/narkina-5",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ocean",
+    "appearances": ["andor-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Abrion",
+    "grid": "S-15"
+  },
+  {
+    "id": "kenari",
+    "name": "Kenari",
+    "role": "Forest",
+    "eras": ["empire"],
+    "description": "A crash brought Maarva and Clem Andor to a world where a group of children was surviving in the forest. The boy they took from the wreck eventually called himself Cassian.",
+    "links": [
+      ["people", "cassian", "Connected record"],
+      ["people", "maarva", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kenari",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["andor-1"],
+    "region": "Mid Rim",
+    "sector": "Perkell",
+    "grid": "Q-7"
+  },
+  {
+    "id": "niamos",
+    "name": "Niamos",
+    "role": "Ocean",
+    "eras": ["empire"],
+    "description": "Niamos offered Cassian Andor a coastal hiding place after Aldhani. A street encounter with Imperial security ended in a prison sentence under his assumed name.",
+    "links": [
+      ["people", "cassian", "Connected record"],
+      ["factions", "empire", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/niamos",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ocean",
+    "appearances": ["andor-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Vorzyd",
+    "grid": "R-6"
+  },
+  {
+    "id": "nevarro",
+    "name": "Nevarro",
+    "role": "Volcanic",
+    "eras": ["new"],
+    "description": "A bounty hunters' guild operated from a settlement among basalt and lava. Greef Karga later administered an independent port that still had to defend itself from raiders.",
+    "links": [
+      ["people", "greef", "Connected record"],
+      ["people", "din", "Connected record"],
+      ["factions", "guild", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/nevarro",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "volcanic",
+    "appearances": ["mandalorian-1", "mandalorian-2", "mandalorian-3"],
+    "region": "Outer Rim Territories",
+    "sector": "Dalicron",
+    "grid": "K-20"
+  },
+  {
+    "id": "sorgan",
+    "name": "Sorgan",
+    "role": "Forest",
+    "eras": ["new"],
+    "description": "A remote village harvested krill from open ponds. Din Djarin and Cara Dune helped the farmers defend the village from raiders operating a salvaged Imperial walker.",
+    "links": [
+      ["people", "din", "Connected record"],
+      ["people", "cara", "Connected record"],
+      ["fleet", "at-st", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/sorgan",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["mandalorian-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Karthakk",
+    "grid": "Q-17"
+  },
+  {
+    "id": "trask",
+    "name": "Trask",
+    "role": "Ocean",
+    "eras": ["new"],
+    "description": "Trask's fishing port received a passenger carrying her eggs. Din Djarin met Bo-Katan and two other Mandalorians there before helping them seize an Imperial transport.",
+    "links": [
+      ["people", "din", "Connected record"],
+      ["people", "bo-katan", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/trask",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ocean",
+    "appearances": ["mandalorian-2"],
+    "region": "Outer Rim Territories",
+    "sector": null,
+    "grid": null,
+    "note": "A sector and main-galaxy grid position have not been established here."
+  },
+  {
+    "id": "tython",
+    "name": "Tython",
+    "role": "Temperate",
+    "eras": ["old", "new"],
+    "description": "An ancient seeing stone stood on a hilltop. Grogu reached through the Force from its summit while a small party below fought off Imperial troops.",
+    "links": [
+      ["people", "grogu", "Connected record"],
+      ["people", "boba", "Connected record"],
+      ["people", "din", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tython",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "temperate",
+    "appearances": ["mandalorian-2"],
+    "region": "Deep Core",
+    "sector": null,
+    "grid": "K-10",
+    "note": "The published appendix supplies no sector."
+  },
+  {
+    "id": "peridea",
+    "name": "Peridea",
+    "role": "Rock",
+    "eras": ["new"],
+    "description": "Peridea lies in another galaxy and is associated with Dathomiri migration. Thrawn waited near the Great Mothers' stronghold until Morgan Elsbeth brought him the means to leave.",
+    "links": [
+      ["people", "thrawn", "Connected record"],
+      ["people", "morgan", "Connected record"],
+      ["people", "ezra", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/peridea",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "rock",
+    "appearances": ["ahsoka-1"],
+    "region": "Extragalactic",
+    "sector": null,
+    "grid": null,
+    "note": "A sector and main-galaxy grid position have not been established here."
+  },
+  {
+    "id": "seatos",
+    "name": "Seatos",
+    "role": "Forest",
+    "eras": ["new"],
+    "description": "Morgan used an ancient installation to read a route to Peridea. Ahsoka later followed the route by entering the mouth of a migrating purrgil.",
+    "links": [
+      ["people", "ahsoka", "Connected record"],
+      ["people", "morgan", "Connected record"],
+      ["people", "baylan", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/seatos",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["ahsoka-1"],
+    "region": "Outer Rim Territories",
+    "sector": "Sluis",
+    "grid": "M-19"
+  },
+  {
+    "id": "jakku",
+    "name": "Jakku",
+    "role": "Desert",
+    "eras": ["rebellion", "first"],
+    "description": "Debris from the Empire's defeat lay scattered across the desert. Rey survived by pulling parts from the wrecks until BB-8 brought the First Order to her doorstep.",
+    "links": [
+      ["people", "rey", "Connected record"],
+      ["people", "finn", "Connected record"],
+      ["fleet", "falcon", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jakku",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": ["ep7", "battle-jakku"],
+    "region": "Inner Rim",
+    "sector": null,
+    "grid": "I-13",
+    "note": "The published appendix supplies no sector."
+  },
+  {
+    "id": "takodana",
+    "name": "Takodana",
+    "role": "Forest",
+    "eras": ["first"],
+    "description": "Maz Kanata's castle sheltered travelers beside a lake. The First Order attacked the stronghold after learning where the droid carrying the map had gone.",
+    "links": [
+      ["people", "maz", "Connected record"],
+      ["people", "rey", "Connected record"],
+      ["people", "han", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/takodana",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["ep7"],
+    "region": "Mid Rim",
+    "sector": "Tashtor",
+    "grid": "J-16"
+  },
+  {
+    "id": "dqar",
+    "name": "D’Qar",
+    "role": "Forest",
+    "eras": ["first"],
+    "description": "The Resistance operated from concealed bays in the hills. Its crews loaded their ships under pressure after Starkiller Base disclosed their position to the First Order.",
+    "links": [
+      ["people", "leia", "Connected record"],
+      ["factions", "resistance", "Connected record"],
+      ["people", "poe", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/dqar",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["ep7", "ep8"],
+    "region": "Outer Rim Territories",
+    "sector": "Sanbra",
+    "grid": "O-17"
+  },
+  {
+    "id": "ahch-to",
+    "name": "Ahch-To",
+    "role": "Ocean",
+    "eras": ["dawn", "first"],
+    "description": "An island above rough water holds relics of the early Jedi. Luke Skywalker went there after his students were killed, and Rey came to find him for Leia.",
+    "links": [
+      ["people", "luke", "Connected record"],
+      ["people", "rey", "Connected record"],
+      ["factions", "jedi", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ahch-to",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ocean",
+    "appearances": ["ep7", "ep8", "ep9"],
+    "region": "Unknown Regions",
+    "sector": null,
+    "grid": "F-13",
+    "note": "The published appendix supplies no sector."
+  },
+  {
+    "id": "crait",
+    "name": "Crait",
+    "role": "Salt",
+    "eras": ["rebellion", "first"],
+    "description": "A former Rebel outpost overlooked salt flats that break open into red mineral dust. The Resistance sheltered inside until Luke drew the First Order's attention away from the escape route.",
+    "links": [
+      ["people", "luke", "Connected record"],
+      ["factions", "resistance", "Connected record"],
+      ["fleet", "at-m6", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/crait",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "salt",
+    "appearances": ["ep8", "battle-crait"],
+    "region": "Outer Rim Territories",
+    "sector": "Bon'nyuw-Luq",
+    "grid": "N-17"
+  },
+  {
+    "id": "cantonica",
+    "name": "Cantonica",
+    "role": "Desert",
+    "eras": ["first"],
+    "description": "Canto Bight's wealthy visitors treat its racing animals as spectacle. Finn and Rose went to the casino city seeking someone who could get them aboard the First Order flagship.",
+    "links": [
+      ["people", "finn", "Connected record"],
+      ["people", "rose", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/cantonica",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": ["ep8"],
+    "region": "Outer Rim Territories",
+    "sector": "Corporate Sector",
+    "grid": "S-4"
+  },
+  {
+    "id": "pasaana",
+    "name": "Pasaana",
+    "role": "Desert",
+    "eras": ["first"],
+    "description": "The Festival of the Ancestors gathered crowds on the desert world. Rey's party arrived looking for the trail of Ochi and crossed the dunes while the First Order searched for them.",
+    "links": [
+      ["people", "rey", "Connected record"],
+      ["people", "poe", "Connected record"],
+      ["people", "lando", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/pasaana",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "desert",
+    "appearances": ["ep9"],
+    "region": "Expansion Region",
+    "sector": "Ombakond",
+    "grid": "O-13"
+  },
+  {
+    "id": "kef-bir",
+    "name": "Kef Bir",
+    "role": "Ocean",
+    "eras": ["first"],
+    "description": "Wreckage from the second Death Star lies in rough water off the grassland coast. Rey climbed into its remains to find a Sith wayfinder.",
+    "links": [
+      ["people", "rey", "Connected record"],
+      ["people", "kylo", "Connected record"],
+      ["people", "jannah", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kef-bir",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "ocean",
+    "appearances": ["ep9"],
+    "region": "Outer Rim Territories",
+    "sector": "Zuma (Moddell)",
+    "grid": "H-16",
+    "note": "Grid cell shared with the Endor system."
+  },
+  {
+    "id": "exegol",
+    "name": "Exegol",
+    "role": "Rock",
+    "eras": ["first"],
+    "description": "Sith loyalists kept Palpatine and the Final Order fleet hidden beyond familiar routes. The Resistance reached the planet after Rey transmitted a path through its approaches.",
+    "links": [
+      ["people", "palpatine", "Connected record"],
+      ["factions", "final-order", "Connected record"],
+      ["people", "rey", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/exegol",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "rock",
+    "appearances": ["ep9", "battle-exegol"],
+    "region": "Unknown Regions",
+    "sector": null,
+    "grid": "F-7",
+    "note": "The published appendix supplies no sector."
+  },
+  {
+    "id": "ajan-kloss",
+    "name": "Ajan Kloss",
+    "role": "Forest",
+    "eras": ["first"],
+    "description": "The Resistance regrouped among the jungles after Crait. Leia trained Rey at the base while officers received reports that led to Exegol.",
+    "links": [
+      ["people", "leia", "Connected record"],
+      ["people", "rey", "Connected record"],
+      ["factions", "resistance", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ajan-kloss",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["ep9"],
+    "region": "Outer Rim Territories",
+    "sector": "Cademimu",
+    "grid": "L-5"
+  },
+  {
+    "id": "brendok",
+    "name": "Brendok",
+    "role": "Forest",
+    "eras": ["high"],
+    "description": "A coven lived in a fortress on a world once presumed barren. Its encounter with four Jedi left one of two twins in Jedi custody while the other believed her sister dead.",
+    "links": [
+      ["people", "osha", "Connected record"],
+      ["people", "mae", "Connected record"],
+      ["people", "sol", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/brendok",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["acolyte"],
+    "region": "Wild Space",
+    "sector": null,
+    "grid": "Q-2",
+    "note": "The published appendix supplies no sector."
+  },
+  {
+    "id": "olega",
+    "name": "Olega",
+    "role": "City",
+    "eras": ["high"],
+    "description": "A small Jedi temple stood among Olega's streets. Mae used poison to end a long meditation after making its master confront what had happened on Brendok.",
+    "links": [
+      ["people", "mae", "Connected record"],
+      ["people", "torbin", "Connected record"],
+      ["factions", "jedi", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/olega",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "city",
+    "appearances": ["acolyte"],
+    "region": "Mid Rim",
+    "sector": "Esuain",
+    "grid": "P-7"
+  },
+  {
+    "id": "tenoo",
+    "name": "Tenoo",
+    "role": "Forest",
+    "eras": ["high"],
+    "description": "A Jedi temple on Tenoo gives younglings somewhere to train beyond Coruscant. Kai, Lys and Nubs begin their assignments there and fly with Nash Durango.",
+    "links": [
+      ["people", "kai", "Connected record"],
+      ["people", "lys", "Connected record"],
+      ["people", "nubs", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tenoo",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "forest",
+    "appearances": ["young-jedi-1", "young-jedi-2", "young-jedi-3"],
+    "region": "Outer Rim Territories",
+    "sector": "Bri'ahl",
+    "grid": "I-17"
+  },
+  {
+    "id": "at-attin",
+    "name": "At Attin",
+    "role": "Temperate",
+    "eras": ["new"],
+    "description": "A barrier and droid administrators kept the community isolated while a mint continued producing old Republic credits. Four children uncovered a way to leave on the Onyx Cinder.",
+    "links": [
+      ["people", "wim", "Connected record"],
+      ["people", "fern", "Connected record"],
+      ["fleet", "onyx-cinder", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/at-attin",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "temperate",
+    "appearances": ["skeleton-crew"],
+    "region": "Outer Rim Territories",
+    "sector": "Quelii",
+    "grid": "N-6"
+  },
+  {
+    "id": "janix",
+    "name": "Janix",
+    "role": "City",
+    "eras": ["empire"],
+    "description": "The city became a refuge for people trying to stay clear of the Empire. Maul arrived with surviving associates and drew both a local investigator and a fugitive Padawan into his plans.",
+    "links": [
+      ["people", "maul", "Connected record"],
+      ["people", "devon", "Connected record"],
+      ["people", "lawson", "Connected record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/janix",
+      "https://www.starwars.com/star-wars-galaxy-map"
+    ],
+    "planetClass": "city",
+    "appearances": ["maul-shadow-lord-1"],
+    "region": "Outer Rim Territories",
+    "sector": null,
+    "grid": null,
+    "note": "A sector and main-galaxy grid position have not been established here."
+  }
+]

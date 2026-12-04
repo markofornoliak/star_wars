@@ -671,3 +671,167 @@ h2 {
   width: 100%;
   height: 100%;
 }
+.map-body {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.34fr);
+  gap: clamp(20px, 4vw, 85px);
+}
+.cartogram {
+  background: #070a10 url("../../public/art/stars.svg") center / 100% auto;
+  border: 1px solid var(--line);
+  display: grid;
+  justify-items: center;
+  aspect-ratio: 1.17;
+  position: relative;
+  overflow: hidden;
+}
+.chart {
+  width: 100%;
+  height: 100%;
+  max-height: 790px;
+  color: #818a9b;
+}
+.chart-cell {
+  fill: #a4a8ae;
+  font-size: 15px;
+}
+.chart-bands path {
+  stroke: #b7c8df5e;
+  stroke-width: 1;
+  fill: #9db8d00b;
+}
+.chart-routes path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+  opacity: 0.63;
+}
+.chart-regions {
+  fill: #b8c2ce;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.chart-hit {
+  fill: transparent;
+}
+.chart-dot {
+  fill: #dee5e9;
+  stroke: #05070c;
+  stroke-width: 2;
+}
+.chart-point[aria-current] .chart-dot,
+.chart-point:hover .chart-dot,
+.chart-point:focus .chart-dot {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.chart-label {
+  font: 600 19px var(--body);
+  fill: #f0eee7;
+  paint-order: stroke;
+  stroke: #05070c;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.chart-point[aria-current] .chart-label {
+  fill: var(--accent);
+}
+.map-sidebar {
+  min-width: 0;
+}
+.map-sidebar .record-sheet {
+  padding: 0 0 22px;
+}
+.system-select {
+  width: 100%;
+  background: #10141b;
+  border: 1px solid #6d7280;
+  min-height: 44px;
+  margin: 8px 0 0;
+  padding: 4px 8px;
+}
+.route-key {
+  display: grid;
+  gap: 8px;
+  padding: 18px 0 0;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.route-key li::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 16px;
+  border-bottom: 1px dashed var(--accent);
+  margin-right: 9px;
+}
+@media (max-width: 830px) {
+  .map-body {
+    grid-template-columns: 1fr;
+  }
+  .cartogram {
+    aspect-ratio: 1.15;
+  }
+  .route-key {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .cartogram {
+    margin-inline: calc(-1 * var(--gutter));
+    border-inline: 0;
+  }
+  .chart-label {
+    font-size: 23px;
+  }
+}
+.scene-title-galaxy {
+  padding-block: 25px 20px;
+}
+.scene-title-galaxy h1 {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+}
+.cartogram {
+  aspect-ratio: auto;
+  height: clamp(480px, 67vh, 750px);
+}
+.map-sidebar .entry {
+  margin-top: 12px;
+}
+@media (max-width: 830px) {
+  .cartogram {
+    height: min(660px, 62vh);
+  }
+}
+@media (max-width: 600px) {
+  .map-body {
+    gap: 8px;
+  }
+  .map-sidebar {
+    display: contents;
+  }
+  .map-sidebar .record-sheet {
+    grid-row: 4;
+    margin-top: 11px;
+  }
+  .map-sidebar label {
+    grid-row: 1;
+  }
+  .map-sidebar select {
+    grid-row: 2;
+    margin-top: 0;
+  }
+  .cartogram {
+    grid-row: 3;
+    margin-top: 8px;
+    height: min(500px, 92vw);
+  }
+  .chart-regions {
+    font-size: 19px;
+  }
+}

@@ -77,3 +77,27 @@ test("local resources, reduced motion and responsive width", async ({
   expect(external).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test("the era rail changes the star chart and keeps a deep link", async ({
+  page,
+}) => {
+  await page.goto("./#/galaxy/yavin");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "Yavin 4" })).toBeVisible();
+  await expect(page.locator(".chart-point[aria-current]")).toHaveAttribute(
+    "aria-label",
+    "Yavin 4",
+  );
+  await page.locator("#era").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("html")).toHaveAttribute("data-era", "new");
+  await expect(page.locator('.chart-point[aria-label="Yavin 4"]')).toHaveCount(
+    0,
+  );
+  await expect(page.locator('.chart-point[aria-label="At Attin"]')).toHaveCount(
+    1,
+  );
+  await page.locator("#map-system").selectOption("mandalore");
+  await expect(page).toHaveURL(/#\/galaxy\/mandalore$/);
+  await expect(page.getByRole("heading", { name: "Mandalore" })).toBeVisible();
+});
