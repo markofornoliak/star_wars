@@ -249,7 +249,8 @@ export function mountRecords(
     body.classList.toggle("directory-filtering", Boolean(query));
     let visible = 0;
     for (const { node, search } of rows.values()) {
-      node.hidden = !search.includes(query);
+      const hidden = !search.includes(query);
+      if (node.hidden !== hidden) node.hidden = hidden;
       if (!node.hidden) visible++;
     }
     status.textContent =
@@ -258,12 +259,16 @@ export function mountRecords(
         : `${visible} ${visible === 1 ? "record" : "records"} in this era`;
   }
   input.addEventListener("input", filter);
+  let shown: Entry | undefined;
+  let initialized = false;
   function select(id?: string) {
     const selected = entries.find((entry) => entry.id === id) ?? records[0];
-    for (const [entry, { node }] of rows) {
-      if (entry === selected) node.setAttribute("aria-current", "location");
-      else node.removeAttribute("aria-current");
-    }
+    if (initialized && selected === shown) return;
+    initialized = true;
+    if (shown) rows.get(shown)?.node.removeAttribute("aria-current");
+    shown = selected;
+    if (selected)
+      rows.get(selected)?.node.setAttribute("aria-current", "location");
     if (!selected) {
       const blank = element("article", "record-sheet");
       blank.append(
@@ -281,11 +286,13 @@ export function mountRecords(
   }
   filter();
   select(id);
-  return (next: string | undefined) => {
-    input.value = "";
-    filter();
+  return (next?: string, focus = true) => {
+    if (input.value) {
+      input.value = "";
+      filter();
+    }
     select(next);
-    if (matchMedia("(max-width: 600px)").matches) {
+    if (focus && matchMedia("(max-width: 600px)").matches) {
       view.scrollIntoView({ block: "start" });
       view.querySelector<HTMLElement>("h2")?.setAttribute("tabindex", "-1");
       view.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });

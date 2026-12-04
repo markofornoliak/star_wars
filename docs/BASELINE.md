@@ -47,3 +47,20 @@ Both runs use Playwright traces, Chromium headless shell 158 on Linux at 1440 ×
 The after run recorded 24 samples per custom probe and 120 Event Timing interaction groups. An earlier hardening run recorded a 61 ms task overlapping a navigation probe. The latest run did not reproduce it. These samples cover warmed interactions. They do not measure uncached network fetch, motion cadence on phones or rendering performance on a physical GPU. Intro timing is tested independently from the trusted input timestamp to the hidden state mutation.
 
 SwiftShader WebGL 2 rendered Hoth in a separate functional check. Leaving Worlds triggered the context-loss event with the orbit DOM removed. The software renderer's frame rate is excluded from the performance report.
+
+## Public Pages check
+
+The public site served revision `76f048fb7fe61e1764c4eb15b5ae0df10c8c7d22`. Its GitHub Actions live-review job passed all 36 checks. The independent Chromium measurement used public Pages responses relayed through the executor and the same 4× CPU slowdown, viewport, warmed interaction probes and Playwright screenshot tracing as the local after run.
+
+| Probe                      | Public median | Public p95 | Public maximum |
+| -------------------------- | ------------: | ---------: | -------------: |
+| Nav destination            |         12 ms |      22 ms |          37 ms |
+| People and factions switch |         13 ms |      20 ms |          33 ms |
+| Entity select              |         16 ms |      26 ms |          33 ms |
+| Search input               |          8 ms |      16 ms |          18 ms |
+| Era drag                   |          6 ms |      15 ms |          21 ms |
+| Event Timing groups        |         40 ms |      56 ms |         120 ms |
+
+The public run recorded one 76 ms long task during a People/Factions switch. The click handler itself used approximately 6 ms in Event Timing. The observed task began after click event dispatch. Long Tasks attribution did not identify a specific script or renderer operation. The 50 ms ceiling remains an open gate where an outlier is reproducible.
+
+An identical repeat on the first public hardening build measured a 55 ms p95 and 129 ms maximum for the People/Factions switch. One 124 ms task overlapped that interaction, and Event Timing showed that most of the delay accrued before the click handler began. A follow-up hardening pass keeps the most recent directory DOM per collection and era, updates only the selected directory rows and places the shutter on a compositor layer. The republished revision is benchmarked separately.

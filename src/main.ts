@@ -67,6 +67,15 @@ let request = 0;
 let shutter: Animation | undefined;
 let travelled = false;
 let cleanup: (() => void) | undefined;
+const directoryViews = new Map<
+  "people" | "factions",
+  {
+    era: (typeof eras)[number]["id"];
+    body: HTMLDivElement;
+    select: (id?: string, focus?: boolean) => void;
+  }
+>();
+
 let selectRecord: ((id?: string) => void) | undefined;
 
 const names = [
@@ -182,8 +191,19 @@ function render() {
   const header = element("header", "scene-title scene-title-" + section);
   const sub = element("p", "eyebrow", eras[eraIndex].name);
   header.append(sub, element("h1", "", labels[section]));
-  const body = element("div", "scene-body");
+  const era = eras[eraIndex].id;
+  const cached =
+    section === "people" || section === "factions"
+      ? directoryViews.get(section)
+      : undefined;
+  const directory = cached?.era === era ? cached : undefined;
+  const body = directory?.body ?? element("div", "scene-body");
   docket.replaceChildren(header, body);
+  if (directory) {
+    selectRecord = directory.select;
+    directory.select(active.id, false);
+    return;
+  }
   if (section === "galaxy") {
     void import("./archive/map").then(({ mountMap }) => {
       if (serial === request) mountMap(body, eras[eraIndex].id, active.id);
@@ -227,14 +247,9 @@ function render() {
         getNames(),
       ]);
       if (serial !== request) return;
-      selectRecord = mountRecords(
-        body,
-        section,
-        records,
-        eras[eraIndex].id,
-        names,
-        route.id,
-      );
+      const select = mountRecords(body, section, records, era, names, route.id);
+      directoryViews.set(section, { era, body, select });
+      selectRecord = select;
     },
   );
 }

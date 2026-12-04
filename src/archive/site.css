@@ -863,3 +863,6 @@ h2 {
     background-position: 66% center;
   }
 }
+#shutter {
+  will-change: transform, opacity;
+}
