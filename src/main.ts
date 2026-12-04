@@ -182,6 +182,14 @@ function render() {
     });
     return;
   }
+  if (section === "chronicle") {
+    void import("./archive/chronicle").then(async ({ makeChronicle }) => {
+      if (serial !== request) return;
+      const select = await makeChronicle(body, eras[eraIndex].id, route.id);
+      if (serial === request) selectRecord = select;
+    });
+    return;
+  }
   void import("./archive/records").then(
     async ({ getCollection, getNames, mountRecords }) => {
       const [records, names] = await Promise.all([

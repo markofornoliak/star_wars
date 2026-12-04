@@ -1,0 +1,125 @@
+.chronicle-deck {
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.84fr);
+  gap: 20px clamp(23px, 5vw, 81px);
+}
+.scene-title-chronicle {
+  padding-block: 25px 20px;
+}
+.scene-title-chronicle h1 {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+}
+.chronicle-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.chronicle-modes {
+  display: flex;
+  gap: 9px;
+}
+.chronicle-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.chronicle-record {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(94px, 0.36fr) minmax(0, 1fr) minmax(
+      46px,
+      0.32fr
+    );
+  gap: 12px;
+  min-height: 48px;
+  text-decoration: none;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+.chronicle-record:hover,
+.chronicle-record[aria-current] {
+  color: var(--accent);
+}
+.chronicle-record[aria-current] {
+  border-bottom-color: var(--accent);
+}
+.chronicle-date {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 0.89rem;
+}
+.chronicle-kind {
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.16;
+}
+.chronicle-name {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.chronicle-dossier {
+  position: sticky;
+  top: 147px;
+  min-width: 0;
+  padding: 16px 0;
+  align-self: start;
+}
+.chronicle-dossier .dossier-links ul {
+  grid-template-columns: 1fr;
+}
+.chronicle-alternate {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+  padding: 0 0 9px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.chronicle-empty {
+  color: var(--muted);
+  padding: 15px 0;
+}
+@media (max-width: 920px) {
+  .chronicle-deck {
+    grid-template-columns: 1fr;
+  }
+  .chronicle-dossier {
+    position: static;
+    grid-row: 2;
+  }
+}
+@media (max-width: 450px) {
+  .chronicle-record {
+    grid-template-columns: 82px minmax(0, 1fr) minmax(47px, 0.25fr);
+    gap: 6px;
+  }
+  .chronicle-name {
+    padding-left: 7px;
+  }
+}
+.yavin-anchor .chronicle-date {
+  font-weight: 600;
+}
+.yavin-anchor .chronicle-name {
+  border-left-color: var(--accent);
+}
+.chronicle-dossier {
+  scroll-margin-block-start: 155px;
+}
+@media (max-width: 920px) {
+  .chronicle-list {
+    grid-row: 2;
+    max-height: 232px;
+    overflow-y: auto;
+    scrollbar-color: #68717b #0b1017;
+  }
+  .chronicle-dossier {
+    grid-row: 3;
+  }
+}

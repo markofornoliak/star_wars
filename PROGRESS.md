@@ -136,3 +136,9 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 - Published a fleet deck with 47 records, 12 hand-drawn schematics and a linear length comparison with three zoom extents. Moved manufacturer and dimension above the dossier's links and added keyboard-accessible entry to the chart.
 - Recorded the measurement disputes for the X-wing, TIE fighters and Supremacy. The chart uses fore-to-aft length and station diameter. Unconfirmed lengths stay out of the comparison.
 - Proportional bar widths, schematics and spec-only dossiers passed the browser checks. Canon source verification remains separate from the presence of a valid numeric field.
+
+### Phase 6 · Chronicle
+
+- Added 66 release and event records, including microseries seasons with unconfirmed galactic dates, and a switch between in-universe and release order. 148 people now include more of the 2026 casts and animated microseries.
+- The date axis keeps the same selected dossier. It can be limited to the persistent era or expanded to all eras. Battles and productions cross-link to their people, ships, factions and worlds.
+- The three browser profiles passed 30 production checks before final layout adjustments. In-universe anchor uncertainty and differing publication editions are called out with record notes.

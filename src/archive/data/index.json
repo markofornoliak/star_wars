@@ -141,6 +141,12 @@
   ["people", "beru", "Beru Lars"],
   ["people", "valorum", "Chancellor Valorum"],
   ["people", "tarfful", "Tarfful"],
+  ["people", "embo", "Embo"],
+  ["people", "the-twins", "The Twins"],
+  ["people", "two-boots", "Two-Boots"],
+  ["people", "vario", "Looti Vario"],
+  ["people", "aree", "SF-R3"],
+  ["people", "miree", "M1-RE"],
   ["factions", "rebel", "Rebel Alliance"],
   ["factions", "republic", "Galactic Republic"],
   ["factions", "jedi", "Jedi Order"],
@@ -339,5 +345,8 @@
   ["chronicle", "resistance-2", "Resistance · Season 2"],
   ["chronicle", "ep9", "The Rise of Skywalker"],
   ["chronicle", "palpatine-returns", "Palpatine’s return"],
-  ["chronicle", "battle-exegol", "Battle of Exegol"]
+  ["chronicle", "battle-exegol", "Battle of Exegol"],
+  ["chronicle", "creatures-1", "Galaxy of Creatures · Season 1"],
+  ["chronicle", "creatures-2", "Galaxy of Creatures · Season 2"],
+  ["chronicle", "galactic-pals", "Galactic Pals · Season 1"]
 ]

@@ -351,7 +351,8 @@
     ],
     "year": -32,
     "release": "2022-10-26",
-    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+    "note": "The stories span multiple years. The displayed date is a sorting anchor.",
+    "displayYear": "Across eras"
   },
   {
     "id": "ep3",
@@ -462,7 +463,8 @@
     ],
     "year": -19,
     "release": "2024-05-04",
-    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+    "note": "The stories span multiple years. The displayed date is a sorting anchor.",
+    "displayYear": "Across eras"
   },
   {
     "id": "tales-underworld",
@@ -481,7 +483,8 @@
     ],
     "year": -18,
     "release": "2025-05-04",
-    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+    "note": "The stories span multiple years. The displayed date is a sorting anchor.",
+    "displayYear": "Across eras"
   },
   {
     "id": "maul-shadow-lord-1",
@@ -575,7 +578,8 @@
     ],
     "year": -4,
     "release": "2025-04-22",
-    "note": "Events span approximately 4 BBY through the eve of Rogue One."
+    "note": "Events span approximately 4 BBY through the eve of Rogue One.",
+    "displayYear": "4–0 BBY"
   },
   {
     "id": "rebels-1",
@@ -682,9 +686,10 @@
       "https://www.starwars.com/series/star-wars-forces-of-destiny",
       "https://dk.com/products/9780241619346-star-wars-timelines"
     ],
-    "year": -19,
+    "year": null,
     "release": "2017-07-03",
-    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+    "note": "The stories span multiple years. The displayed date is a sorting anchor.",
+    "displayYear": "Across eras"
   },
   {
     "id": "forces-destiny-2",
@@ -701,9 +706,10 @@
       "https://www.starwars.com/series/star-wars-forces-of-destiny",
       "https://dk.com/products/9780241619346-star-wars-timelines"
     ],
-    "year": -19,
+    "year": null,
     "release": "2018-03-19",
-    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+    "note": "The stories span multiple years. The displayed date is a sorting anchor.",
+    "displayYear": "Across eras"
   },
   {
     "id": "rogue-one",
@@ -721,7 +727,8 @@
       "https://dk.com/products/9780241619346-star-wars-timelines"
     ],
     "year": 0,
-    "release": "2016-12-16"
+    "release": "2016-12-16",
+    "displayYear": "0 BBY"
   },
   {
     "id": "battle-scarif",
@@ -739,7 +746,8 @@
       "https://dk.com/products/9780241619346-star-wars-timelines"
     ],
     "year": 0,
-    "release": "2016-12-16"
+    "release": "2016-12-16",
+    "displayYear": "0 BBY"
   },
   {
     "id": "ep4",
@@ -861,12 +869,12 @@
       ["factions", "new-republic", "Related record"]
     ],
     "sources": [
-      "https://www.starwars.com/films/star-wars-episode-vii-the-force-awakens",
-      "https://dk.com/products/9780241619346-star-wars-timelines"
+      "https://www.starwars.com/databank/battle-of-jakku",
+      "https://starwars.fandom.com/wiki/Lost_Stars"
     ],
     "year": 5,
-    "release": "2015-11-17",
-    "note": "Release records the depiction in Star Wars Battlefront, before its later treatment in Aftermath: Empire’s End."
+    "release": "2015-09-04",
+    "note": "The release date is for Lost Stars, which depicts the battle earlier than its interactive appearance in Battlefront."
   },
   {
     "id": "mandalorian-1",
@@ -1162,5 +1170,50 @@
     ],
     "year": 35,
     "release": "2019-12-20"
+  },
+  {
+    "id": "creatures-1",
+    "name": "Galaxy of Creatures · Season 1",
+    "role": "Canon shorts",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "Aree visits different habitats to learn what galactic wildlife eats, how it moves and what it does when approached.",
+    "links": [["people", "aree", "Follows"]],
+    "sources": [
+      "https://www.starwars.com/news/star-wars-galaxy-of-creatures",
+      "https://starwars.fandom.com/wiki/Galaxy_of_Creatures"
+    ],
+    "year": null,
+    "release": "2021-10-14",
+    "note": "The shorts have no verified BBY or ABY placement. The galactic axis leaves their date open."
+  },
+  {
+    "id": "creatures-2",
+    "name": "Galaxy of Creatures · Season 2",
+    "role": "Canon shorts",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "A second set of field studies follows Aree on more close encounters with animals from the galaxy.",
+    "links": [["people", "aree", "Follows"]],
+    "sources": [
+      "https://www.starwars.com/news/star-wars-galaxy-of-creatures-season-2",
+      "https://starwars.fandom.com/wiki/Galaxy_of_Creatures"
+    ],
+    "year": null,
+    "release": "2023-01-17",
+    "note": "The shorts have no verified BBY or ABY placement. The galactic axis leaves their date open."
+  },
+  {
+    "id": "galactic-pals",
+    "name": "Galactic Pals · Season 1",
+    "role": "Canon shorts",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "Miree helps look after young creatures and aliens whose needs are as varied as the worlds they came from.",
+    "links": [["people", "miree", "Follows"]],
+    "sources": [
+      "https://www.starwars.com/news/star-wars-galactic-pals",
+      "https://starwars.fandom.com/wiki/Galactic_Pals"
+    ],
+    "year": null,
+    "release": "2022-04-12",
+    "note": "The shorts have no verified BBY or ABY placement. The galactic axis leaves their date open."
   }
 ]

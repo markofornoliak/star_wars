@@ -2344,7 +2344,7 @@
       ["worlds", "janix", "Related location"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/brander-lawson",
+      "https://www.starwars.com/databank/captain-brander-lawson",
       "https://starwars.fandom.com/wiki/Brander_Lawson"
     ],
     "appearances": ["maul-shadow-lord-1"],
@@ -2691,5 +2691,116 @@
     "appearances": ["ep3"],
     "affiliations": ["wookiees"],
     "firstAppearance": "ep3"
+  },
+  {
+    "id": "embo",
+    "name": "Embo",
+    "role": "Kyuzo bounty hunter",
+    "eras": ["fall", "new"],
+    "description": "Embo used a broad armoured hat while working as a bounty hunter in the Clone Wars. He appears again in the New Republic period when Din Djarin becomes entangled in Hutt affairs.",
+    "links": [
+      ["people", "din", "Crossed paths with"],
+      ["chronicle", "mandalorian-grogu", "Appears in"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/embo",
+      "https://starwars.fandom.com/wiki/Embo"
+    ],
+    "appearances": ["clone-wars-2"],
+    "firstAppearance": "clone-wars-2",
+    "affiliations": []
+  },
+  {
+    "id": "the-twins",
+    "name": "The Twins",
+    "role": "Hutt siblings and claimants",
+    "eras": ["new"],
+    "description": "The Twins claimed a stake in Jabba’s holdings after Boba took the old palace. In the New Republic years they remained in a position to draw Din Djarin into their family’s affairs.",
+    "links": [
+      ["people", "boba", "Rival claim"],
+      ["people", "rotta", "Hutt family"],
+      ["factions", "hutt-cartel", "Affiliated with"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/the-twins",
+      "https://starwars.fandom.com/wiki/The_Twins"
+    ],
+    "appearances": ["boba-fett"],
+    "firstAppearance": "boba-fett",
+    "affiliations": ["hutt-cartel"]
+  },
+  {
+    "id": "two-boots",
+    "name": "Two-Boots",
+    "role": "Janix police droid",
+    "eras": ["empire"],
+    "description": "Two-Boots worked beside Captain Brander Lawson in Janix. The droid had to weigh local police work against competing demands when Imperial attention reached the city.",
+    "links": [
+      ["people", "lawson", "Police colleague"],
+      ["worlds", "janix", "Worked on"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/two-boots",
+      "https://starwars.fandom.com/wiki/Two-Boots"
+    ],
+    "appearances": ["maul-shadow-lord-1"],
+    "firstAppearance": "maul-shadow-lord-1",
+    "affiliations": []
+  },
+  {
+    "id": "vario",
+    "name": "Looti Vario",
+    "role": "Janix underworld figure",
+    "eras": ["empire"],
+    "description": "Vario operated in the criminal world that Maul entered on Janix. He came into contact with the Sith survivor as Maul tried to reassemble a syndicate.",
+    "links": [
+      ["people", "maul", "Crossed paths with"],
+      ["worlds", "janix", "Operated on"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/looti-vario",
+      "https://starwars.fandom.com/wiki/Looti_Vario"
+    ],
+    "appearances": ["maul-shadow-lord-1"],
+    "firstAppearance": "maul-shadow-lord-1",
+    "affiliations": []
+  },
+  {
+    "id": "aree",
+    "name": "SF-R3",
+    "role": "Galactic wildlife enthusiast",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "Aree travelled as a member of the Galactic Society of Creature Enthusiasts. His encounters with animals were recorded as short field studies.",
+    "links": [
+      ["chronicle", "creatures-1", "Appears in"],
+      ["people", "miree", "Society colleague"]
+    ],
+    "sources": [
+      "https://www.starwars.com/news/star-wars-galaxy-of-creatures",
+      "https://starwars.fandom.com/wiki/SF-R3"
+    ],
+    "appearances": ["creatures-1"],
+    "firstAppearance": "creatures-1",
+    "affiliations": [],
+    "note": "Exact in-universe placement is unconfirmed. The dossier is accessible across the modern era rail."
+  },
+  {
+    "id": "miree",
+    "name": "M1-RE",
+    "role": "Youngling Care Space Station droid",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "Miree looked after young creatures and aliens at a care station. His work included learning what each species needed and how to keep its charges comfortable.",
+    "links": [
+      ["people", "aree", "Society colleague"],
+      ["chronicle", "galactic-pals", "Appears in"]
+    ],
+    "sources": [
+      "https://www.starwars.com/news/star-wars-galactic-pals",
+      "https://starwars.fandom.com/wiki/M1-RE"
+    ],
+    "appearances": ["galactic-pals"],
+    "firstAppearance": "galactic-pals",
+    "affiliations": [],
+    "note": "Exact in-universe placement is unconfirmed. The dossier is accessible across the modern era rail."
   }
 ]

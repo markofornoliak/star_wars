@@ -97,7 +97,9 @@ for (const type of names) {
       errors.push(record + " has invalid specifications");
     if (
       type === "chronicle" &&
-      (!Number.isInteger(row.year) ||
+      ((row.year === null
+        ? !required(row.note)
+        : !Number.isInteger(row.year)) ||
         !/^\d{4}-\d{2}-\d{2}$/.test(row.release) ||
         !Number.isFinite(Date.parse(row.release)))
     )
