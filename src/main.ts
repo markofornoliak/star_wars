@@ -174,6 +174,14 @@ function render() {
     });
     return;
   }
+  if (section === "fleet") {
+    void import("./archive/fleet").then(async ({ makeFleet }) => {
+      if (serial !== request) return;
+      const select = await makeFleet(body, eras[eraIndex].id, route.id);
+      if (serial === request) selectRecord = select;
+    });
+    return;
+  }
   void import("./archive/records").then(
     async ({ getCollection, getNames, mountRecords }) => {
       const [records, names] = await Promise.all([

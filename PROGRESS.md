@@ -129,3 +129,10 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 - One orbit view holds a bounded texture cache and updates the portrait when the dossier changes. It disposes workers and graphics resources on exit. The fallback stays available under reduced motion.
 - The atlas links selected worlds to their orbital dossiers and back. Uncharted locations and unconfirmed sectors stay explicit.
 - The 21-test production build passed three viewports before the final presentation adjustments. Current unresolved work includes graphics verification on physical hardware and comparisons of every class portrait.
+
+### Phase 5 · Fleet
+
+- Phase 4 is live at `210d44b`; the public revision matched the commit.
+- Published a fleet deck with 47 records, 12 hand-drawn schematics and a linear length comparison with three zoom extents. Moved manufacturer and dimension above the dossier's links and added keyboard-accessible entry to the chart.
+- Recorded the measurement disputes for the X-wing, TIE fighters and Supremacy. The chart uses fore-to-aft length and station diameter. Unconfirmed lengths stay out of the comparison.
+- Proportional bar widths, schematics and spec-only dossiers passed the browser checks. Canon source verification remains separate from the presence of a valid numeric field.

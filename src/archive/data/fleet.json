@@ -12,11 +12,12 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/x-wing-starfighter",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.rebelscale.com/scale-lists/star-wars-size-analyses/official-star-wars-sizes/"
     ],
     "manufacturer": "Incom Corporation",
-    "lengthM": 12.5,
-    "appearances": ["ep4", "ep5", "ep6", "rogue-one"]
+    "lengthM": 13.4,
+    "appearances": ["ep4", "ep5", "ep6", "rogue-one"],
+    "note": "The comparison uses 13.4 m from the Rogue One reference line. Earlier published figures give 12.5 m."
   },
   {
     "id": "falcon",
@@ -31,7 +32,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/millennium-falcon",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Corellian Engineering Corporation",
     "lengthM": 34.75,
@@ -49,11 +50,12 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/tie-fighter",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://starwars.fandom.com/wiki/TIE/ln_space_superiority_starfighter"
     ],
     "manufacturer": "Sienar Fleet Systems",
     "lengthM": 7.24,
-    "appearances": ["rebels-1", "ep4", "ep5", "ep6"]
+    "appearances": ["rebels-1", "ep4", "ep5", "ep6"],
+    "note": "The comparison uses the 7.24 m dimension attributed to the Rogue One visual guide. Other publications give a different length."
   },
   {
     "id": "star-destroyer",
@@ -68,7 +70,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/imperial-star-destroyer",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Drive Yards",
     "lengthM": 1600.0,
@@ -87,7 +89,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/death-star",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Galactic Empire",
     "lengthM": 160000.0,
@@ -107,7 +109,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/second-death-star",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Galactic Empire",
     "lengthM": 200000.0,
@@ -127,7 +129,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/at-at-walker",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Drive Yards",
     "lengthM": 25.9,
@@ -146,7 +148,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/at-st-walker",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Drive Yards",
     "lengthM": 6.4,
@@ -165,7 +167,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/t-47-airspeeder",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Incom Corporation",
     "lengthM": 5.3,
@@ -184,7 +186,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/btl-a4-y-wing",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Koensayr Manufacturing",
     "lengthM": 16.24,
@@ -203,7 +205,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/a-wing-fighter",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Alliance Underground Engineering",
     "lengthM": 6.9,
@@ -222,7 +224,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/b-wing-fighter",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Slayn & Korpil",
     "lengthM": 16.9,
@@ -241,7 +243,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/resistance-x-wing",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Incom-FreiTek",
     "lengthM": 12.49,
@@ -260,7 +262,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/tie-advanced-x1",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Sienar Fleet Systems",
     "lengthM": 9.2,
@@ -279,11 +281,12 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/tie-interceptor",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.rebelscale.com/scale-lists/star-wars-size-analyses/official-star-wars-sizes/"
     ],
     "manufacturer": "Sienar Fleet Systems",
-    "lengthM": 9.6,
-    "appearances": ["ep6", "mandalorian-3"]
+    "lengthM": 7.7,
+    "appearances": ["ep6", "mandalorian-3"],
+    "note": "The comparison uses 7.7 m. Some older specifications give 9.6 m."
   },
   {
     "id": "tie-bomber",
@@ -298,7 +301,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/tie-bomber",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Sienar Fleet Systems",
     "lengthM": 7.9,
@@ -317,7 +320,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/tantive-iv",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Corellian Engineering Corporation",
     "lengthM": 150.0,
@@ -336,7 +339,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/executor",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Drive Yards",
     "lengthM": 19000.0,
@@ -355,7 +358,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/home-one",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Mon Calamari Shipyards",
     "lengthM": 1300.0,
@@ -374,7 +377,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/rebel-medical-frigate",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Drive Yards",
     "lengthM": 300.0,
@@ -393,7 +396,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/bobas-fett-starship",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Systems Engineering",
     "lengthM": 21.5,
@@ -412,7 +415,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/imperial-shuttle",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Sienar Fleet Systems",
     "lengthM": 20.0,
@@ -431,7 +434,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/razor-crest",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Manufacturer unconfirmed",
     "lengthM": 24.43,
@@ -451,7 +454,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/the-mandalorians-n-1-starfighter",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Theed Palace Space Vessel Engineering Corps",
     "lengthM": null,
@@ -471,7 +474,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/n-1-starfighter",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Theed Palace Space Vessel Engineering Corps",
     "lengthM": 11.0,
@@ -490,7 +493,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/naboo-royal-starship",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Theed Palace Space Vessel Engineering Corps",
     "lengthM": 76.0,
@@ -509,7 +512,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/venator-class-star-destroyer",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Drive Yards",
     "lengthM": 1137.0,
@@ -528,7 +531,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/acclamator-class-assault-ship",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Rothana Heavy Engineering",
     "lengthM": 752.0,
@@ -547,7 +550,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/invisible-hand",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Free Dac Volunteers Engineering Corps",
     "lengthM": 1088.0,
@@ -566,7 +569,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/trade-federation-battleship",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Hoersch-Kessel Drive",
     "lengthM": 3170.0,
@@ -585,7 +588,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/jedi-starfighter",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Systems Engineering",
     "lengthM": 8.0,
@@ -604,7 +607,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/jedi-interceptor",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat Systems Engineering",
     "lengthM": 5.47,
@@ -623,7 +626,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/republic-gunship",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Rothana Heavy Engineering",
     "lengthM": 17.69,
@@ -642,7 +645,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/at-te-walker",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Rothana Heavy Engineering",
     "lengthM": 13.2,
@@ -661,7 +664,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/the-ghost",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Corellian Engineering Corporation",
     "lengthM": 43.9,
@@ -680,7 +683,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/phantom",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Corellian Engineering Corporation",
     "lengthM": 11.63,
@@ -699,7 +702,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/marauder",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Manufacturer unconfirmed",
     "lengthM": null,
@@ -724,7 +727,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/onyx-cinder",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Manufacturer unconfirmed",
     "lengthM": null,
@@ -743,13 +746,13 @@
       ["worlds", "crait", "Seen at"]
     ],
     "sources": [
-      "https://www.starwars.com/databank/supremacy",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.starwars.com/databank/the-supremacy",
+      "https://starwars.fandom.com/wiki/Supremacy"
     ],
-    "manufacturer": "First Order",
-    "lengthM": 13000.0,
+    "manufacturer": "Kuat-Entralla Engineering",
+    "lengthM": 13239.68,
     "appearances": ["ep8"],
-    "note": "Comparison uses fore-to-aft length. Its much larger wingspan is a different measurement."
+    "note": "The chart uses fore-to-aft length. StarWars.com lists 60,542.68 m under Length while describing that dimension as width."
   },
   {
     "id": "raddus",
@@ -764,7 +767,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/raddus",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Mon Calamari Shipyards and Corellian Engineering Corporation",
     "lengthM": 3438.37,
@@ -783,7 +786,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/at-m6-walker",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat-Entralla Engineering",
     "lengthM": 36.18,
@@ -802,7 +805,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/xyston-class-star-destroyer",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Sith Eternal",
     "lengthM": 2406.0,
@@ -821,7 +824,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/resurgent-class-star-destroyer",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Kuat-Entralla Engineering",
     "lengthM": 2915.81,
@@ -840,7 +843,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/ut-60d-u-wing",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Incom Corporation",
     "lengthM": 23.99,
@@ -859,7 +862,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/rebel-transport",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Gallofree Yards",
     "lengthM": 90.0,
@@ -878,7 +881,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/multi-troop-transport",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Baktoid Armor Workshop",
     "lengthM": 31.0,
@@ -897,7 +900,7 @@
     ],
     "sources": [
       "https://www.starwars.com/databank/armored-assault-tank",
-      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571"
     ],
     "manufacturer": "Baktoid Armor Workshop",
     "lengthM": 9.75,

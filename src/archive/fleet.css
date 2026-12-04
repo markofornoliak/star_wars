@@ -1,0 +1,211 @@
+.fleet-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 21px clamp(23px, 5vw, 84px);
+  align-items: start;
+}
+.scene-title-fleet {
+  padding-block: 25px 20px;
+}
+.scene-title-fleet h1 {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+}
+.fleet-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fleet-controls select {
+  margin: 0;
+  width: min(390px, 100%);
+}
+.fleet-plate {
+  margin: 0;
+  position: relative;
+  border: 1px solid var(--line);
+  padding: 18px;
+  background-color: #0c1119;
+  background-image:
+    linear-gradient(90deg, #ffffff0c 1px, transparent 1px),
+    linear-gradient(#ffffff0c 1px, transparent 1px);
+  background-size: 4.5% 11%;
+}
+.ship-drawing {
+  display: block;
+  width: 100%;
+  color: var(--accent);
+}
+.ship-drawing path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+.ship-outline {
+  stroke-width: 1.05;
+}
+.ship-detail {
+  stroke-width: 0.54;
+}
+.ship-guides {
+  stroke-width: 0.5;
+  opacity: 0.73;
+}
+.fleet-plate figcaption {
+  min-height: 23px;
+}
+.fleet-dossier {
+  min-width: 0;
+}
+.fleet-plate[hidden] + .fleet-dossier {
+  grid-column: 1 / -1;
+  max-width: 68ch;
+}
+.fleet-spec {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(86px, 0.3fr) 1fr;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 12px 0;
+}
+.fleet-spec dd {
+  margin: 0;
+}
+.fleet-chart {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.fleet-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+}
+.fleet-chart h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+.length-limits {
+  display: flex;
+  gap: 9px;
+}
+.mode-button {
+  background: transparent;
+  padding: 4px 8px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.mode-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.length-axis {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin: 12px 87px 0 calc(32% + 13px);
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.length-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.length-row {
+  display: grid;
+  min-height: 40px;
+  align-items: center;
+  column-gap: 13px;
+  grid-template-columns: 32% minmax(0, 1fr) 74px;
+  border-bottom: 1px solid var(--line);
+}
+.length-row a {
+  text-decoration: none;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.length-row a:hover,
+.length-row a[aria-current] {
+  color: var(--accent);
+}
+.length-mark {
+  height: 18px;
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      var(--accent) var(--length),
+      transparent var(--length)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #ffffff31 0px,
+      #ffffff31 1px,
+      transparent 1px,
+      transparent 25%
+    );
+  background-size:
+    100% 2px,
+    100% 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+.length-value {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 750px) {
+  .fleet-deck {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .length-axis {
+    margin-left: calc(44% + 7px);
+    margin-right: 61px;
+    font-size: 0.76rem;
+  }
+  .length-axis span:nth-child(even) {
+    display: none;
+  }
+  .length-row {
+    grid-template-columns: 44% minmax(0, 1fr) 54px;
+    column-gap: 7px;
+    font-size: 0.89rem;
+  }
+  .fleet-controls {
+    flex-wrap: wrap;
+  }
+  .fleet-plate {
+    margin-inline: calc(-1 * var(--gutter));
+    border-inline: 0;
+  }
+}
+.fleet-controls .mode-button {
+  margin-left: auto;
+}
+.fleet-chart {
+  scroll-margin-block-start: 155px;
+}
+.fleet-spec {
+  border-top: 0;
+}
+@media (min-width: 751px) and (max-width: 950px) {
+  .fleet-dossier .dossier-links ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .fleet-controls .mode-button {
+    margin-left: 0;
+  }
+}
