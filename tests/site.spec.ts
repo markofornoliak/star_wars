@@ -101,3 +101,34 @@ test("the era rail changes the star chart and keeps a deep link", async ({
   await expect(page).toHaveURL(/#\/galaxy\/mandalore$/);
   await expect(page.getByRole("heading", { name: "Mandalore" })).toBeVisible();
 });
+
+test("dossier links and global search navigate between collections", async ({
+  page,
+}) => {
+  await page.goto("./#/people/luke");
+  await page.keyboard.press("Escape");
+  const input = page.getByRole("searchbox", { name: "Filter People" });
+  await expect(input).toBeVisible();
+  const original = await page
+    .getByRole("link", { name: "Luke Skywalker", exact: true })
+    .elementHandle();
+  await input.fill("Luke");
+  await expect(
+    page.getByRole("link", { name: "Leia Organa", exact: true }),
+  ).toBeHidden();
+  await input.fill("");
+  expect(await original!.evaluate((node) => node.isConnected)).toBe(true);
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await page.locator("#saga-query").fill("Grogu");
+  await page
+    .locator(".search-results a")
+    .filter({ hasText: "Grogu" })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Grogu", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.locator(".dossier-links").getByRole("link", { name: /Din Djarin/ }),
+  ).toBeVisible();
+});

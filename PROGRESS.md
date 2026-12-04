@@ -115,3 +115,10 @@ The final desktop and mobile images come from cycle 3. The Pages workflow verifi
 - Phase 1 deployed at `e96d9c9`. Its GitHub Pages workflow succeeded and the public revision matched the commit.
 - Added 57 canonical world records to the data module used by the chart. The rail changes the rendered era and plotted systems. The selector provides a native alternative to the SVG points.
 - The live chart awaits the richer orbit view and resolved related records in the following phases.
+
+### Phase 3 · Dossiers and search
+
+- Phase 2 deployed at `6d75a0b`. The Pages workflow succeeded and the public revision matched the commit.
+- Published a lazy JSON catalogue containing 142 people, 32 factions, 57 worlds, 47 vehicles and 63 Chronicle records. A build check validates schema fields and cross-collection references. Fleet and Chronicle use browsable dossier layouts while their specialist views are built.
+- People and Factions filter by era. Keyed directory rows survive typing and selection. Dossiers link people, factions, worlds, craft and events, with source references. Global search reads a compact name index.
+- Open work includes individual source verification, additional faction seals, expanded orbital render profiles, fleet schematics and the two-axis Chronicle.

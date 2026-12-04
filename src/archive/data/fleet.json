@@ -1,0 +1,906 @@
+[
+  {
+    "id": "x-wing",
+    "name": "T-65B X-wing",
+    "role": "Multirole starfighter",
+    "eras": ["empire", "rebellion", "new"],
+    "description": "The S-foils open for combat and close in cruise. Luke Skywalker flew Red Five in the trench at Yavin with R2-D2 in the astromech socket.",
+    "links": [
+      ["people", "luke", "Related record"],
+      ["people", "wedge", "Related record"],
+      ["factions", "rebel", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/x-wing-starfighter",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Incom Corporation",
+    "lengthM": 12.5,
+    "appearances": ["ep4", "ep5", "ep6", "rogue-one"]
+  },
+  {
+    "id": "falcon",
+    "name": "Millennium Falcon",
+    "role": "Modified YT-1300 light freighter",
+    "eras": ["empire", "rebellion", "first"],
+    "description": "The cockpit is offset from the Falcon's broad hull and twin forward mandibles. Lando and Han each flew it before it became one of the few Rebel ships able to reach the second Death Star's core.",
+    "links": [
+      ["people", "han", "Related record"],
+      ["people", "lando", "Related record"],
+      ["people", "chewbacca", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/millennium-falcon",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Corellian Engineering Corporation",
+    "lengthM": 34.75,
+    "appearances": ["solo", "ep4", "ep5", "ep6", "ep7", "ep8", "ep9"]
+  },
+  {
+    "id": "tie-fighter",
+    "name": "TIE/ln fighter",
+    "role": "Short-range Imperial fighter",
+    "eras": ["empire", "rebellion", "new"],
+    "description": "An Imperial pilot sits in a small pod between solar array wings. The fighter's lack of a hyperdrive makes it dependent on a base or carrier.",
+    "links": [
+      ["factions", "empire", "Related record"],
+      ["fleet", "star-destroyer", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tie-fighter",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Sienar Fleet Systems",
+    "lengthM": 7.24,
+    "appearances": ["rebels-1", "ep4", "ep5", "ep6"]
+  },
+  {
+    "id": "star-destroyer",
+    "name": "Imperial-class Star Destroyer",
+    "role": "Capital warship",
+    "eras": ["empire", "rebellion", "new"],
+    "description": "The wedge hull carries troops, fighters and smaller craft while concentrating batteries ahead. These ships supported both orbital campaigns and Imperial policing.",
+    "links": [
+      ["factions", "empire", "Related record"],
+      ["people", "tarkin", "Related record"],
+      ["fleet", "tie-fighter", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/imperial-star-destroyer",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Drive Yards",
+    "lengthM": 1600.0,
+    "appearances": ["rogue-one", "ep4", "ep5", "ep6"]
+  },
+  {
+    "id": "death-star",
+    "name": "Death Star",
+    "role": "Imperial mobile battle station",
+    "eras": ["empire", "rebellion"],
+    "description": "The first battle station concentrated its weapon in a dish cut into the northern hemisphere. Galen Erso's design gave the Rebels a vulnerability they could reach with a starfighter.",
+    "links": [
+      ["people", "krennic", "Related record"],
+      ["people", "galen", "Related record"],
+      ["worlds", "yavin", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/death-star",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Galactic Empire",
+    "lengthM": 160000.0,
+    "appearances": ["rogue-one", "ep4", "battle-yavin"],
+    "note": "The measured axis is the station diameter."
+  },
+  {
+    "id": "death-star-2",
+    "name": "Second Death Star",
+    "role": "Imperial mobile battle station",
+    "eras": ["rebellion"],
+    "description": "The Empire built the second station above Endor while a surface shield protected it. Its weapon was operational before the hull was complete.",
+    "links": [
+      ["people", "palpatine", "Related record"],
+      ["worlds", "endor", "Seen at"],
+      ["fleet", "death-star", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/second-death-star",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Galactic Empire",
+    "lengthM": 200000.0,
+    "appearances": ["ep6", "battle-endor"],
+    "note": "The measured axis is the station diameter."
+  },
+  {
+    "id": "at-at",
+    "name": "AT-AT walker",
+    "role": "Heavy armoured transport",
+    "eras": ["empire", "rebellion", "new"],
+    "description": "The four-legged transport carried troops while its elevated cockpit housed weapons for ground assault. Veers used walkers to approach Echo Base across the snow.",
+    "links": [
+      ["people", "veers", "Related record"],
+      ["worlds", "hoth", "Seen at"],
+      ["factions", "empire", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/at-at-walker",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Drive Yards",
+    "lengthM": 25.9,
+    "appearances": ["ep5", "ep6", "rebels-4"]
+  },
+  {
+    "id": "at-st",
+    "name": "AT-ST walker",
+    "role": "Scout walker",
+    "eras": ["empire", "rebellion", "new"],
+    "description": "The two-legged walker supported patrols and more heavily armoured vehicles. On Endor its crews operated among trees that limited visibility and movement.",
+    "links": [
+      ["worlds", "endor", "Seen at"],
+      ["worlds", "sorgan", "Seen at"],
+      ["factions", "empire", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/at-st-walker",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Drive Yards",
+    "lengthM": 6.4,
+    "appearances": ["ep5", "ep6", "mandalorian-1"]
+  },
+  {
+    "id": "snowspeeder",
+    "name": "T-47 airspeeder",
+    "role": "Converted atmospheric patrol craft",
+    "eras": ["rebellion"],
+    "description": "The Rebels adapted this utility craft to operate in the cold of Hoth. Its rear gunner could use the tow cable against the legs of Imperial walkers.",
+    "links": [
+      ["people", "luke", "Related record"],
+      ["worlds", "hoth", "Seen at"],
+      ["fleet", "at-at", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/t-47-airspeeder",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Incom Corporation",
+    "lengthM": 5.3,
+    "appearances": ["ep5", "battle-hoth"]
+  },
+  {
+    "id": "y-wing",
+    "name": "BTL-A4 Y-wing",
+    "role": "Attack starfighter and bomber",
+    "eras": ["empire", "rebellion"],
+    "description": "The Alliance used Y-wings when it needed fighter crews to carry heavy ordnance. At Scarif their ion torpedoes helped disable a Star Destroyer.",
+    "links": [
+      ["factions", "rebel", "Related record"],
+      ["worlds", "scarif", "Seen at"],
+      ["worlds", "yavin", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/btl-a4-y-wing",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Koensayr Manufacturing",
+    "lengthM": 16.24,
+    "appearances": ["rogue-one", "ep4", "ep6"]
+  },
+  {
+    "id": "a-wing",
+    "name": "RZ-1 A-wing",
+    "role": "High-speed interceptor",
+    "eras": ["empire", "rebellion"],
+    "description": "The A-wing's tightly packaged hull and powerful engines made it suited to interception. Arvel Crynyd's damaged fighter struck the Executor's bridge at Endor.",
+    "links": [
+      ["fleet", "executor", "Related vehicle"],
+      ["factions", "rebel", "Related record"],
+      ["worlds", "endor", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/a-wing-fighter",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Alliance Underground Engineering",
+    "lengthM": 6.9,
+    "appearances": ["rebels-1", "ep6"]
+  },
+  {
+    "id": "b-wing",
+    "name": "A/SF-01 B-wing",
+    "role": "Heavy assault starfighter",
+    "eras": ["empire", "rebellion"],
+    "description": "A narrow hull rotates around the pilot's cockpit, letting the wings carry weapons without rotating the pilot's view. The Alliance used the design in the battle at Endor.",
+    "links": [
+      ["people", "hera", "Related record"],
+      ["factions", "rebel", "Related record"],
+      ["worlds", "endor", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/b-wing-fighter",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Slayn & Korpil",
+    "lengthM": 16.9,
+    "appearances": ["rebels-2", "ep6"]
+  },
+  {
+    "id": "t70",
+    "name": "T-70 X-wing",
+    "role": "Multirole Resistance starfighter",
+    "eras": ["first"],
+    "description": "The Resistance relied on a later X-wing with split engine housings and redesigned S-foils. Poe Dameron flew the type against the First Order at Starkiller Base.",
+    "links": [
+      ["people", "poe", "Related record"],
+      ["people", "bb8", "Related record"],
+      ["fleet", "x-wing", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/resistance-x-wing",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Incom-FreiTek",
+    "lengthM": 12.49,
+    "appearances": ["ep7", "ep8", "ep9"]
+  },
+  {
+    "id": "tie-advanced",
+    "name": "TIE Advanced x1",
+    "role": "Prototype Imperial fighter",
+    "eras": ["empire", "rebellion"],
+    "description": "Vader's fighter carries bent panel wings and systems found on few other early TIE craft. He used it to pursue Rebel fighters in the Death Star trench.",
+    "links": [
+      ["people", "vader", "Related record"],
+      ["worlds", "yavin", "Seen at"],
+      ["fleet", "tie-fighter", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tie-advanced-x1",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Sienar Fleet Systems",
+    "lengthM": 9.2,
+    "appearances": ["rebels-2", "ep4"]
+  },
+  {
+    "id": "tie-interceptor",
+    "name": "TIE interceptor",
+    "role": "Fast Imperial interceptor",
+    "eras": ["rebellion", "new"],
+    "description": "The pointed wing panels leave clear lines for the guns mounted at their tips. Imperial units fielded these fighters at Endor and remnants retained them afterward.",
+    "links": [
+      ["fleet", "tie-fighter", "Related vehicle"],
+      ["worlds", "endor", "Seen at"],
+      ["people", "gideon", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tie-interceptor",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Sienar Fleet Systems",
+    "lengthM": 9.6,
+    "appearances": ["ep6", "mandalorian-3"]
+  },
+  {
+    "id": "tie-bomber",
+    "name": "TIE bomber",
+    "role": "Imperial strike craft",
+    "eras": ["empire", "rebellion"],
+    "description": "The side-by-side pods separate the crew and payload. The Empire used bombers to flush the Falcon out of the Hoth asteroid field.",
+    "links": [
+      ["fleet", "tie-fighter", "Related vehicle"],
+      ["worlds", "hoth", "Seen at"],
+      ["people", "vader", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tie-bomber",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Sienar Fleet Systems",
+    "lengthM": 7.9,
+    "appearances": ["ep5", "rebels-3"]
+  },
+  {
+    "id": "tantive",
+    "name": "Tantive IV",
+    "role": "CR90 corvette and diplomatic transport",
+    "eras": ["fall", "rebellion"],
+    "description": "The corvette carried the stolen Death Star plans away from Scarif with Leia aboard. It was captured over Tatooine after her crew launched an escape pod carrying two droids.",
+    "links": [
+      ["people", "leia", "Related record"],
+      ["people", "bail", "Related record"],
+      ["worlds", "tatooine", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tantive-iv",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Corellian Engineering Corporation",
+    "lengthM": 150.0,
+    "appearances": ["ep3", "rogue-one", "ep4"]
+  },
+  {
+    "id": "executor",
+    "name": "Executor",
+    "role": "Executor-class Star Dreadnought",
+    "eras": ["rebellion"],
+    "description": "Vader's flagship commanded the pursuit after Hoth. At Endor, damage to its bridge sent it into the surface of the second Death Star.",
+    "links": [
+      ["people", "vader", "Related record"],
+      ["people", "piett", "Related record"],
+      ["fleet", "death-star-2", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/executor",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Drive Yards",
+    "lengthM": 19000.0,
+    "appearances": ["ep5", "ep6"]
+  },
+  {
+    "id": "home-one",
+    "name": "Home One",
+    "role": "Mon Calamari command cruiser",
+    "eras": ["rebellion"],
+    "description": "Admiral Ackbar coordinated the fleet at Endor from Home One. The cruiser carried command and hangar facilities used for the Alliance's main attack.",
+    "links": [
+      ["people", "ackbar", "Related record"],
+      ["worlds", "endor", "Seen at"],
+      ["factions", "rebel", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/home-one",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Mon Calamari Shipyards",
+    "lengthM": 1300.0,
+    "appearances": ["ep6", "battle-endor"]
+  },
+  {
+    "id": "nebulon",
+    "name": "Nebulon-B escort frigate",
+    "role": "Escort and medical frigate",
+    "eras": ["rebellion"],
+    "description": "A long spar joins the forward section to the drives. The Rebels used adapted frigates to escort their fleet and treat casualties after operations such as Hoth.",
+    "links": [
+      ["factions", "rebel", "Related record"],
+      ["worlds", "hoth", "Seen at"],
+      ["fleet", "home-one", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/rebel-medical-frigate",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Drive Yards",
+    "lengthM": 300.0,
+    "appearances": ["ep5", "ep6"]
+  },
+  {
+    "id": "firespray",
+    "name": "Fett’s Firespray gunship",
+    "role": "Modified patrol craft",
+    "eras": ["fall", "rebellion", "new"],
+    "description": "Jango Fett flew the gunship while evading Obi-Wan near Geonosis. Boba inherited it, using it to track the Falcon and returning to it after surviving the sarlacc.",
+    "links": [
+      ["people", "jango", "Related record"],
+      ["people", "boba", "Related record"],
+      ["worlds", "geonosis", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/bobas-fett-starship",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Systems Engineering",
+    "lengthM": 21.5,
+    "appearances": ["ep2", "ep5", "mandalorian-2", "boba-fett"]
+  },
+  {
+    "id": "lambda",
+    "name": "Lambda-class shuttle",
+    "role": "Imperial transport",
+    "eras": ["rebellion", "new"],
+    "description": "Two folding wings flank the taller fin above its cabin. The Rebels used a captured shuttle and clearance codes to approach the Endor landing area.",
+    "links": [
+      ["people", "han", "Related record"],
+      ["worlds", "endor", "Seen at"],
+      ["factions", "empire", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/imperial-shuttle",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Sienar Fleet Systems",
+    "lengthM": 20.0,
+    "appearances": ["ep6", "mandalorian-2"]
+  },
+  {
+    "id": "razor-crest",
+    "name": "Razor Crest",
+    "role": "Surplus patrol gunship",
+    "eras": ["new"],
+    "description": "Din Djarin used the ship as both transport and quarters while hunting bounties. Gideon's forces destroyed it on Tython after Grogu reached the seeing stone.",
+    "links": [
+      ["people", "din", "Related record"],
+      ["people", "grogu", "Related record"],
+      ["worlds", "tython", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/razor-crest",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Manufacturer unconfirmed",
+    "lengthM": 24.43,
+    "appearances": ["mandalorian-1", "mandalorian-2"],
+    "note": "Missing measurements or manufacturer data are marked as unconfirmed."
+  },
+  {
+    "id": "n1-din",
+    "name": "Din Djarin’s N-1",
+    "role": "Modified Naboo starfighter",
+    "eras": ["new"],
+    "description": "Peli Motto helped Din rebuild a Naboo N-1 from an old airframe. The work left it faster and roomier for his companion in the former astromech position.",
+    "links": [
+      ["people", "din", "Related record"],
+      ["people", "grogu", "Related record"],
+      ["fleet", "naboo-fighter", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/the-mandalorians-n-1-starfighter",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Theed Palace Space Vessel Engineering Corps",
+    "lengthM": null,
+    "appearances": ["boba-fett", "mandalorian-3"],
+    "note": "Missing measurements or manufacturer data are marked as unconfirmed."
+  },
+  {
+    "id": "naboo-fighter",
+    "name": "N-1 starfighter",
+    "role": "Naboo defence fighter",
+    "eras": ["fall"],
+    "description": "The bright fuselage extends between tapered engines and a long tail. Naboo pilots used the fighters to reach the Federation control ship during the battle for their home.",
+    "links": [
+      ["people", "anakin", "Related record"],
+      ["worlds", "naboo", "Seen at"],
+      ["factions", "trade-federation", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/n-1-starfighter",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Theed Palace Space Vessel Engineering Corps",
+    "lengthM": 11.0,
+    "appearances": ["ep1", "battle-naboo"]
+  },
+  {
+    "id": "naboo-yacht",
+    "name": "Naboo Royal Starship",
+    "role": "J-type royal transport",
+    "eras": ["fall"],
+    "description": "The polished royal ship carried Queen Amidala away from Naboo. Damage from the blockade forced it to stop on Tatooine despite R2-D2's repairs.",
+    "links": [
+      ["people", "padme", "Related record"],
+      ["people", "r2d2", "Related record"],
+      ["worlds", "tatooine", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/naboo-royal-starship",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Theed Palace Space Vessel Engineering Corps",
+    "lengthM": 76.0,
+    "appearances": ["ep1"]
+  },
+  {
+    "id": "venator",
+    "name": "Venator-class Star Destroyer",
+    "role": "Republic carrier and capital ship",
+    "eras": ["fall", "empire"],
+    "description": "The Venator's central flight deck allowed it to launch Republic fighters in large numbers. Some remained in service as the Empire began replacing the clone military.",
+    "links": [
+      ["factions", "republic", "Related record"],
+      ["factions", "clone-army", "Related record"],
+      ["people", "anakin", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/venator-class-star-destroyer",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Drive Yards",
+    "lengthM": 1137.0,
+    "appearances": ["ep3", "clone-wars-film", "bad-batch-1"]
+  },
+  {
+    "id": "acclamator",
+    "name": "Acclamator-class assault ship",
+    "role": "Troop assault transport",
+    "eras": ["fall", "empire"],
+    "description": "The Republic used these ships to bring clone formations and equipment to a battle at once. They arrived over Geonosis when Yoda took command of the new army.",
+    "links": [
+      ["people", "yoda", "Related record"],
+      ["factions", "clone-army", "Related record"],
+      ["worlds", "geonosis", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/acclamator-class-assault-ship",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Rothana Heavy Engineering",
+    "lengthM": 752.0,
+    "appearances": ["ep2", "battle-geonosis"]
+  },
+  {
+    "id": "invisible-hand",
+    "name": "Invisible Hand",
+    "role": "Providence-class Separatist flagship",
+    "eras": ["fall"],
+    "description": "Grievous used the carrier as a flagship during the attack on Coruscant. Anakin and Obi-Wan reached the Chancellor aboard it before the ship began falling toward the capital.",
+    "links": [
+      ["people", "grievous", "Related record"],
+      ["people", "anakin", "Related record"],
+      ["worlds", "coruscant", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/invisible-hand",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Free Dac Volunteers Engineering Corps",
+    "lengthM": 1088.0,
+    "appearances": ["ep3"]
+  },
+  {
+    "id": "lucrehulk",
+    "name": "Lucrehulk-class battleship",
+    "role": "Converted commerce battleship",
+    "eras": ["fall"],
+    "description": "The Trade Federation armed a large freighter hull with hangars and a central core ship. At Naboo a control vessel directed the droids fighting on the surface until it was destroyed.",
+    "links": [
+      ["factions", "trade-federation", "Related record"],
+      ["worlds", "naboo", "Seen at"],
+      ["people", "nute", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/trade-federation-battleship",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Hoersch-Kessel Drive",
+    "lengthM": 3170.0,
+    "appearances": ["ep1", "clone-wars-film"]
+  },
+  {
+    "id": "delta7",
+    "name": "Delta-7 Jedi starfighter",
+    "role": "Short-range Jedi interceptor",
+    "eras": ["fall"],
+    "description": "The light wedge carried a Jedi pilot and used a separate ring for long-range travel. Obi-Wan took one to Kamino while investigating an assassination attempt.",
+    "links": [
+      ["people", "obi-wan", "Related record"],
+      ["worlds", "kamino", "Seen at"],
+      ["factions", "jedi", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jedi-starfighter",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Systems Engineering",
+    "lengthM": 8.0,
+    "appearances": ["ep2", "clone-wars-1"]
+  },
+  {
+    "id": "eta2",
+    "name": "Eta-2 Actis interceptor",
+    "role": "Clone Wars Jedi interceptor",
+    "eras": ["fall"],
+    "description": "Jedi pilots used this compact successor to the Delta-7 in fleet combat. Anakin and Obi-Wan flew Actis fighters into the battle above Coruscant.",
+    "links": [
+      ["people", "anakin", "Related record"],
+      ["people", "obi-wan", "Related record"],
+      ["worlds", "coruscant", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jedi-interceptor",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat Systems Engineering",
+    "lengthM": 5.47,
+    "appearances": ["ep3"]
+  },
+  {
+    "id": "laat",
+    "name": "LAAT/i gunship",
+    "role": "Republic infantry assault transport",
+    "eras": ["fall", "empire"],
+    "description": "The gunship put clone infantry directly into contested landing zones. A formation of them reached the arena on Geonosis when the surviving Jedi were surrounded.",
+    "links": [
+      ["worlds", "geonosis", "Seen at"],
+      ["factions", "clone-army", "Related record"],
+      ["people", "yoda", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/republic-gunship",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Rothana Heavy Engineering",
+    "lengthM": 17.69,
+    "appearances": ["ep2", "ep3", "clone-wars-film"]
+  },
+  {
+    "id": "at-te",
+    "name": "AT-TE walker",
+    "role": "Republic heavy ground vehicle",
+    "eras": ["fall", "empire"],
+    "description": "Six legs give the walker a low stance and stability on broken terrain. Retired clones later converted one to a mobile home on Seelos.",
+    "links": [
+      ["people", "rex", "Related record"],
+      ["worlds", "geonosis", "Seen at"],
+      ["factions", "clone-army", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/at-te-walker",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Rothana Heavy Engineering",
+    "lengthM": 13.2,
+    "appearances": ["ep2", "ep3", "clone-wars-film", "rebels-2"]
+  },
+  {
+    "id": "ghost",
+    "name": "Ghost",
+    "role": "Modified VCX-100 light freighter",
+    "eras": ["empire", "rebellion", "new"],
+    "description": "Hera used the Ghost as a home, freighter and mobile Rebel operations base. Its stern could carry a detachable shuttle used for scouting and missions of its own.",
+    "links": [
+      ["people", "hera", "Related record"],
+      ["people", "kanan", "Related record"],
+      ["people", "chopper", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/the-ghost",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Corellian Engineering Corporation",
+    "lengthM": 43.9,
+    "appearances": ["rebels-1", "ep9", "ahsoka-1"]
+  },
+  {
+    "id": "phantom",
+    "name": "Phantom",
+    "role": "Detachable auxiliary shuttle",
+    "eras": ["empire"],
+    "description": "The first Phantom docked in the Ghost and expanded its crew's reach. Hera's cell used it when a smaller craft could go where the freighter would be noticed.",
+    "links": [
+      ["fleet", "ghost", "Related vehicle"],
+      ["people", "hera", "Related record"],
+      ["people", "ezra", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/phantom",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Corellian Engineering Corporation",
+    "lengthM": 11.63,
+    "appearances": ["rebels-1", "rebels-3"]
+  },
+  {
+    "id": "marauder",
+    "name": "Marauder",
+    "role": "Modified Omicron-class attack shuttle",
+    "eras": ["fall", "empire"],
+    "description": "Clone Force 99 used the Marauder as its transport and mobile base. Tech's flying and repairs kept the group moving after they left military service.",
+    "links": [
+      ["people", "tech", "Related record"],
+      ["people", "hunter", "Related record"],
+      ["factions", "bad-batch", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/marauder",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Manufacturer unconfirmed",
+    "lengthM": null,
+    "appearances": [
+      "clone-wars-7",
+      "bad-batch-1",
+      "bad-batch-2",
+      "bad-batch-3"
+    ],
+    "note": "Missing measurements or manufacturer data are marked as unconfirmed."
+  },
+  {
+    "id": "onyx-cinder",
+    "name": "Onyx Cinder",
+    "role": "Armoured pirate-owned starship",
+    "eras": ["new"],
+    "description": "The Cinder sat buried on At Attin until four children woke its old first mate. Its cargo, origins and route home made it valuable to the pirates who pursued them.",
+    "links": [
+      ["worlds", "at-attin", "Seen at"],
+      ["people", "fern", "Related record"],
+      ["people", "sm33", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/onyx-cinder",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Manufacturer unconfirmed",
+    "lengthM": null,
+    "appearances": ["skeleton-crew"],
+    "note": "Missing measurements or manufacturer data are marked as unconfirmed."
+  },
+  {
+    "id": "supremacy",
+    "name": "Supremacy",
+    "role": "Mega-class First Order flagship",
+    "eras": ["first"],
+    "description": "Snoke's flagship housed crews, captured prisoners and industrial facilities across an exceptionally wide hull. The Raddus cut through the ship while its escape transports approached Crait.",
+    "links": [
+      ["people", "snoke", "Related record"],
+      ["fleet", "raddus", "Related vehicle"],
+      ["worlds", "crait", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/supremacy",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "First Order",
+    "lengthM": 13000.0,
+    "appearances": ["ep8"],
+    "note": "Comparison uses fore-to-aft length. Its much larger wingspan is a different measurement."
+  },
+  {
+    "id": "raddus",
+    "name": "Raddus",
+    "role": "MC85 Star Cruiser",
+    "eras": ["first"],
+    "description": "The Resistance used the cruiser as its flagship when the First Order found its fleet. Vice Admiral Holdo stayed aboard after the remaining crews took evacuation transports.",
+    "links": [
+      ["people", "holdo", "Related record"],
+      ["fleet", "supremacy", "Related vehicle"],
+      ["worlds", "dqar", "Seen at"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/raddus",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Mon Calamari Shipyards and Corellian Engineering Corporation",
+    "lengthM": 3438.37,
+    "appearances": ["ep8"]
+  },
+  {
+    "id": "at-m6",
+    "name": "AT-M6 walker",
+    "role": "First Order siege walker",
+    "eras": ["first"],
+    "description": "The siege walker supported the First Order's ground advance on Crait. Its front legs braced the vehicle as it carried heavier weapons than the Empire's earlier walkers.",
+    "links": [
+      ["worlds", "crait", "Seen at"],
+      ["factions", "first-order", "Related record"],
+      ["fleet", "at-at", "Related vehicle"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/at-m6-walker",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat-Entralla Engineering",
+    "lengthM": 36.18,
+    "appearances": ["ep8", "battle-crait"]
+  },
+  {
+    "id": "xyston",
+    "name": "Xyston-class Star Destroyer",
+    "role": "Sith Eternal capital ship",
+    "eras": ["first"],
+    "description": "The hidden fleet at Exegol comprised destroyers armed to threaten worlds individually. The Resistance reached the fleet before the ships could navigate out in formation.",
+    "links": [
+      ["worlds", "exegol", "Seen at"],
+      ["people", "palpatine", "Related record"],
+      ["factions", "final-order", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/xyston-class-star-destroyer",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Sith Eternal",
+    "lengthM": 2406.0,
+    "appearances": ["ep9", "battle-exegol"]
+  },
+  {
+    "id": "resurgent",
+    "name": "Resurgent-class Star Destroyer",
+    "role": "First Order capital warship",
+    "eras": ["first"],
+    "description": "The First Order took the Star Destroyer profile into a much larger hull. Kylo Ren pursued the map to Luke Skywalker from the Finalizer, a ship of this class.",
+    "links": [
+      ["people", "kylo", "Related record"],
+      ["people", "hux", "Related record"],
+      ["factions", "first-order", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/resurgent-class-star-destroyer",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Kuat-Entralla Engineering",
+    "lengthM": 2915.81,
+    "appearances": ["ep7", "ep8", "ep9"]
+  },
+  {
+    "id": "u-wing",
+    "name": "UT-60D U-wing",
+    "role": "Assault transport and gunship",
+    "eras": ["empire", "rebellion"],
+    "description": "The U-wing carries a ground team and swings its long wings out in flight. Rebel crews landed troops through the fighting on Scarif.",
+    "links": [
+      ["worlds", "scarif", "Seen at"],
+      ["people", "cassian", "Related record"],
+      ["factions", "rebel", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ut-60d-u-wing",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Incom Corporation",
+    "lengthM": 23.99,
+    "appearances": ["andor-2", "rogue-one"]
+  },
+  {
+    "id": "gr75",
+    "name": "GR-75 medium transport",
+    "role": "Rebel cargo and evacuation ship",
+    "eras": ["rebellion"],
+    "description": "The transport carried cargo containers beneath a protective hull. At Hoth converted transports carried personnel away while the ion cannon opened a path past the blockade.",
+    "links": [
+      ["worlds", "hoth", "Seen at"],
+      ["people", "rieekan", "Related record"],
+      ["factions", "rebel", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/rebel-transport",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Gallofree Yards",
+    "lengthM": 90.0,
+    "appearances": ["ep5", "ep6"]
+  },
+  {
+    "id": "mtt",
+    "name": "Multi-Troop Transport",
+    "role": "Armoured battle droid carrier",
+    "eras": ["fall"],
+    "description": "The Federation used these armoured transports to carry ranks of folded battle droids. Vehicles opened their forward doors to deploy formations against the Gungan army.",
+    "links": [
+      ["worlds", "naboo", "Seen at"],
+      ["factions", "trade-federation", "Related record"],
+      ["people", "nute", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/multi-troop-transport",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Baktoid Armor Workshop",
+    "lengthM": 31.0,
+    "appearances": ["ep1", "ep3"]
+  },
+  {
+    "id": "aat",
+    "name": "Armored Assault Tank",
+    "role": "Repulsorlift ground tank",
+    "eras": ["fall"],
+    "description": "A hovering hull keeps this vehicle above uneven ground while a turret carries its main gun. Droids drove the tanks during the occupation of Naboo.",
+    "links": [
+      ["factions", "trade-federation", "Related record"],
+      ["worlds", "naboo", "Seen at"],
+      ["people", "nute", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/armored-assault-tank",
+      "https://dk.com/en-us/products/9780744020571-star-wars-complete-vehicles-new-edition"
+    ],
+    "manufacturer": "Baktoid Armor Workshop",
+    "lengthM": 9.75,
+    "appearances": ["ep1", "battle-naboo"]
+  }
+]

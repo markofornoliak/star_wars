@@ -10,3 +10,10 @@
 ## Chart method
 
 The map uses the 2025 Lucasfilm grid appendix, with cell-centred placement and small visual offsets for shared cells. Region contours and the five named hyperspace lanes are schematic. Positions without a grid are omitted from the drawing and remain in the system selector when their era is selected. Sector values in parentheses follow the appendix's own subsector labels where present.
+
+## Dossier references
+
+Each JSON record carries source pointers for checking its text and data. A structural check verifies that pointers are present and internal cross-links resolve. This does not certify that every external source URL resolves or that every individual assertion has been independently corroborated. The detailed Lucasfilm viewing guide, the Databank and the DK reference volumes were used as editorial anchors. Dossiers retain uncertainties on first appearances where publication and later canon continuity differ.
+
+- [Star Wars Complete Vehicles, New Edition](https://www.penguinrandomhouseretail.com/book/?isbn=9780744020571) anchors specifications. A published dimension is included only with its axis identified where the craft has conflicting length, width, or height conventions.
+- [Lucasfilm Databank, including Maul – Shadow Lord and The Mandalorian and Grogu](https://www.starwars.com/databank) anchors the 2026 records.

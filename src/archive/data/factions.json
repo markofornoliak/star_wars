@@ -1,0 +1,569 @@
+[
+  {
+    "id": "rebel",
+    "name": "Rebel Alliance",
+    "role": "Insurgent coalition",
+    "eras": ["empire", "rebellion"],
+    "description": "Local groups opposed the Empire before they shared a military command. The Alliance used the Death Star plans at Yavin and brought its fleet together again for Endor.",
+    "links": [
+      ["people", "mon", "Related person"],
+      ["people", "leia", "Related person"],
+      ["worlds", "yavin", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/rebel-alliance",
+      "https://starwars.fandom.com/wiki/Rebel_Alliance"
+    ],
+    "appearances": ["andor-2", "rebels-3", "rogue-one", "ep4", "ep5", "ep6"]
+  },
+  {
+    "id": "republic",
+    "name": "Galactic Republic",
+    "role": "Galactic government",
+    "eras": ["high", "fall"],
+    "description": "The Republic governed from Coruscant through the Galactic Senate. The Clone Wars concentrated power in the Chancellor's office until Palpatine could turn the state into an Empire.",
+    "links": [
+      ["people", "padme", "Related person"],
+      ["people", "palpatine", "Related person"],
+      ["worlds", "coruscant", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/galactic-republic",
+      "https://starwars.fandom.com/wiki/Galactic_Republic"
+    ],
+    "appearances": ["ep1", "ep2", "ep3", "acolyte"]
+  },
+  {
+    "id": "jedi",
+    "name": "Jedi Order",
+    "role": "Order of Force practitioners",
+    "eras": [
+      "dawn",
+      "old",
+      "high",
+      "fall",
+      "empire",
+      "rebellion",
+      "new",
+      "first",
+      "order"
+    ],
+    "description": "The Jedi protected the Republic and trained new members in the Force. Order 66 broke the institution, while survivors carried its practices into later eras.",
+    "links": [
+      ["people", "yoda", "Related person"],
+      ["people", "obi-wan", "Related person"],
+      ["worlds", "ilum", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jedi-order",
+      "https://starwars.fandom.com/wiki/Jedi_Order"
+    ],
+    "appearances": ["ep1", "ep3", "ep5", "ep8"]
+  },
+  {
+    "id": "sith",
+    "name": "Sith Order",
+    "role": "Order of dark-side practitioners",
+    "eras": ["dawn", "old", "high", "fall", "empire", "rebellion", "first"],
+    "description": "The Sith pursued power through the dark side of the Force. Sidious turned the Clone Wars into a way to eliminate the Jedi and eventually sought a return from Exegol.",
+    "links": [
+      ["people", "palpatine", "Related person"],
+      ["people", "vader", "Related person"],
+      ["worlds", "exegol", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/sith-order",
+      "https://starwars.fandom.com/wiki/Sith_Order"
+    ],
+    "appearances": ["ep1", "ep3", "ep6", "ep9"]
+  },
+  {
+    "id": "separatists",
+    "name": "Confederacy of Independent Systems",
+    "role": "Separatist government and military",
+    "eras": ["fall"],
+    "description": "Dooku organized secessionist worlds and industrial suppliers into a rival government. Its armies relied on droid production, including the factories on Geonosis.",
+    "links": [
+      ["people", "dooku", "Related person"],
+      ["people", "grievous", "Related person"],
+      ["worlds", "geonosis", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/confederacy-of-independent-systems",
+      "https://starwars.fandom.com/wiki/Confederacy_of_Independent_Systems"
+    ],
+    "appearances": ["ep2", "clone-wars-film", "ep3"]
+  },
+  {
+    "id": "trade-federation",
+    "name": "Trade Federation",
+    "role": "Commercial and military consortium",
+    "eras": ["fall"],
+    "description": "The Federation used its fleet to blockade Naboo. Despite that defeat, its leaders retained resources that later served the Separatist war effort.",
+    "links": [
+      ["people", "nute", "Related person"],
+      ["worlds", "naboo", "Related location"],
+      ["factions", "separatists", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/trade-federation",
+      "https://starwars.fandom.com/wiki/Trade_Federation"
+    ],
+    "appearances": ["ep1", "ep2", "clone-wars-1", "ep3"]
+  },
+  {
+    "id": "banking-clan",
+    "name": "InterGalactic Banking Clan",
+    "role": "Interstellar financial institution",
+    "eras": ["fall"],
+    "description": "The Banking Clan financed governments on both sides of the Clone Wars. A crisis over its funds eventually gave Palpatine control over the institution.",
+    "links": [
+      ["people", "palpatine", "Related person"],
+      ["factions", "republic", "Related faction"],
+      ["factions", "separatists", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/intergalactic-banking-clan",
+      "https://starwars.fandom.com/wiki/InterGalactic_Banking_Clan"
+    ],
+    "appearances": ["ep2", "clone-wars-6"]
+  },
+  {
+    "id": "clone-army",
+    "name": "Grand Army of the Republic",
+    "role": "Clone military force",
+    "eras": ["fall", "empire"],
+    "description": "The Republic fielded clones made from Jango Fett's genetic template. Their inhibitor chips helped turn the army against its Jedi commanders at the end of the Clone Wars.",
+    "links": [
+      ["people", "jango", "Related person"],
+      ["people", "rex", "Related person"],
+      ["worlds", "kamino", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/grand-army-of-the-republic",
+      "https://starwars.fandom.com/wiki/Grand_Army_of_the_Republic"
+    ],
+    "appearances": ["ep2", "clone-wars-film", "ep3", "bad-batch-1"]
+  },
+  {
+    "id": "empire",
+    "name": "Galactic Empire",
+    "role": "Centralized Imperial government",
+    "eras": ["fall", "empire", "rebellion", "new"],
+    "description": "Palpatine reorganized the Republic around his own rule. Its fleets enforced Imperial power even as survivors of the regime competed for control after Endor.",
+    "links": [
+      ["people", "palpatine", "Related person"],
+      ["people", "tarkin", "Related person"],
+      ["fleet", "star-destroyer", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/galactic-empire",
+      "https://starwars.fandom.com/wiki/Galactic_Empire"
+    ],
+    "appearances": [
+      "ep3",
+      "kenobi",
+      "andor-1",
+      "rogue-one",
+      "ep4",
+      "ep5",
+      "ep6"
+    ]
+  },
+  {
+    "id": "inquisitorius",
+    "name": "Imperial Inquisitorius",
+    "role": "Imperial Jedi hunters",
+    "eras": ["empire"],
+    "description": "Vader used the Inquisitors to hunt survivors of the Jedi purge. Some of the hunters had themselves been Jedi before the Empire recruited them.",
+    "links": [
+      ["people", "grand-inquisitor", "Related person"],
+      ["people", "reva", "Related person"],
+      ["people", "barriss", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/imperial-inquisitorius",
+      "https://starwars.fandom.com/wiki/Imperial_Inquisitorius"
+    ],
+    "appearances": ["rebels-1", "kenobi", "tales-empire"]
+  },
+  {
+    "id": "hutt-cartel",
+    "name": "Hutt Cartel",
+    "role": "Criminal network of Hutt families",
+    "eras": ["fall", "empire", "rebellion", "new"],
+    "description": "Hutt families maintained influence through smuggling, protection and territorial agreements. Jabba held court on Tatooine, where his death later opened a contest over his holdings.",
+    "links": [
+      ["people", "jabba", "Related person"],
+      ["people", "rotta", "Related person"],
+      ["worlds", "tatooine", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/hutt-cartel",
+      "https://starwars.fandom.com/wiki/Hutt_Cartel"
+    ],
+    "appearances": ["clone-wars-film", "ep6", "boba-fett", "mandalorian-grogu"]
+  },
+  {
+    "id": "guild",
+    "name": "Bounty Hunters’ Guild",
+    "role": "Bounty brokers and contractors",
+    "eras": ["rebellion", "new"],
+    "description": "Guild agents distributed commissions and mediated terms between hunters and clients. Nevarro's chapter became involved in an Imperial attempt to take Grogu.",
+    "links": [
+      ["people", "greef", "Related person"],
+      ["people", "din", "Related person"],
+      ["worlds", "nevarro", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/bounty-hunters-guild",
+      "https://starwars.fandom.com/wiki/Bounty_Hunters’_Guild"
+    ],
+    "appearances": ["ep5", "mandalorian-1", "mandalorian-2"]
+  },
+  {
+    "id": "crimson-dawn",
+    "name": "Crimson Dawn",
+    "role": "Criminal syndicate",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Maul directed the syndicate from behind figures such as Dryden Vos. Qi'ra inherited a leading position after Dryden's death on Savareen.",
+    "links": [
+      ["people", "maul", "Related person"],
+      ["people", "dryden", "Related person"],
+      ["people", "qira", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/crimson-dawn",
+      "https://starwars.fandom.com/wiki/Crimson_Dawn"
+    ],
+    "appearances": ["solo"]
+  },
+  {
+    "id": "black-sun",
+    "name": "Black Sun",
+    "role": "Criminal syndicate",
+    "eras": ["fall", "empire"],
+    "description": "Black Sun supplied power and resources to the Shadow Collective after Maul coerced its leadership. Its members operated from the Outer Rim, including Mustafar.",
+    "links": [
+      ["people", "maul", "Related person"],
+      ["worlds", "mustafar", "Related location"],
+      ["factions", "crimson-dawn", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/black-sun",
+      "https://starwars.fandom.com/wiki/Black_Sun"
+    ],
+    "appearances": ["clone-wars-5"]
+  },
+  {
+    "id": "pykes",
+    "name": "Pyke Syndicate",
+    "role": "Spice-trafficking syndicate",
+    "eras": ["fall", "empire", "new"],
+    "description": "The Pykes ran spice operations on Kessel and sent shipments across the galaxy. Their expansion into Mos Espa brought them into conflict with Boba Fett.",
+    "links": [
+      ["people", "boba", "Related person"],
+      ["people", "fennec", "Related person"],
+      ["worlds", "kessel", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/pyke-syndicate",
+      "https://starwars.fandom.com/wiki/Pyke_Syndicate"
+    ],
+    "appearances": ["clone-wars-5", "solo", "boba-fett"]
+  },
+  {
+    "id": "death-watch",
+    "name": "Death Watch",
+    "role": "Mandalorian militant faction",
+    "eras": ["fall"],
+    "description": "Death Watch opposed Duchess Satine's pacifist government and sought to restore old practices through force. Its followers split after Maul defeated Pre Vizsla and claimed authority.",
+    "links": [
+      ["people", "bo-katan", "Related person"],
+      ["people", "satine", "Related person"],
+      ["worlds", "mandalore", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/death-watch",
+      "https://starwars.fandom.com/wiki/Death_Watch"
+    ],
+    "appearances": ["clone-wars-2", "clone-wars-5"]
+  },
+  {
+    "id": "clans",
+    "name": "Mandalorian clans",
+    "role": "Clan-based society",
+    "eras": ["old", "fall", "empire", "new"],
+    "description": "Clan and house allegiance shaped Mandalorian politics across different governments. Survivors of the Imperial purge eventually gathered again on Mandalore.",
+    "links": [
+      ["people", "bo-katan", "Related person"],
+      ["people", "din", "Related person"],
+      ["worlds", "mandalore", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mandalorian-clans",
+      "https://starwars.fandom.com/wiki/Mandalorian_clans"
+    ],
+    "appearances": [
+      "clone-wars-2",
+      "rebels-4",
+      "mandalorian-1",
+      "mandalorian-3"
+    ]
+  },
+  {
+    "id": "nightsisters",
+    "name": "Nightsisters",
+    "role": "Dathomiri coven",
+    "eras": ["fall", "empire", "new"],
+    "description": "The Nightsisters used the Force in practices rooted in Dathomir. After a Separatist attack decimated the coven, Morgan Elsbeth sought powerful allies beyond the galaxy.",
+    "links": [
+      ["people", "talzin", "Related person"],
+      ["people", "ventress", "Related person"],
+      ["people", "morgan", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/nightsisters",
+      "https://starwars.fandom.com/wiki/Nightsisters"
+    ],
+    "appearances": ["clone-wars-3", "clone-wars-4", "ahsoka-1"]
+  },
+  {
+    "id": "gungans",
+    "name": "Gungans",
+    "role": "Amphibious society of Naboo",
+    "eras": ["fall"],
+    "description": "The Gungans built cities under Naboo's lakes and kept their own government. An alliance with Queen Amidala brought Gungan troops to the surface during the blockade.",
+    "links": [
+      ["people", "jar-jar", "Related person"],
+      ["people", "boss-nass", "Related person"],
+      ["worlds", "naboo", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/gungans",
+      "https://starwars.fandom.com/wiki/Gungans"
+    ],
+    "appearances": ["ep1", "clone-wars-4"]
+  },
+  {
+    "id": "ewoks",
+    "name": "Ewoks",
+    "role": "Forest Moon communities",
+    "eras": ["rebellion", "first"],
+    "description": "Ewoks lived in villages among the giant trees of Endor's forest moon. They guided Rebel troops to the shield bunker before joining the fight against it.",
+    "links": [
+      ["people", "wicket", "Related person"],
+      ["people", "leia", "Related person"],
+      ["worlds", "endor", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ewoks",
+      "https://starwars.fandom.com/wiki/Ewoks"
+    ],
+    "appearances": ["ep6", "ep9"]
+  },
+  {
+    "id": "wookiees",
+    "name": "Wookiees",
+    "role": "Kashyyyk society and defenders",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "Wookiees defended their home cities during the Clone Wars and later suffered under Imperial rule. Chewbacca carried the conflict beyond Kashyyyk as a pilot for the Rebellion and Resistance.",
+    "links": [
+      ["people", "chewbacca", "Related person"],
+      ["people", "tarfful", "Related person"],
+      ["worlds", "kashyyyk", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/wookiees",
+      "https://starwars.fandom.com/wiki/Wookiees"
+    ],
+    "appearances": ["ep3", "solo", "ep4"]
+  },
+  {
+    "id": "new-republic",
+    "name": "New Republic",
+    "role": "Post-Imperial galactic government",
+    "eras": ["rebellion", "new", "first"],
+    "description": "The Rebellion built a new government while the remnants of the Empire still held worlds and ships. Its leadership struggled to respond as a new military power gathered outside its territory.",
+    "links": [
+      ["people", "mon", "Related person"],
+      ["people", "hera", "Related person"],
+      ["people", "ward", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/new-republic",
+      "https://starwars.fandom.com/wiki/New_Republic"
+    ],
+    "appearances": ["mandalorian-3", "ahsoka-1", "ep7", "mandalorian-grogu"]
+  },
+  {
+    "id": "first-order",
+    "name": "First Order",
+    "role": "Imperial successor state",
+    "eras": ["new", "first"],
+    "description": "The First Order developed out of Imperial forces who escaped the old struggle. It attacked the New Republic directly and forced the Resistance into open war.",
+    "links": [
+      ["people", "snoke", "Related person"],
+      ["people", "hux", "Related person"],
+      ["people", "kylo", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/first-order",
+      "https://starwars.fandom.com/wiki/First_Order"
+    ],
+    "appearances": ["resistance-1", "ep7", "ep8", "ep9"]
+  },
+  {
+    "id": "resistance",
+    "name": "Resistance",
+    "role": "Defence movement led by Leia Organa",
+    "eras": ["first"],
+    "description": "Leia formed a force that could act against the First Order while the New Republic debated the danger. Losses at Crait nearly destroyed it, and volunteers joined its fleet at Exegol.",
+    "links": [
+      ["people", "leia", "Related person"],
+      ["people", "poe", "Related person"],
+      ["worlds", "dqar", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/resistance",
+      "https://starwars.fandom.com/wiki/Resistance"
+    ],
+    "appearances": ["ep7", "ep8", "ep9", "resistance-1"]
+  },
+  {
+    "id": "knights-ren",
+    "name": "Knights of Ren",
+    "role": "Dark-side raiders",
+    "eras": ["first"],
+    "description": "The Knights took their name from Ren and followed Kylo after his break with the Jedi. They later confronted him when he returned to Exegol as Ben Solo.",
+    "links": [
+      ["people", "kylo", "Related person"],
+      ["worlds", "exegol", "Related location"],
+      ["chronicle", "ep9", "Related event"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/knights-of-ren",
+      "https://starwars.fandom.com/wiki/Knights_of_Ren"
+    ],
+    "appearances": ["ep7", "ep9"]
+  },
+  {
+    "id": "final-order",
+    "name": "Final Order",
+    "role": "Palpatine’s hidden Sith fleet",
+    "eras": ["first"],
+    "description": "The Sith kept a new fleet hidden on Exegol. Its destroyers were intended to threaten whole planets until the Resistance and its allies attacked their launch operation.",
+    "links": [
+      ["people", "palpatine", "Related person"],
+      ["worlds", "exegol", "Related location"],
+      ["fleet", "xyston", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/final-order",
+      "https://starwars.fandom.com/wiki/Final_Order"
+    ],
+    "appearances": ["ep9"]
+  },
+  {
+    "id": "partisans",
+    "name": "Partisans",
+    "role": "Militant cells led by Saw Gerrera",
+    "eras": ["empire", "rebellion"],
+    "description": "Saw rejected limits other Rebel leaders placed on their operations. His forces operated around Jedha and took custody of the pilot carrying Galen Erso's message.",
+    "links": [
+      ["people", "saw", "Related person"],
+      ["people", "bodhi", "Related person"],
+      ["worlds", "jedha", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/partisans",
+      "https://starwars.fandom.com/wiki/Partisans"
+    ],
+    "appearances": ["rebels-3", "rogue-one"]
+  },
+  {
+    "id": "guardians",
+    "name": "Guardians of the Whills",
+    "role": "Jedha temple guardians",
+    "eras": ["empire", "rebellion"],
+    "description": "The guardians protected a holy site on Jedha until Imperial occupation displaced them. Chirrut Îmwe still lived by its practices when Rogue One reached the city.",
+    "links": [
+      ["people", "chirrut", "Related person"],
+      ["people", "baze", "Related person"],
+      ["worlds", "jedha", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/guardians-of-the-whills",
+      "https://starwars.fandom.com/wiki/Guardians_of_the_Whills"
+    ],
+    "appearances": ["rogue-one"]
+  },
+  {
+    "id": "new-mandalorians",
+    "name": "New Mandalorians",
+    "role": "Government of Duchess Satine",
+    "eras": ["fall"],
+    "description": "Satine's government made neutrality and pacifism official policy. Death Watch, criminal syndicates and the war outside Mandalore eventually overwhelmed it.",
+    "links": [
+      ["people", "satine", "Related person"],
+      ["people", "bo-katan", "Related person"],
+      ["worlds", "mandalore", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/new-mandalorians",
+      "https://starwars.fandom.com/wiki/New_Mandalorians"
+    ],
+    "appearances": ["clone-wars-2", "clone-wars-5"]
+  },
+  {
+    "id": "isb",
+    "name": "Imperial Security Bureau",
+    "role": "Imperial intelligence and security",
+    "eras": ["empire", "rebellion"],
+    "description": "The Bureau monitored dissent across the Empire and investigated overlapping acts of sabotage. Its officials competed for jurisdiction even as reports pointed to coordinated Rebel activity.",
+    "links": [
+      ["people", "dedra", "Related person"],
+      ["people", "kallus", "Related person"],
+      ["factions", "empire", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/imperial-security-bureau",
+      "https://starwars.fandom.com/wiki/Imperial_Security_Bureau"
+    ],
+    "appearances": ["andor-1", "rebels-1"]
+  },
+  {
+    "id": "bad-batch",
+    "name": "Clone Force 99",
+    "role": "Specialist clone squad",
+    "eras": ["fall", "empire"],
+    "description": "The squad's members brought unusual abilities into wartime missions. They parted ways with the Empire and took Omega with them after discovering what its rule meant for the clone programme.",
+    "links": [
+      ["people", "hunter", "Related person"],
+      ["people", "omega", "Related person"],
+      ["fleet", "marauder", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/clone-force-99",
+      "https://starwars.fandom.com/wiki/Clone_Force_99"
+    ],
+    "appearances": ["clone-wars-7", "bad-batch-1", "bad-batch-2", "bad-batch-3"]
+  },
+  {
+    "id": "cloud-riders",
+    "name": "Cloud-Riders",
+    "role": "Raiding group led by Enfys Nest",
+    "eras": ["empire"],
+    "description": "The Cloud-Riders targeted shipments belonging to criminal syndicates. Their leader argued on Savareen that the raids served communities the syndicates had preyed on.",
+    "links": [
+      ["people", "enfys", "Related person"],
+      ["people", "han", "Related person"],
+      ["worlds", "savareen", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/cloud-riders",
+      "https://starwars.fandom.com/wiki/Cloud-Riders"
+    ],
+    "appearances": ["solo"]
+  }
+]

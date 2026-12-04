@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "young-jedi-1",
+    "name": "Young Jedi Adventures · Season 1",
+    "role": "Series season",
+    "eras": ["high"],
+    "description": "Kai, Lys and Nubs start training on Tenoo between assignments across the Republic frontier.",
+    "links": [
+      ["people", "kai", "Related record"],
+      ["people", "lys", "Related record"],
+      ["worlds", "tenoo", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/young-jedi-adventures",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -232,
+    "release": "2023-05-04",
+    "note": "The High Republic placement is confirmed. The listed year is a series anchor, and the epilogue occurs later."
+  },
+  {
+    "id": "young-jedi-2",
+    "name": "Young Jedi Adventures · Season 2",
+    "role": "Series season",
+    "eras": ["high"],
+    "description": "The Tenoo younglings take on longer assignments and meet new students and pilots.",
+    "links": [
+      ["people", "kai", "Related record"],
+      ["people", "nubs", "Related record"],
+      ["worlds", "tenoo", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/young-jedi-adventures",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": -232,
+    "release": "2024-08-14",
+    "note": "The High Republic placement is confirmed. The listed year is a series anchor, and the epilogue occurs later."
+  },
+  {
+    "id": "young-jedi-3",
+    "name": "Young Jedi Adventures · Season 3",
+    "role": "Series season",
+    "eras": ["high"],
+    "description": "Rek Minuu's droids bring a new set of problems to the Jedi friends. An epilogue catches up with Kai as a Padawan.",
+    "links": [
+      ["people", "kai", "Related record"],
+      ["people", "lys", "Related record"],
+      ["worlds", "tenoo", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/young-jedi-adventures",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": -232,
+    "release": "2025-12-08",
+    "note": "The High Republic placement is confirmed. The listed year is a series anchor, and the epilogue occurs later."
+  },
+  {
+    "id": "young-jedi-shorts",
+    "name": "Young Jedi Adventures Shorts",
+    "role": "Canon shorts",
+    "eras": ["high"],
+    "description": "The young Jedi and their friends help solve smaller problems around Tenoo and in their travels.",
+    "links": [
+      ["people", "kai", "Related record"],
+      ["people", "nash", "Related record"],
+      ["worlds", "tenoo", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/young-jedi-adventures",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -232,
+    "release": "2023-03-27",
+    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+  },
+  {
+    "id": "acolyte",
+    "name": "The Acolyte · Season 1",
+    "role": "Series season",
+    "eras": ["high"],
+    "description": "A Jedi investigation draws two sisters back into a dispute over what happened during a mission to Brendok.",
+    "links": [
+      ["people", "osha", "Related record"],
+      ["people", "mae", "Related record"],
+      ["worlds", "brendok", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/the-acolyte",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": -132,
+    "release": "2024-06-04"
+  },
+  {
+    "id": "ep1",
+    "name": "The Phantom Menace",
+    "role": "Film",
+    "eras": ["fall"],
+    "description": "Naboo's blockade brings a queen, two Jedi and a child from Tatooine into the same conflict.",
+    "links": [
+      ["people", "padme", "Related record"],
+      ["people", "anakin", "Related record"],
+      ["worlds", "naboo", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-i-the-phantom-menace",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -32,
+    "release": "1999-05-19"
+  },
+  {
+    "id": "battle-naboo",
+    "name": "Battle of Naboo",
+    "role": "Battle",
+    "eras": ["fall"],
+    "description": "Naboo and Gungan forces retake Theed while the planet's pilots try to disable the droid control ship.",
+    "links": [
+      ["people", "boss-nass", "Related record"],
+      ["factions", "trade-federation", "Related record"],
+      ["fleet", "naboo-fighter", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-i-the-phantom-menace",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -32,
+    "release": "1999-05-19"
+  },
+  {
+    "id": "ep2",
+    "name": "Attack of the Clones",
+    "role": "Film",
+    "eras": ["fall"],
+    "description": "A probe into an assassination bid reveals the clone army. Jedi rescue efforts on Geonosis make the Republic's conflict with the Separatists a war.",
+    "links": [
+      ["people", "obi-wan", "Related record"],
+      ["people", "padme", "Related record"],
+      ["worlds", "kamino", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-ii-attack-of-the-clones",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -22,
+    "release": "2002-05-16"
+  },
+  {
+    "id": "battle-geonosis",
+    "name": "First Battle of Geonosis",
+    "role": "Battle",
+    "eras": ["fall"],
+    "description": "Yoda brings the newly discovered clone army to the arena and the factories on Geonosis.",
+    "links": [
+      ["people", "yoda", "Related record"],
+      ["people", "dooku", "Related record"],
+      ["worlds", "geonosis", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-ii-attack-of-the-clones",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -22,
+    "release": "2002-05-16"
+  },
+  {
+    "id": "clone-wars-film",
+    "name": "The Clone Wars",
+    "role": "Film",
+    "eras": ["fall"],
+    "description": "Ahsoka becomes Anakin's apprentice on a mission to recover Jabba's son and secure passage for the Republic.",
+    "links": [
+      ["people", "ahsoka", "Related record"],
+      ["people", "anakin", "Related record"],
+      ["people", "rotta", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -22,
+    "release": "2008-08-15"
+  },
+  {
+    "id": "clone-wars-1",
+    "name": "The Clone Wars · Season 1",
+    "role": "Series season",
+    "eras": ["fall"],
+    "description": "Republic campaigns bring Jedi and clones to contested worlds, with a large operation to end occupation of Ryloth.",
+    "links": [
+      ["people", "rex", "Related record"],
+      ["people", "ahsoka", "Related record"],
+      ["worlds", "ryloth", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -22,
+    "release": "2008-10-03",
+    "note": "Seasons overlap in story order. This year is a chronological anchor for the season."
+  },
+  {
+    "id": "clone-wars-2",
+    "name": "The Clone Wars · Season 2",
+    "role": "Series season",
+    "eras": ["fall"],
+    "description": "The Jedi fight again on Geonosis and navigate a dispute over Mandalore's neutrality.",
+    "links": [
+      ["people", "satine", "Related record"],
+      ["worlds", "geonosis", "Related record"],
+      ["worlds", "mandalore", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -21,
+    "release": "2009-10-02",
+    "note": "Seasons overlap in story order. This year is a chronological anchor for the season."
+  },
+  {
+    "id": "clone-wars-3",
+    "name": "The Clone Wars · Season 3",
+    "role": "Series season",
+    "eras": ["fall"],
+    "description": "The Nightsisters enter the war more directly as the Jedi face a test of the Force on Mortis.",
+    "links": [
+      ["people", "ventress", "Related record"],
+      ["people", "savage", "Related record"],
+      ["worlds", "mortis", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -21,
+    "release": "2010-09-17",
+    "note": "Seasons overlap in story order. This year is a chronological anchor for the season."
+  },
+  {
+    "id": "clone-wars-4",
+    "name": "The Clone Wars · Season 4",
+    "role": "Series season",
+    "eras": ["fall"],
+    "description": "Campaigns over Mon Cala and Umbara unfold while two brothers from Dathomir find each other again.",
+    "links": [
+      ["people", "maul", "Related record"],
+      ["people", "savage", "Related record"],
+      ["people", "rex", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -20,
+    "release": "2011-09-16",
+    "note": "Seasons overlap in story order. This year is a chronological anchor for the season."
+  },
+  {
+    "id": "clone-wars-5",
+    "name": "The Clone Wars · Season 5",
+    "role": "Series season",
+    "eras": ["fall"],
+    "description": "Maul changes Mandalorian politics and an accusation drives Ahsoka away from the Jedi.",
+    "links": [
+      ["people", "ahsoka", "Related record"],
+      ["people", "barriss", "Related record"],
+      ["worlds", "mandalore", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -20,
+    "release": "2012-09-29",
+    "note": "Seasons overlap in story order. This year is a chronological anchor for the season."
+  },
+  {
+    "id": "clone-wars-6",
+    "name": "The Clone Wars · Season 6",
+    "role": "Series season",
+    "eras": ["fall"],
+    "description": "Clones investigate an unexplained killing while Palpatine maneuvers for control of the Banking Clan.",
+    "links": [
+      ["people", "rex", "Related record"],
+      ["people", "palpatine", "Related record"],
+      ["factions", "banking-clan", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -19,
+    "release": "2014-03-07",
+    "note": "Seasons overlap in story order. This year is a chronological anchor for the season."
+  },
+  {
+    "id": "clone-wars-7",
+    "name": "The Clone Wars · Season 7",
+    "role": "Series season",
+    "eras": ["fall"],
+    "description": "A mission with Clone Force 99 and a final campaign on Mandalore lead into the Jedi purge.",
+    "links": [
+      ["people", "ahsoka", "Related record"],
+      ["people", "hunter", "Related record"],
+      ["worlds", "mandalore", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -19,
+    "release": "2020-02-21",
+    "note": "Seasons overlap in story order. This year is a chronological anchor for the season."
+  },
+  {
+    "id": "siege-mandalore",
+    "name": "Siege of Mandalore",
+    "role": "Battle",
+    "eras": ["fall"],
+    "description": "Bo-Katan's forces and part of the clone army confront Maul on Mandalore while the wider war reaches its end.",
+    "links": [
+      ["people", "bo-katan", "Related record"],
+      ["people", "maul", "Related record"],
+      ["people", "ahsoka", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-clone-wars",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -19,
+    "release": "2020-04-17"
+  },
+  {
+    "id": "tales-jedi",
+    "name": "Tales of the Jedi",
+    "role": "Anthology season",
+    "eras": ["fall", "empire"],
+    "description": "Ahsoka and Dooku follow separate paths through pivotal years in the history of the Jedi.",
+    "links": [
+      ["people", "ahsoka", "Related record"],
+      ["people", "dooku", "Related record"],
+      ["factions", "jedi", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/tales-of-the-jedi",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -32,
+    "release": "2022-10-26",
+    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+  },
+  {
+    "id": "ep3",
+    "name": "Revenge of the Sith",
+    "role": "Film",
+    "eras": ["fall"],
+    "description": "Palpatine ends the Republic and makes Anakin his apprentice. The Clone Wars end alongside a purge of the Jedi.",
+    "links": [
+      ["people", "anakin", "Related record"],
+      ["people", "palpatine", "Related record"],
+      ["worlds", "mustafar", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-iii-revenge-of-the-sith",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -19,
+    "release": "2005-05-19"
+  },
+  {
+    "id": "order-66",
+    "name": "Order 66",
+    "role": "Event",
+    "eras": ["fall"],
+    "description": "A command given to clone units turns them against Jedi across the galaxy. Some Jedi survive, and their pursuers continue the purge under Imperial rule.",
+    "links": [
+      ["people", "yoda", "Related record"],
+      ["people", "cody", "Related record"],
+      ["factions", "clone-army", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-iii-revenge-of-the-sith",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -19,
+    "release": "2005-05-19",
+    "note": "The story overlaps the fall of the Republic and the earliest Imperial period."
+  },
+  {
+    "id": "bad-batch-1",
+    "name": "The Bad Batch · Season 1",
+    "role": "Series season",
+    "eras": ["fall", "empire"],
+    "description": "Clone Force 99 leaves the Empire with Omega as Kamino's military purpose comes to an end.",
+    "links": [
+      ["people", "hunter", "Related record"],
+      ["people", "omega", "Related record"],
+      ["worlds", "kamino", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-bad-batch",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -19,
+    "release": "2021-05-04",
+    "note": "The story overlaps the fall of the Republic and the earliest Imperial period."
+  },
+  {
+    "id": "bad-batch-2",
+    "name": "The Bad Batch · Season 2",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "The squad comes under pressure from Imperial interest in clones and loses Tech during an escape.",
+    "links": [
+      ["people", "tech", "Related record"],
+      ["people", "crosshair", "Related record"],
+      ["factions", "bad-batch", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-bad-batch",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -18,
+    "release": "2023-01-04"
+  },
+  {
+    "id": "bad-batch-3",
+    "name": "The Bad Batch · Season 3",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "Omega and Crosshair leave an Imperial laboratory and the squad tries to free its remaining prisoners.",
+    "links": [
+      ["people", "omega", "Related record"],
+      ["people", "crosshair", "Related record"],
+      ["factions", "bad-batch", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-the-bad-batch",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": -18,
+    "release": "2024-02-21"
+  },
+  {
+    "id": "tales-empire",
+    "name": "Tales of the Empire",
+    "role": "Anthology season",
+    "eras": ["fall", "empire", "new"],
+    "description": "Morgan Elsbeth and Barriss Offee take different paths through the violence and authority of Imperial rule.",
+    "links": [
+      ["people", "morgan", "Related record"],
+      ["people", "barriss", "Related record"],
+      ["factions", "inquisitorius", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/tales-of-the-empire",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": -19,
+    "release": "2024-05-04",
+    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+  },
+  {
+    "id": "tales-underworld",
+    "name": "Tales of the Underworld",
+    "role": "Anthology season",
+    "eras": ["fall", "empire"],
+    "description": "Ventress and Cad Bane are followed through separate stories about surviving on the margins of the law.",
+    "links": [
+      ["people", "ventress", "Related record"],
+      ["people", "cad-bane", "Related record"],
+      ["factions", "nightsisters", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/tales-of-the-underworld",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": -18,
+    "release": "2025-05-04",
+    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+  },
+  {
+    "id": "maul-shadow-lord-1",
+    "name": "Maul – Shadow Lord · Season 1",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "Maul tries to reassemble his syndicate on Janix, where a young Jedi and a local police captain complicate his return.",
+    "links": [
+      ["people", "maul", "Related record"],
+      ["people", "devon", "Related record"],
+      ["people", "lawson", "Related record"],
+      ["worlds", "janix", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-maul-shadow-lord",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": -18,
+    "release": "2026-04-06",
+    "note": "Lucasfilm confirms the era. This year is an editorial anchor and remains unconfirmed."
+  },
+  {
+    "id": "solo",
+    "name": "Solo: A Star Wars Story",
+    "role": "Film",
+    "eras": ["empire"],
+    "description": "Han meets Chewbacca, learns to fly the Falcon and takes a dangerous coaxium job for Crimson Dawn.",
+    "links": [
+      ["people", "han", "Related record"],
+      ["people", "qira", "Related record"],
+      ["fleet", "falcon", "Related record"],
+      ["worlds", "kessel", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/solo-a-star-wars-story",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -10,
+    "release": "2018-05-25"
+  },
+  {
+    "id": "kenobi",
+    "name": "Obi-Wan Kenobi · Season 1",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "A kidnapping pulls Obi-Wan out of hiding to find young Leia while Inquisitors close in around them.",
+    "links": [
+      ["people", "obi-wan", "Related record"],
+      ["people", "leia", "Related record"],
+      ["people", "reva", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/obi-wan-kenobi",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -9,
+    "release": "2022-05-27"
+  },
+  {
+    "id": "andor-1",
+    "name": "Andor · Season 1",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "Cassian becomes involved with the Rebellion through the Aldhani robbery and the events that follow on Ferrix and Narkina 5.",
+    "links": [
+      ["people", "cassian", "Related record"],
+      ["people", "luthen", "Related record"],
+      ["worlds", "ferrix", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/andor",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -5,
+    "release": "2022-09-21"
+  },
+  {
+    "id": "andor-2",
+    "name": "Andor · Season 2",
+    "role": "Series season",
+    "eras": ["empire", "rebellion"],
+    "description": "Cassian and the growing Rebellion move toward the discovery of the Empire's secret weapon over several years.",
+    "links": [
+      ["people", "cassian", "Related record"],
+      ["people", "mon", "Related record"],
+      ["people", "kleya", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/andor",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": -4,
+    "release": "2025-04-22",
+    "note": "Events span approximately 4 BBY through the eve of Rogue One."
+  },
+  {
+    "id": "rebels-1",
+    "name": "Rebels · Season 1",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "The Ghost crew takes Ezra aboard and runs into a new Imperial threat to Jedi survivors.",
+    "links": [
+      ["people", "ezra", "Related record"],
+      ["people", "hera", "Related record"],
+      ["fleet", "ghost", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-rebels",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -5,
+    "release": "2014-10-03"
+  },
+  {
+    "id": "rebels-2",
+    "name": "Rebels · Season 2",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "The crew encounters older allies and a confrontation on Malachor changes Ahsoka's relationship to the conflict.",
+    "links": [
+      ["people", "ahsoka", "Related record"],
+      ["people", "rex", "Related record"],
+      ["worlds", "malachor", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-rebels",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -4,
+    "release": "2015-06-20"
+  },
+  {
+    "id": "rebels-3",
+    "name": "Rebels · Season 3",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "Thrawn studies the Rebels as they try to build a base and link their efforts to a larger alliance.",
+    "links": [
+      ["people", "thrawn", "Related record"],
+      ["people", "mon", "Related record"],
+      ["worlds", "atollon", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-rebels",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -2,
+    "release": "2016-09-24"
+  },
+  {
+    "id": "battle-atollon",
+    "name": "Battle of Atollon",
+    "role": "Battle",
+    "eras": ["empire"],
+    "description": "Thrawn closes on Chopper Base and Rebel ships fight to get away from the system.",
+    "links": [
+      ["people", "thrawn", "Related record"],
+      ["people", "hera", "Related record"],
+      ["worlds", "atollon", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-rebels",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -2,
+    "release": "2017-03-25"
+  },
+  {
+    "id": "rebels-4",
+    "name": "Rebels · Season 4",
+    "role": "Series season",
+    "eras": ["empire"],
+    "description": "The crew returns to Lothal, where Ezra makes a decision that frees the planet and takes him away from the galaxy.",
+    "links": [
+      ["people", "ezra", "Related record"],
+      ["people", "thrawn", "Related record"],
+      ["worlds", "lothal", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-rebels",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -1,
+    "release": "2017-10-16"
+  },
+  {
+    "id": "forces-destiny-1",
+    "name": "Forces of Destiny · Season 1",
+    "role": "Canon shorts",
+    "eras": ["fall", "empire", "rebellion", "first"],
+    "description": "Stories from across the saga follow Leia, Rey, Ahsoka and allies during smaller moments away from the main campaigns.",
+    "links": [
+      ["people", "leia", "Related record"],
+      ["people", "rey", "Related record"],
+      ["people", "ahsoka", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-forces-of-destiny",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -19,
+    "release": "2017-07-03",
+    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+  },
+  {
+    "id": "forces-destiny-2",
+    "name": "Forces of Destiny · Season 2",
+    "role": "Canon shorts",
+    "eras": ["fall", "empire", "rebellion", "first"],
+    "description": "Short adventures return to figures including Sabine, Jyn and Rose at different points in galactic history.",
+    "links": [
+      ["people", "sabine", "Related record"],
+      ["people", "jyn", "Related record"],
+      ["people", "rose", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-forces-of-destiny",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": -19,
+    "release": "2018-03-19",
+    "note": "The stories span multiple years. The displayed date is a sorting anchor."
+  },
+  {
+    "id": "rogue-one",
+    "name": "Rogue One: A Star Wars Story",
+    "role": "Film",
+    "eras": ["rebellion"],
+    "description": "Galen Erso's message draws Jyn and Cassian to Scarif in search of the new battle station's records.",
+    "links": [
+      ["people", "jyn", "Related record"],
+      ["people", "cassian", "Related record"],
+      ["worlds", "scarif", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/rogue-one",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 0,
+    "release": "2016-12-16"
+  },
+  {
+    "id": "battle-scarif",
+    "name": "Battle of Scarif",
+    "role": "Battle",
+    "eras": ["rebellion"],
+    "description": "An attack on the Imperial data vault sends the Death Star plans through the planet's shield before Tarkin destroys the facility.",
+    "links": [
+      ["people", "jyn", "Related record"],
+      ["people", "bodhi", "Related record"],
+      ["worlds", "scarif", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/rogue-one",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 0,
+    "release": "2016-12-16"
+  },
+  {
+    "id": "ep4",
+    "name": "A New Hope",
+    "role": "Film",
+    "eras": ["rebellion"],
+    "description": "An Imperial attack on Leia's ship sets Luke on a route from Tatooine to the Death Star trench.",
+    "links": [
+      ["people", "luke", "Related record"],
+      ["people", "leia", "Related record"],
+      ["fleet", "falcon", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-iv-a-new-hope",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 0,
+    "release": "1977-05-25"
+  },
+  {
+    "id": "battle-yavin",
+    "name": "Battle of Yavin",
+    "role": "Battle",
+    "eras": ["rebellion"],
+    "description": "Rebel pilots defend their base on Yavin 4 from the approaching Death Star, establishing the anchor for BBY and ABY dates.",
+    "links": [
+      ["people", "luke", "Related record"],
+      ["worlds", "yavin", "Related record"],
+      ["fleet", "death-star", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-iv-a-new-hope",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 0,
+    "release": "1977-05-25"
+  },
+  {
+    "id": "ep5",
+    "name": "The Empire Strikes Back",
+    "role": "Film",
+    "eras": ["rebellion"],
+    "description": "The Rebels abandon Hoth, Luke goes to Dagobah and Vader draws the Falcon's crew to Cloud City.",
+    "links": [
+      ["people", "luke", "Related record"],
+      ["people", "lando", "Related record"],
+      ["worlds", "hoth", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-v-the-empire-strikes-back",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 3,
+    "release": "1980-05-21"
+  },
+  {
+    "id": "battle-hoth",
+    "name": "Battle of Hoth",
+    "role": "Battle",
+    "eras": ["rebellion"],
+    "description": "Imperial walkers advance on Echo Base while the Alliance tries to move its transports past the blockade.",
+    "links": [
+      ["people", "veers", "Related record"],
+      ["people", "rieekan", "Related record"],
+      ["worlds", "hoth", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-v-the-empire-strikes-back",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 3,
+    "release": "1980-05-21"
+  },
+  {
+    "id": "ep6",
+    "name": "Return of the Jedi",
+    "role": "Film",
+    "eras": ["rebellion"],
+    "description": "The Rebels attack a second Death Star while Luke confronts his father and the Emperor aboard it.",
+    "links": [
+      ["people", "luke", "Related record"],
+      ["people", "vader", "Related record"],
+      ["worlds", "endor", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-vi-return-of-the-jedi",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 4,
+    "release": "1983-05-25"
+  },
+  {
+    "id": "battle-endor",
+    "name": "Battle of Endor",
+    "role": "Battle",
+    "eras": ["rebellion"],
+    "description": "A Rebel landing party and the Ewoks disable a shield as the Alliance fleet fights above the moon.",
+    "links": [
+      ["people", "leia", "Related record"],
+      ["people", "wicket", "Related record"],
+      ["worlds", "endor", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-vi-return-of-the-jedi",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 4,
+    "release": "1983-05-25"
+  },
+  {
+    "id": "battle-jakku",
+    "name": "Battle of Jakku",
+    "role": "Battle",
+    "eras": ["rebellion"],
+    "description": "New Republic and Imperial fleets fight over Jakku. The wrecks remain long after the battle and its settlement.",
+    "links": [
+      ["worlds", "jakku", "Related record"],
+      ["factions", "empire", "Related record"],
+      ["factions", "new-republic", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-vii-the-force-awakens",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 5,
+    "release": "2015-11-17",
+    "note": "Release records the depiction in Star Wars Battlefront, before its later treatment in Aftermath: Empire’s End."
+  },
+  {
+    "id": "mandalorian-1",
+    "name": "The Mandalorian · Season 1",
+    "role": "Series season",
+    "eras": ["new"],
+    "description": "Din Djarin abandons a bounty contract to protect Grogu and has to confront the people who hired him.",
+    "links": [
+      ["people", "din", "Related record"],
+      ["people", "grogu", "Related record"],
+      ["worlds", "nevarro", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/the-mandalorian",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 9,
+    "release": "2019-11-12"
+  },
+  {
+    "id": "mandalorian-2",
+    "name": "The Mandalorian · Season 2",
+    "role": "Series season",
+    "eras": ["new"],
+    "description": "Din looks for someone who can train Grogu, and meets Mandalorians with different plans for their people.",
+    "links": [
+      ["people", "din", "Related record"],
+      ["people", "bo-katan", "Related record"],
+      ["worlds", "tython", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/the-mandalorian",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 9,
+    "release": "2020-10-30"
+  },
+  {
+    "id": "boba-fett",
+    "name": "The Book of Boba Fett · Season 1",
+    "role": "Series season",
+    "eras": ["new"],
+    "description": "Boba and Fennec take control of Jabba's old palace and confront the Pykes' ambitions for Mos Espa.",
+    "links": [
+      ["people", "boba", "Related record"],
+      ["people", "fennec", "Related record"],
+      ["worlds", "tatooine", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/the-book-of-boba-fett",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 9,
+    "release": "2021-12-29",
+    "note": "Lucasfilm places this story in the New Republic. The exact year shown is approximate."
+  },
+  {
+    "id": "mandalorian-3",
+    "name": "The Mandalorian · Season 3",
+    "role": "Series season",
+    "eras": ["new"],
+    "description": "Mandalorian groups return to their homeworld and face the Imperial forces hidden there.",
+    "links": [
+      ["people", "din", "Related record"],
+      ["people", "bo-katan", "Related record"],
+      ["worlds", "mandalore", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/the-mandalorian",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 9,
+    "release": "2023-03-01",
+    "note": "Lucasfilm places this story in the New Republic. The exact year shown is approximate."
+  },
+  {
+    "id": "ahsoka-1",
+    "name": "Ahsoka · Season 1",
+    "role": "Series season",
+    "eras": ["new"],
+    "description": "Ahsoka’s investigation takes her and Sabine beyond their galaxy to find Ezra and stop Thrawn's return.",
+    "links": [
+      ["people", "ahsoka", "Related record"],
+      ["people", "sabine", "Related record"],
+      ["worlds", "peridea", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/ahsoka",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 9,
+    "release": "2023-08-22",
+    "note": "Lucasfilm places this story in the New Republic. The exact year shown is approximate."
+  },
+  {
+    "id": "skeleton-crew",
+    "name": "Skeleton Crew · Season 1",
+    "role": "Series season",
+    "eras": ["new"],
+    "description": "Four children leave At Attin aboard a buried starship and try to find a way home before pirates can follow them.",
+    "links": [
+      ["people", "wim", "Related record"],
+      ["people", "fern", "Related record"],
+      ["worlds", "at-attin", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/skeleton-crew",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": 9,
+    "release": "2024-12-02",
+    "note": "Lucasfilm places this story in the New Republic. The exact year shown is approximate."
+  },
+  {
+    "id": "mandalorian-grogu",
+    "name": "The Mandalorian and Grogu",
+    "role": "Film",
+    "eras": ["new"],
+    "description": "Din and Grogu take on a New Republic assignment that involves Imperial holdouts and brings them to Rotta the Hutt.",
+    "links": [
+      ["people", "din", "Related record"],
+      ["people", "grogu", "Related record"],
+      ["people", "rotta", "Related record"],
+      ["people", "ward", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/Star-Wars-The-Mandalorian-and-Grogu",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "year": 10,
+    "release": "2026-05-22",
+    "note": "Lucasfilm confirms the era. This year is an editorial anchor and remains unconfirmed."
+  },
+  {
+    "id": "resistance-1",
+    "name": "Resistance · Season 1",
+    "role": "Series season",
+    "eras": ["first"],
+    "description": "Kaz spies for the Resistance aboard the Colossus before its crew encounters the First Order directly.",
+    "links": [
+      ["people", "kaz", "Related record"],
+      ["people", "yeager", "Related record"],
+      ["factions", "resistance", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-resistance",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 34,
+    "release": "2018-10-07"
+  },
+  {
+    "id": "ep7",
+    "name": "The Force Awakens",
+    "role": "Film",
+    "eras": ["first"],
+    "description": "Rey and Finn take Poe's droid off Jakku while the First Order prepares a strike against the New Republic.",
+    "links": [
+      ["people", "rey", "Related record"],
+      ["people", "finn", "Related record"],
+      ["worlds", "jakku", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-vii-the-force-awakens",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 34,
+    "release": "2015-12-18"
+  },
+  {
+    "id": "battle-starkiller",
+    "name": "Battle of Starkiller Base",
+    "role": "Battle",
+    "eras": ["first"],
+    "description": "Resistance pilots reach the weapon before its next shot. Rey and Finn fight Kylo Ren as the base collapses around them.",
+    "links": [
+      ["people", "poe", "Related record"],
+      ["people", "kylo", "Related record"],
+      ["worlds", "ilum", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-vii-the-force-awakens",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 34,
+    "release": "2015-12-18"
+  },
+  {
+    "id": "ep8",
+    "name": "The Last Jedi",
+    "role": "Film",
+    "eras": ["first"],
+    "description": "Rey goes to Luke while the First Order pursues the Resistance from its old base to Crait.",
+    "links": [
+      ["people", "rey", "Related record"],
+      ["people", "luke", "Related record"],
+      ["worlds", "ahch-to", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-viii-the-last-jedi",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 34,
+    "release": "2017-12-15"
+  },
+  {
+    "id": "battle-crait",
+    "name": "Battle of Crait",
+    "role": "Battle",
+    "eras": ["first"],
+    "description": "The Resistance takes shelter in a former Rebel base. Luke intervenes long enough for survivors to find a way out.",
+    "links": [
+      ["people", "luke", "Related record"],
+      ["worlds", "crait", "Related record"],
+      ["fleet", "at-m6", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-viii-the-last-jedi",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 34,
+    "release": "2017-12-15"
+  },
+  {
+    "id": "resistance-2",
+    "name": "Resistance · Season 2",
+    "role": "Series season",
+    "eras": ["first"],
+    "description": "The Colossus tries to stay ahead of the First Order while Tam weighs her place in its military.",
+    "links": [
+      ["people", "tam", "Related record"],
+      ["people", "kaz", "Related record"],
+      ["people", "neeku", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/series/star-wars-resistance",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 34,
+    "release": "2019-10-06"
+  },
+  {
+    "id": "ep9",
+    "name": "The Rise of Skywalker",
+    "role": "Film",
+    "eras": ["first"],
+    "description": "Palpatine's return drives the Resistance to Exegol as Rey and Ben confront separate sides of their inheritance.",
+    "links": [
+      ["people", "rey", "Related record"],
+      ["people", "kylo", "Related record"],
+      ["worlds", "exegol", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-ix-the-rise-of-skywalker",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 35,
+    "release": "2019-12-20"
+  },
+  {
+    "id": "palpatine-returns",
+    "name": "Palpatine’s return",
+    "role": "Event",
+    "eras": ["first"],
+    "description": "Palpatine's survival becomes known when a message reaches the galaxy. Kylo finds the Emperor on Exegol, where a fleet has been waiting to launch.",
+    "links": [
+      ["people", "palpatine", "Related record"],
+      ["people", "kylo", "Related record"],
+      ["worlds", "exegol", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-ix-the-rise-of-skywalker",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 35,
+    "release": "2019-12-20"
+  },
+  {
+    "id": "battle-exegol",
+    "name": "Battle of Exegol",
+    "role": "Battle",
+    "eras": ["first"],
+    "description": "The Resistance and a fleet of volunteers strike the Final Order while Rey confronts Palpatine inside the temple.",
+    "links": [
+      ["people", "rey", "Related record"],
+      ["people", "lando", "Related record"],
+      ["worlds", "exegol", "Related record"],
+      ["fleet", "xyston", "Related record"]
+    ],
+    "sources": [
+      "https://www.starwars.com/films/star-wars-episode-ix-the-rise-of-skywalker",
+      "https://dk.com/products/9780241619346-star-wars-timelines"
+    ],
+    "year": 35,
+    "release": "2019-12-20"
+  }
+]

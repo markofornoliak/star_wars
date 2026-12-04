@@ -4,6 +4,7 @@ import "@fontsource/source-sans-3/latin-600.css";
 import "./archive/site.css";
 import { defaultEra, eras } from "./archive/eras";
 import { mountIntro } from "./archive/intros";
+import { mountSearch } from "./archive/search";
 import { address, element, link, parseRoute } from "./archive/catalog";
 import type { Route, Section } from "./archive/catalog";
 
@@ -38,6 +39,7 @@ let request = 0;
 let shutter: Animation | undefined;
 let travelled = false;
 let cleanup: (() => void) | undefined;
+let selectRecord: ((id?: string) => void) | undefined;
 
 const names = [
   "Dawn",
@@ -127,6 +129,7 @@ function render() {
   const serial = ++request;
   cleanup?.();
   cleanup = undefined;
+  selectRecord = undefined;
   const active = route;
   const section = active.section;
   shot.hidden = section !== "home";
@@ -157,58 +160,65 @@ function render() {
     });
     return;
   }
-  void import("./archive/legacy").then(({ legacyRecords }) => {
-    if (serial !== request) return;
-    const records = legacyRecords(section);
-    const selected =
-      records.find((item) => item.id === active.id) ?? records[0];
-    const sheet = element("article", "record-sheet");
-    const list = element("nav", "record-list");
-    list.setAttribute("aria-label", labels[section] + " records");
-    for (const entry of records) {
-      const row = link(entry.name, address(section, entry.id), "record-row");
-      if (entry === selected) row.setAttribute("aria-current", "location");
-      list.append(row);
-    }
-    sheet.append(
-      element("p", "eyebrow", selected.role),
-      element("h2", "", selected.name),
-      element("p", "record-description", selected.description),
-    );
-    body.append(list, sheet);
-    if (section !== "worlds") return;
-    const stage = element("div", "planet-stage");
-    stage.append(element("canvas"));
-    stage.setAttribute(
-      "aria-label",
-      "Procedural orbit view of " + selected.name,
-    );
-    stage.setAttribute("role", "img");
-    sheet.prepend(stage);
-    void import("./worlds/view").then(({ WorldsView }) => {
+  void import("./archive/records").then(
+    async ({ getCollection, getNames, mountRecords }) => {
+      const [records, names] = await Promise.all([
+        getCollection(section),
+        getNames(),
+      ]);
       if (serial !== request) return;
-      const view = new WorldsView(
-        stage,
-        reduced,
-        selected.id as import("./data/planets").WorldId,
+      selectRecord = mountRecords(
+        body,
+        section,
+        records,
+        eras[eraIndex].id,
+        names,
+        route.id,
       );
-      const visibility = new IntersectionObserver(([entry]) =>
-        view.setVisible(entry.isIntersecting),
-      );
-      visibility.observe(stage);
-      cleanup = () => {
-        visibility.disconnect();
-        view.dispose();
+      if (section !== "worlds") return;
+      const { PLANETS } = await import("./data/planets");
+      if (serial !== request) return;
+      const select = selectRecord;
+      selectRecord = (id) => {
+        cleanup?.();
+        select(id);
+        const selected =
+          PLANETS.find((world) => world.id === id) ??
+          (!id ? PLANETS[0] : undefined);
+        if (!selected) return;
+        const sheet = body.querySelector(".record-sheet")!;
+        const stage = element("div", "planet-stage");
+        stage.append(element("canvas"));
+        stage.setAttribute(
+          "aria-label",
+          "Procedural orbit view of " + selected.name,
+        );
+        stage.setAttribute("role", "img");
+        sheet.prepend(stage);
+        void import("./worlds/view").then(({ WorldsView }) => {
+          if (serial !== request || !stage.isConnected) return;
+          const view = new WorldsView(stage, reduced, selected.id);
+          const visibility = new IntersectionObserver(([entry]) =>
+            view.setVisible(entry.isIntersecting),
+          );
+          visibility.observe(stage);
+          cleanup = () => {
+            visibility.disconnect();
+            view.dispose();
+          };
+        });
       };
-    });
-  });
+      selectRecord(route.id);
+    },
+  );
 }
 
 function navigate(hash: string, jump = false) {
   const next = parseRoute(hash);
   const sceneChange = route.section !== next.section;
   route = next;
-  render();
+  if (!sceneChange && selectRecord) selectRecord(route.id);
+  else render();
   if (sceneChange) {
     window.scrollTo(0, 0);
     scene.focus({ preventScroll: true });
@@ -239,3 +249,5 @@ window.addEventListener("hashchange", () => navigate(location.hash));
 applyEra();
 render();
 mountIntro();
+
+mountSearch();

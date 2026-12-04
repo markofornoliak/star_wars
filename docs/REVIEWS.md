@@ -84,3 +84,20 @@ The home frame makes the idea legible through Yavin and the era rail. The tempor
 | Dossier link      | More prominent than the position selector before the second pass.        | No direct clue that the destination will carry a portrait.            | It follows the chart and summary rather than offering an immediate jump.             |
 
 The filter and Yavin coordinates now visibly implement the site's chronological premise. Exact orbit positions and ship routes across individual grid cells are beyond this schematic.
+
+## Phase 3 · People, factions and dossiers
+
+| Location          | Desktop                                                             | Tablet                                                          | Phone                                                                               |
+| ----------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Masthead          | Search and Opening read as similar-weight actions.                  | Both squeeze against the section navigation.                    | Search is easy to reach but adds density to the wordmark row.                       |
+| Scene header      | People and Factions both use a tall heading band.                   | The band has no content after the title.                        | The band uses space that could fit an extra person.                                 |
+| Search field      | The plain square field matches the directory but feels utilitarian. | It leaves no room for a shortcut hint.                          | Matches originally remained under the dossier. Typing now brings the list above it. |
+| Search status     | The count reads close to the first row.                             | The number competes with the selection highlight.               | It leaves a large gap before the name in the first pass.                            |
+| Record directory  | Source order favours principal characters rather than A–Z.          | Long groups take several rows.                                  | The full directory is below the dossier until a filter is entered.                  |
+| Dossier heading   | The visual grammar depends on typography for people.                | Long titles can require a second line.                          | A heavy section title and a heavy record title are close in scale.                  |
+| Era strip         | The era label and active era are visually similar.                  | A three-era life wraps.                                         | Wrapping is easy to read but pushes the description lower.                          |
+| Relationship grid | Some rows carry generic collection labels.                          | Links such as Rogue One need two lines.                         | Single-column links are easier to scan but take substantial vertical space.         |
+| Faction mark      | The Alliance's faceted mark is small relative to the dossier width. | The mark carries the identity without much visual competition.  | The mark is legible but only the core factions have a drawn seal.                   |
+| Source control    | It remains visually secondary to every related record.              | Two hostname links are less descriptive than individual titles. | This control falls beyond the first frame for most dossiers.                        |
+
+The date strip and cross-links give the directories their Saga in Order treatment. Faction insignia improve recognition. The remaining editorial weakness is reliance on generic relation labels where a specific action has not yet been modelled.

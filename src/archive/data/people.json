@@ -1,0 +1,2695 @@
+[
+  {
+    "id": "luke",
+    "name": "Luke Skywalker",
+    "role": "Jedi Knight",
+    "eras": ["rebellion", "new", "first"],
+    "description": "A farmhand from Tatooine brought a droid's message to Obi-Wan Kenobi. After destroying the Death Star, he faced Vader and later tried to rebuild the Jedi.",
+    "links": [
+      ["worlds", "tatooine", "Related location"],
+      ["fleet", "x-wing", "Related craft"],
+      ["people", "vader", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/luke-skywalker",
+      "https://starwars.fandom.com/wiki/Luke_Skywalker"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["jedi", "rebel"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "leia",
+    "name": "Leia Organa",
+    "role": "Princess, general and senator",
+    "eras": ["empire", "rebellion", "new", "first"],
+    "description": "Leia carried the plans that made the attack at Yavin possible. Decades after Endor she organized the Resistance to confront the First Order.",
+    "links": [
+      ["people", "bail", "Related person"],
+      ["people", "han", "Related person"],
+      ["worlds", "alderaan", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/leia-organa",
+      "https://starwars.fandom.com/wiki/Leia_Organa"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["rebel", "new-republic", "resistance"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "han",
+    "name": "Han Solo",
+    "role": "Smuggler and Rebel general",
+    "eras": ["empire", "rebellion", "new", "first"],
+    "description": "Han and Chewbacca carried passengers from Mos Eisley in the Millennium Falcon. He came back to cover Luke at Yavin and later led the ground operation at Endor.",
+    "links": [
+      ["people", "chewbacca", "Related person"],
+      ["fleet", "falcon", "Related craft"],
+      ["worlds", "corellia", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/han-solo",
+      "https://starwars.fandom.com/wiki/Han_Solo"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "chewbacca",
+    "name": "Chewbacca",
+    "role": "Wookiee pilot",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "Chewbacca fought alongside Yoda on Kashyyyk and later partnered with Han Solo. After Han's death he continued to fly the Falcon with the Resistance.",
+    "links": [
+      ["fleet", "falcon", "Related craft"],
+      ["worlds", "kashyyyk", "Related location"],
+      ["people", "han", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/chewbacca",
+      "https://starwars.fandom.com/wiki/Chewbacca"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["wookiees", "rebel", "resistance"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "vader",
+    "name": "Darth Vader",
+    "role": "Sith Lord and Imperial enforcer",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Palpatine sent his apprentice against the Jedi before giving him a place in the Empire. The man who had been Anakin turned on the Emperor to save Luke on the second Death Star.",
+    "links": [
+      ["people", "anakin", "Related person"],
+      ["people", "luke", "Related person"],
+      ["worlds", "mustafar", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/darth-vader",
+      "https://starwars.fandom.com/wiki/Darth_Vader"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["sith", "empire"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "anakin",
+    "name": "Anakin Skywalker",
+    "role": "Jedi general",
+    "eras": ["fall", "empire", "new"],
+    "description": "Anakin raced pods on Tatooine and became Obi-Wan's student. The Clone Wars rewarded his boldness, and Palpatine exploited his fear of losing Padmé.",
+    "links": [
+      ["people", "padme", "Related person"],
+      ["people", "vader", "Related person"],
+      ["people", "ahsoka", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/anakin-skywalker",
+      "https://starwars.fandom.com/wiki/Anakin_Skywalker"
+    ],
+    "appearances": ["ep6"],
+    "affiliations": ["jedi", "republic"],
+    "firstAppearance": "ep6",
+    "note": "The person was introduced as Vader in A New Hope. This dossier uses the first released screen appearance of the unmasked Anakin identity, in Return of the Jedi."
+  },
+  {
+    "id": "padme",
+    "name": "Padmé Amidala",
+    "role": "Queen and senator of Naboo",
+    "eras": ["fall"],
+    "description": "Padmé led Naboo through a blockade and later represented her world in the Senate. She married Anakin in secret and gave birth to Luke and Leia at Polis Massa.",
+    "links": [
+      ["worlds", "naboo", "Related location"],
+      ["people", "anakin", "Related person"],
+      ["people", "leia", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/padme-amidala",
+      "https://starwars.fandom.com/wiki/Padmé_Amidala"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["republic"],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "qui-gon",
+    "name": "Qui-Gon Jinn",
+    "role": "Jedi Master",
+    "eras": ["fall"],
+    "description": "Qui-Gon saw an unusual connection to the Force in Anakin Skywalker. Mortally wounded by Maul on Naboo, he asked Obi-Wan to train the boy.",
+    "links": [
+      ["people", "anakin", "Related person"],
+      ["people", "obi-wan", "Related person"],
+      ["worlds", "naboo", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/qui-gon-jinn",
+      "https://starwars.fandom.com/wiki/Qui-Gon_Jinn"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "obi-wan",
+    "name": "Obi-Wan Kenobi",
+    "role": "Jedi Master",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Obi-Wan trained Anakin and commanded clones during the war. After Order 66 he watched over Luke on Tatooine until Leia's message brought him out of hiding.",
+    "links": [
+      ["people", "qui-gon", "Related person"],
+      ["people", "anakin", "Related person"],
+      ["people", "luke", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/obi-wan-kenobi",
+      "https://starwars.fandom.com/wiki/Obi-Wan_Kenobi"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["jedi", "republic"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "mace",
+    "name": "Mace Windu",
+    "role": "Jedi Council Master",
+    "eras": ["fall"],
+    "description": "Windu led Jedi into the arena on Geonosis and took part in the war that followed. He confronted Palpatine after Anakin reported that the Chancellor was a Sith Lord.",
+    "links": [
+      ["worlds", "geonosis", "Related location"],
+      ["people", "palpatine", "Related person"],
+      ["people", "anakin", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mace-windu",
+      "https://starwars.fandom.com/wiki/Mace_Windu"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["jedi", "republic"],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "yoda",
+    "name": "Yoda",
+    "role": "Jedi Master",
+    "eras": ["high", "fall", "empire", "rebellion", "first"],
+    "description": "Yoda trained Jedi in several generations and commanded troops at Geonosis. After Order 66 he hid on Dagobah and trained Luke there.",
+    "links": [
+      ["worlds", "dagobah", "Related location"],
+      ["people", "luke", "Related person"],
+      ["people", "kai", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/yoda",
+      "https://starwars.fandom.com/wiki/Yoda"
+    ],
+    "appearances": ["ep5"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "ep5"
+  },
+  {
+    "id": "palpatine",
+    "name": "Sheev Palpatine",
+    "role": "Chancellor, Emperor and Sith Lord",
+    "eras": ["fall", "empire", "rebellion", "first"],
+    "description": "Palpatine encouraged both sides of the Clone Wars while accumulating power in the Senate. He proclaimed the Empire and, after Endor, survived in a failing body on Exegol.",
+    "links": [
+      ["people", "vader", "Related person"],
+      ["worlds", "exegol", "Related location"],
+      ["chronicle", "ep9", "Related event"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/emperor-palpatine-darth-sidious",
+      "https://starwars.fandom.com/wiki/Sheev_Palpatine"
+    ],
+    "appearances": ["ep5"],
+    "affiliations": ["sith", "republic", "empire", "final-order"],
+    "firstAppearance": "ep5"
+  },
+  {
+    "id": "dooku",
+    "name": "Count Dooku",
+    "role": "Separatist leader and Sith Lord",
+    "eras": ["fall"],
+    "description": "Dooku left the Jedi and eventually took the Sith name Tyranus. He brought industrial powers into the Separatist movement before Anakin killed him above Coruscant.",
+    "links": [
+      ["people", "palpatine", "Related person"],
+      ["people", "qui-gon", "Related person"],
+      ["worlds", "geonosis", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/count-dooku",
+      "https://starwars.fandom.com/wiki/Count_Dooku"
+    ],
+    "appearances": ["ep2"],
+    "affiliations": ["separatists", "sith"],
+    "firstAppearance": "ep2"
+  },
+  {
+    "id": "maul",
+    "name": "Maul",
+    "role": "Sith apprentice turned crime lord",
+    "eras": ["fall", "empire"],
+    "description": "Maul survived Naboo and resurfaced during the Clone Wars. He built alliances with criminal syndicates and pursued old enemies after the Empire took power.",
+    "links": [
+      ["people", "obi-wan", "Related person"],
+      ["people", "savage", "Related person"],
+      ["worlds", "janix", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/darth-maul",
+      "https://starwars.fandom.com/wiki/Maul"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["sith", "crimson-dawn"],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "grievous",
+    "name": "General Grievous",
+    "role": "Separatist military commander",
+    "eras": ["fall"],
+    "description": "The cyborg commanded Separatist fleets and collected lightsabers from opponents. Obi-Wan tracked him to Utapau in the final days of the war.",
+    "links": [
+      ["people", "dooku", "Related person"],
+      ["worlds", "utapau", "Related location"],
+      ["fleet", "invisible-hand", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/general-grievous",
+      "https://starwars.fandom.com/wiki/General_Grievous"
+    ],
+    "appearances": ["ep3", "clone-wars-film"],
+    "affiliations": ["separatists"],
+    "firstAppearance": "ep3"
+  },
+  {
+    "id": "jango",
+    "name": "Jango Fett",
+    "role": "Bounty hunter and clone template",
+    "eras": ["fall"],
+    "description": "Kamino's cloners used Jango's genetic material for their army. He kept one unaltered clone as his son and died fighting Mace Windu on Geonosis.",
+    "links": [
+      ["people", "boba", "Related person"],
+      ["worlds", "kamino", "Related location"],
+      ["fleet", "firespray", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jango-fett",
+      "https://starwars.fandom.com/wiki/Jango_Fett"
+    ],
+    "appearances": ["ep2"],
+    "affiliations": ["clone-army"],
+    "firstAppearance": "ep2"
+  },
+  {
+    "id": "boba",
+    "name": "Boba Fett",
+    "role": "Bounty hunter and daimyo",
+    "eras": ["fall", "rebellion", "new"],
+    "description": "Boba tracked the Millennium Falcon to Cloud City and delivered Han to Jabba. Years after falling into the sarlacc, he returned to claim Jabba's seat with Fennec Shand.",
+    "links": [
+      ["people", "jango", "Related person"],
+      ["people", "fennec", "Related person"],
+      ["fleet", "firespray", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/boba-fett",
+      "https://starwars.fandom.com/wiki/Boba_Fett"
+    ],
+    "appearances": ["ep5"],
+    "affiliations": ["guild"],
+    "firstAppearance": "ep5",
+    "note": "The 1978 Holiday Special introduced Fett to a television audience. The Empire Strikes Back was his first appearance in a released canon film."
+  },
+  {
+    "id": "jar-jar",
+    "name": "Jar Jar Binks",
+    "role": "Gungan representative",
+    "eras": ["fall"],
+    "description": "Jar Jar guided two Jedi to Otoh Gunga and stood with the Gungans in the fight for Naboo. In the Senate he proposed granting emergency powers to Palpatine.",
+    "links": [
+      ["worlds", "naboo", "Related location"],
+      ["people", "padme", "Related person"],
+      ["people", "boss-nass", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jar-jar-binks",
+      "https://starwars.fandom.com/wiki/Jar_Jar_Binks"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["gungans", "republic"],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "shmi",
+    "name": "Shmi Skywalker",
+    "role": "Mother of Anakin Skywalker",
+    "eras": ["fall"],
+    "description": "Shmi raised Anakin while both were enslaved on Tatooine. After he left to become a Jedi, she was freed and married Cliegg Lars.",
+    "links": [
+      ["people", "anakin", "Related person"],
+      ["worlds", "tatooine", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/shmi-skywalker",
+      "https://starwars.fandom.com/wiki/Shmi_Skywalker"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": [],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "bail",
+    "name": "Bail Organa",
+    "role": "Alderaanian senator and Rebel organizer",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Bail helped Yoda and Obi-Wan after the Jedi purge and adopted Leia. He used his Senate position to support resistance to the Empire.",
+    "links": [
+      ["people", "leia", "Related person"],
+      ["worlds", "alderaan", "Related location"],
+      ["people", "mon", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/bail-organa",
+      "https://starwars.fandom.com/wiki/Bail_Organa"
+    ],
+    "appearances": ["ep2"],
+    "affiliations": ["republic", "rebel"],
+    "firstAppearance": "ep2"
+  },
+  {
+    "id": "ahsoka",
+    "name": "Ahsoka Tano",
+    "role": "Former Jedi Padawan and Rebel agent",
+    "eras": ["fall", "empire", "new"],
+    "description": "Anakin's Padawan left the Order after losing faith in its Council. She carried intelligence for the Rebellion and later followed reports of Thrawn's return.",
+    "links": [
+      ["people", "anakin", "Related person"],
+      ["people", "rex", "Related person"],
+      ["people", "thrawn", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ahsoka-tano",
+      "https://starwars.fandom.com/wiki/Ahsoka_Tano"
+    ],
+    "appearances": ["clone-wars-film"],
+    "affiliations": ["jedi", "republic", "rebel"],
+    "firstAppearance": "clone-wars-film"
+  },
+  {
+    "id": "rex",
+    "name": "Captain Rex",
+    "role": "Clone captain and Rebel soldier",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Rex led clones in the 501st and fought beside Anakin and Ahsoka. Removal of his inhibitor chip let him escape Order 66 with Ahsoka.",
+    "links": [
+      ["people", "ahsoka", "Related person"],
+      ["people", "anakin", "Related person"],
+      ["people", "echo", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/clone-captain-rex",
+      "https://starwars.fandom.com/wiki/Captain_Rex"
+    ],
+    "appearances": ["clone-wars-film"],
+    "affiliations": ["clone-army", "rebel"],
+    "firstAppearance": "clone-wars-film"
+  },
+  {
+    "id": "cody",
+    "name": "Commander Cody",
+    "role": "Clone commander of the 212th",
+    "eras": ["fall", "empire"],
+    "description": "Cody fought with Obi-Wan Kenobi through the Clone Wars and fired on him after Order 66. Under the Empire, he questioned what the clone army was becoming.",
+    "links": [
+      ["people", "obi-wan", "Related person"],
+      ["worlds", "utapau", "Related location"],
+      ["people", "crosshair", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/clone-commander-cody",
+      "https://starwars.fandom.com/wiki/Commander_Cody"
+    ],
+    "appearances": ["ep3"],
+    "affiliations": ["clone-army", "empire"],
+    "firstAppearance": "ep3"
+  },
+  {
+    "id": "ventress",
+    "name": "Asajj Ventress",
+    "role": "Nightsister and former Sith assassin",
+    "eras": ["fall", "empire"],
+    "description": "Dooku used Ventress as an assassin until Sidious ordered him to dispose of her. She survived his betrayal and eventually returned to the margins of the conflict under Imperial rule.",
+    "links": [
+      ["people", "dooku", "Related person"],
+      ["worlds", "dathomir", "Related location"],
+      ["people", "omega", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/asajj-ventress",
+      "https://starwars.fandom.com/wiki/Asajj_Ventress"
+    ],
+    "appearances": ["clone-wars-film"],
+    "affiliations": ["nightsisters", "separatists"],
+    "firstAppearance": "clone-wars-film"
+  },
+  {
+    "id": "satine",
+    "name": "Satine Kryze",
+    "role": "Duchess of Mandalore",
+    "eras": ["fall"],
+    "description": "Satine kept Mandalore officially neutral during the Clone Wars and faced a campaign by Death Watch. Maul killed her to wound Obi-Wan, who had known her before the war.",
+    "links": [
+      ["people", "bo-katan", "Related person"],
+      ["people", "obi-wan", "Related person"],
+      ["worlds", "mandalore", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/satine-kryze",
+      "https://starwars.fandom.com/wiki/Satine_Kryze"
+    ],
+    "appearances": ["clone-wars-2"],
+    "affiliations": ["new-mandalorians"],
+    "firstAppearance": "clone-wars-2"
+  },
+  {
+    "id": "bo-katan",
+    "name": "Bo-Katan Kryze",
+    "role": "Mandalorian leader",
+    "eras": ["fall", "empire", "new"],
+    "description": "Bo-Katan broke with Maul after he took power on Mandalore. After the purge she led rival Mandalorians back to the planet and fought to reclaim it.",
+    "links": [
+      ["people", "satine", "Related person"],
+      ["people", "din", "Related person"],
+      ["worlds", "mandalore", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/bo-katan-kryze",
+      "https://starwars.fandom.com/wiki/Bo-Katan_Kryze"
+    ],
+    "appearances": ["clone-wars-4"],
+    "affiliations": ["death-watch", "clans"],
+    "firstAppearance": "clone-wars-4"
+  },
+  {
+    "id": "hondo",
+    "name": "Hondo Ohnaka",
+    "role": "Pirate captain",
+    "eras": ["fall", "empire", "first"],
+    "description": "Hondo tried to ransom Dooku after capturing him during the Clone Wars. Years later he bargained with the Ghost crew and built a shipping business of his own.",
+    "links": [
+      ["people", "dooku", "Related person"],
+      ["people", "ezra", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/hondo-ohnaka",
+      "https://starwars.fandom.com/wiki/Hondo_Ohnaka"
+    ],
+    "appearances": ["clone-wars-1"],
+    "affiliations": [],
+    "firstAppearance": "clone-wars-1"
+  },
+  {
+    "id": "cad-bane",
+    "name": "Cad Bane",
+    "role": "Duros bounty hunter",
+    "eras": ["fall", "empire", "new"],
+    "description": "Bane took senators hostage to force the release of a prisoner on Coruscant. He later confronted Boba Fett in a struggle over Mos Espa.",
+    "links": [
+      ["worlds", "coruscant", "Related location"],
+      ["people", "boba", "Related person"],
+      ["people", "fennec", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/cad-bane",
+      "https://starwars.fandom.com/wiki/Cad_Bane"
+    ],
+    "appearances": ["clone-wars-1"],
+    "affiliations": [],
+    "firstAppearance": "clone-wars-1"
+  },
+  {
+    "id": "hera",
+    "name": "Hera Syndulla",
+    "role": "Pilot and Rebel general",
+    "eras": ["fall", "empire", "rebellion", "new"],
+    "description": "Hera led a cell aboard the Ghost and remained a commander as the Rebellion became the New Republic. She backed Ahsoka's search for Ezra despite opposition from the Senate.",
+    "links": [
+      ["people", "kanan", "Related person"],
+      ["people", "cham", "Related person"],
+      ["fleet", "ghost", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/hera-syndulla",
+      "https://starwars.fandom.com/wiki/Hera_Syndulla"
+    ],
+    "appearances": ["rebels-1"],
+    "affiliations": ["rebel", "new-republic"],
+    "firstAppearance": "rebels-1"
+  },
+  {
+    "id": "kanan",
+    "name": "Kanan Jarrus",
+    "role": "Jedi survivor and Rebel mentor",
+    "eras": ["fall", "empire"],
+    "description": "Caleb Dume survived the purge and took a new name. As Kanan, he trained Ezra Bridger and saved the Ghost crew at the cost of his life.",
+    "links": [
+      ["people", "ezra", "Related person"],
+      ["people", "hera", "Related person"],
+      ["worlds", "lothal", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kanan-jarrus",
+      "https://starwars.fandom.com/wiki/Kanan_Jarrus"
+    ],
+    "appearances": ["rebels-1"],
+    "affiliations": ["jedi", "rebel"],
+    "firstAppearance": "rebels-1"
+  },
+  {
+    "id": "ezra",
+    "name": "Ezra Bridger",
+    "role": "Lothal rebel and Jedi trainee",
+    "eras": ["empire", "new"],
+    "description": "Ezra joined the Ghost crew after surviving on his own on Lothal. He called on purrgil to carry Thrawn away from the planet and spent years in exile on Peridea.",
+    "links": [
+      ["people", "kanan", "Related person"],
+      ["people", "thrawn", "Related person"],
+      ["worlds", "peridea", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ezra-bridger",
+      "https://starwars.fandom.com/wiki/Ezra_Bridger"
+    ],
+    "appearances": ["rebels-1"],
+    "affiliations": ["rebel", "jedi"],
+    "firstAppearance": "rebels-1"
+  },
+  {
+    "id": "sabine",
+    "name": "Sabine Wren",
+    "role": "Mandalorian artist and Rebel operative",
+    "eras": ["empire", "new"],
+    "description": "Sabine used her knowledge of Imperial weapons to help the Ghost crew. Years after Lothal's liberation she trained with Ahsoka and followed a route to Ezra.",
+    "links": [
+      ["people", "ezra", "Related person"],
+      ["people", "ahsoka", "Related person"],
+      ["fleet", "ghost", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/sabine-wren",
+      "https://starwars.fandom.com/wiki/Sabine_Wren"
+    ],
+    "appearances": ["rebels-1"],
+    "affiliations": ["clans", "rebel"],
+    "firstAppearance": "rebels-1"
+  },
+  {
+    "id": "zeb",
+    "name": "Garazeb Orrelios",
+    "role": "Lasat fighter and Rebel soldier",
+    "eras": ["empire", "rebellion", "new"],
+    "description": "Zeb joined Hera's crew after the devastation of Lasan. He helped lead surviving Lasat to Lira San and later served alongside New Republic pilots.",
+    "links": [
+      ["people", "hera", "Related person"],
+      ["fleet", "ghost", "Related craft"],
+      ["people", "kallus", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/garazeb-zeb-orrelios",
+      "https://starwars.fandom.com/wiki/Garazeb_Orrelios"
+    ],
+    "appearances": ["rebels-1"],
+    "affiliations": ["rebel", "new-republic"],
+    "firstAppearance": "rebels-1"
+  },
+  {
+    "id": "chopper",
+    "name": "Chopper",
+    "role": "Astromech of the Ghost",
+    "eras": ["empire", "rebellion", "new"],
+    "description": "C1-10P maintained Hera's ship and had little patience for its crew. He continued working with Hera when the Ghost flew for the New Republic.",
+    "links": [
+      ["people", "hera", "Related person"],
+      ["fleet", "ghost", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/chopper",
+      "https://starwars.fandom.com/wiki/Chopper"
+    ],
+    "appearances": ["rebels-1"],
+    "affiliations": ["rebel", "new-republic"],
+    "firstAppearance": "rebels-1"
+  },
+  {
+    "id": "thrawn",
+    "name": "Grand Admiral Thrawn",
+    "role": "Imperial fleet commander",
+    "eras": ["empire", "new"],
+    "description": "Thrawn studied the people he fought and assembled a case against the Rebels at Atollon. Exile on Peridea delayed his return to the galaxy until Morgan Elsbeth reached him.",
+    "links": [
+      ["worlds", "atollon", "Related location"],
+      ["worlds", "peridea", "Related location"],
+      ["people", "morgan", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/grand-admiral-thrawn",
+      "https://starwars.fandom.com/wiki/Grand_Admiral_Thrawn"
+    ],
+    "appearances": ["rebels-3"],
+    "affiliations": ["empire"],
+    "firstAppearance": "rebels-3"
+  },
+  {
+    "id": "saw",
+    "name": "Saw Gerrera",
+    "role": "Partisan commander",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Saw fought the Separatist occupation of Onderon and later pursued his own war against the Empire. On Jedha he watched Galen's warning reach Jyn before the Holy City was destroyed.",
+    "links": [
+      ["people", "jyn", "Related person"],
+      ["worlds", "jedha", "Related location"],
+      ["people", "galen", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/saw-gerrera",
+      "https://starwars.fandom.com/wiki/Saw_Gerrera"
+    ],
+    "appearances": ["clone-wars-5"],
+    "affiliations": ["partisans"],
+    "firstAppearance": "clone-wars-5"
+  },
+  {
+    "id": "jyn",
+    "name": "Jyn Erso",
+    "role": "Rogue One field leader",
+    "eras": ["empire", "rebellion"],
+    "description": "Jyn carried her father's warning to the Rebel Alliance after years away from him. She led a raid on Scarif and transmitted the Death Star plans through the shield gate.",
+    "links": [
+      ["people", "galen", "Related person"],
+      ["people", "cassian", "Related person"],
+      ["worlds", "scarif", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jyn-erso",
+      "https://starwars.fandom.com/wiki/Jyn_Erso"
+    ],
+    "appearances": ["rogue-one"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "rogue-one"
+  },
+  {
+    "id": "cassian",
+    "name": "Cassian Andor",
+    "role": "Rebel intelligence officer",
+    "eras": ["empire", "rebellion"],
+    "description": "The child Maarva brought from Kenari grew up on Ferrix and entered an Imperial prison under a false name. He later flew to Scarif with Jyn Erso and helped get the Death Star plans offworld.",
+    "links": [
+      ["people", "luthen", "Related person"],
+      ["people", "jyn", "Related person"],
+      ["worlds", "ferrix", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/cassian-andor",
+      "https://starwars.fandom.com/wiki/Cassian_Andor"
+    ],
+    "appearances": ["rogue-one"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "rogue-one"
+  },
+  {
+    "id": "k2so",
+    "name": "K-2SO",
+    "role": "Reprogrammed Imperial security droid",
+    "eras": ["empire", "rebellion"],
+    "description": "Cassian's companion spoke in blunt probabilities and once served the Empire. On Scarif he held a vault entrance while Jyn and Cassian searched for the correct file.",
+    "links": [
+      ["people", "cassian", "Related person"],
+      ["people", "jyn", "Related person"],
+      ["worlds", "scarif", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/k-2so",
+      "https://starwars.fandom.com/wiki/K-2SO"
+    ],
+    "appearances": ["rogue-one"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "rogue-one"
+  },
+  {
+    "id": "chirrut",
+    "name": "Chirrut Îmwe",
+    "role": "Guardian of the Whills",
+    "eras": ["rebellion"],
+    "description": "Chirrut lived on Jedha after the Imperial occupation put the temple beyond his reach. On Scarif he crossed an exposed courtyard to activate a communications control.",
+    "links": [
+      ["people", "baze", "Related person"],
+      ["worlds", "jedha", "Related location"],
+      ["worlds", "scarif", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/chirrut-imwe",
+      "https://starwars.fandom.com/wiki/Chirrut_Îmwe"
+    ],
+    "appearances": ["rogue-one"],
+    "affiliations": ["guardians"],
+    "firstAppearance": "rogue-one"
+  },
+  {
+    "id": "baze",
+    "name": "Baze Malbus",
+    "role": "Jedha veteran",
+    "eras": ["rebellion"],
+    "description": "Baze fought alongside Chirrut through the streets of Jedha. He stayed with Rogue One on Scarif and defended Chirrut's position after his friend fell.",
+    "links": [
+      ["people", "chirrut", "Related person"],
+      ["worlds", "jedha", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/baze-malbus",
+      "https://starwars.fandom.com/wiki/Baze_Malbus"
+    ],
+    "appearances": ["rogue-one"],
+    "affiliations": ["guardians"],
+    "firstAppearance": "rogue-one"
+  },
+  {
+    "id": "bodhi",
+    "name": "Bodhi Rook",
+    "role": "Imperial cargo pilot and defector",
+    "eras": ["rebellion"],
+    "description": "Bodhi took Galen's warning out of the Imperial supply chain and brought it to Jedha. He flew a stolen shuttle to Scarif under the improvised callsign Rogue One.",
+    "links": [
+      ["people", "galen", "Related person"],
+      ["people", "jyn", "Related person"],
+      ["worlds", "scarif", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/bodhi-rook",
+      "https://starwars.fandom.com/wiki/Bodhi_Rook"
+    ],
+    "appearances": ["rogue-one"],
+    "affiliations": ["empire", "rebel"],
+    "firstAppearance": "rogue-one"
+  },
+  {
+    "id": "krennic",
+    "name": "Orson Krennic",
+    "role": "Director of the Death Star project",
+    "eras": ["empire", "rebellion"],
+    "description": "Krennic forced Galen Erso to return to the battle station programme. He went to Scarif hoping to secure his work and died when Tarkin fired on the base.",
+    "links": [
+      ["people", "galen", "Related person"],
+      ["people", "tarkin", "Related person"],
+      ["fleet", "death-star", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/orson-krennic",
+      "https://starwars.fandom.com/wiki/Orson_Krennic"
+    ],
+    "appearances": ["rogue-one"],
+    "affiliations": ["empire"],
+    "firstAppearance": "rogue-one"
+  },
+  {
+    "id": "galen",
+    "name": "Galen Erso",
+    "role": "Kyber researcher and Death Star engineer",
+    "eras": ["empire", "rebellion"],
+    "description": "Galen designed a weakness into the station he had been made to build. He got a message to the Partisans explaining where the Rebels could find the plans.",
+    "links": [
+      ["people", "jyn", "Related person"],
+      ["people", "bodhi", "Related person"],
+      ["people", "krennic", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/galen-erso",
+      "https://starwars.fandom.com/wiki/Galen_Erso"
+    ],
+    "appearances": ["rogue-one"],
+    "affiliations": ["empire"],
+    "firstAppearance": "rogue-one"
+  },
+  {
+    "id": "r2d2",
+    "name": "R2-D2",
+    "role": "Astromech droid",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "R2 repaired Naboo's royal ship during the blockade and later carried Leia's message to Obi-Wan. He served as Luke's astromech in the attack at Yavin.",
+    "links": [
+      ["people", "luke", "Related person"],
+      ["people", "c3po", "Related person"],
+      ["fleet", "x-wing", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/r2-d2",
+      "https://starwars.fandom.com/wiki/R2-D2"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["republic", "rebel", "resistance"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "c3po",
+    "name": "C-3PO",
+    "role": "Protocol droid",
+    "eras": ["fall", "empire", "rebellion", "new", "first"],
+    "description": "Anakin assembled C-3PO on Tatooine. The droid served Padmé, had his memory wiped after the Clone Wars, and later helped negotiate with the Ewoks.",
+    "links": [
+      ["people", "anakin", "Related person"],
+      ["people", "r2d2", "Related person"],
+      ["people", "wicket", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/c-3po",
+      "https://starwars.fandom.com/wiki/C-3PO"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["republic", "rebel", "resistance"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "lando",
+    "name": "Lando Calrissian",
+    "role": "Baron administrator and Rebel general",
+    "eras": ["empire", "rebellion", "first"],
+    "description": "Lando ran Cloud City after his years as a smuggler. He later flew the Falcon through the second Death Star and helped gather ships for Exegol.",
+    "links": [
+      ["worlds", "bespin", "Related location"],
+      ["fleet", "falcon", "Related craft"],
+      ["people", "han", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/lando-calrissian",
+      "https://starwars.fandom.com/wiki/Lando_Calrissian"
+    ],
+    "appearances": ["ep5"],
+    "affiliations": ["rebel", "resistance"],
+    "firstAppearance": "ep5"
+  },
+  {
+    "id": "tarkin",
+    "name": "Wilhuff Tarkin",
+    "role": "Grand Moff",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Tarkin advanced from Republic command to oversight of the Death Star. He ordered the destruction of Alderaan and remained aboard the station during the attack at Yavin.",
+    "links": [
+      ["worlds", "alderaan", "Related location"],
+      ["fleet", "death-star", "Related craft"],
+      ["people", "krennic", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/grand-moff-tarkin",
+      "https://starwars.fandom.com/wiki/Wilhuff_Tarkin"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["republic", "empire"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "jabba",
+    "name": "Jabba the Hutt",
+    "role": "Crime lord",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Jabba collected debts from his palace on Tatooine. He kept Han Solo frozen there until a rescue carried his court out to the Great Pit of Carkoon.",
+    "links": [
+      ["people", "han", "Related person"],
+      ["people", "leia", "Related person"],
+      ["worlds", "tatooine", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jabba-the-hutt",
+      "https://starwars.fandom.com/wiki/Jabba_the_Hutt"
+    ],
+    "appearances": ["ep6"],
+    "affiliations": ["hutt-cartel"],
+    "firstAppearance": "ep6",
+    "note": "The first original theatrical appearance is Return of the Jedi. A restored scene in A New Hope was released later."
+  },
+  {
+    "id": "mon",
+    "name": "Mon Mothma",
+    "role": "Rebel leader and Chancellor",
+    "eras": ["fall", "empire", "rebellion", "new"],
+    "description": "Mon financed anti-Imperial work from inside the Senate, where she represented Chandrila. Open defiance made her a leader of the Rebellion and later the new government.",
+    "links": [
+      ["people", "luthen", "Related person"],
+      ["people", "leia", "Related person"],
+      ["worlds", "coruscant", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mon-mothma",
+      "https://starwars.fandom.com/wiki/Mon_Mothma"
+    ],
+    "appearances": ["ep6"],
+    "affiliations": ["republic", "rebel", "new-republic"],
+    "firstAppearance": "ep6"
+  },
+  {
+    "id": "ackbar",
+    "name": "Gial Ackbar",
+    "role": "Alliance fleet admiral",
+    "eras": ["fall", "rebellion", "new", "first"],
+    "description": "Ackbar served Mon Cala before leading the Alliance fleet at Endor. Later he answered Leia's call to serve in the Resistance.",
+    "links": [
+      ["factions", "rebel", "Related faction"],
+      ["people", "leia", "Related person"],
+      ["fleet", "home-one", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/admiral-ackbar",
+      "https://starwars.fandom.com/wiki/Gial_Ackbar"
+    ],
+    "appearances": ["ep6"],
+    "affiliations": ["rebel", "resistance"],
+    "firstAppearance": "ep6"
+  },
+  {
+    "id": "wedge",
+    "name": "Wedge Antilles",
+    "role": "Rebel starfighter pilot",
+    "eras": ["empire", "rebellion", "first"],
+    "description": "Wedge flew at Yavin and survived the loss of much of Red Squadron. He returned for Endor and joined the fleet assembled at Exegol.",
+    "links": [
+      ["fleet", "x-wing", "Related craft"],
+      ["people", "luke", "Related person"],
+      ["worlds", "yavin", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/wedge-antilles",
+      "https://starwars.fandom.com/wiki/Wedge_Antilles"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": ["rebel", "resistance"],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "piett",
+    "name": "Firmus Piett",
+    "role": "Imperial admiral",
+    "eras": ["rebellion"],
+    "description": "Vader promoted Piett aboard the Executor after the fleet emerged too near Hoth. Piett commanded the flagship until the Battle of Endor.",
+    "links": [
+      ["fleet", "executor", "Related craft"],
+      ["worlds", "hoth", "Related location"],
+      ["people", "vader", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/admiral-firmus-piett",
+      "https://starwars.fandom.com/wiki/Firmus_Piett"
+    ],
+    "appearances": ["ep5"],
+    "affiliations": ["empire"],
+    "firstAppearance": "ep5"
+  },
+  {
+    "id": "veers",
+    "name": "Maximilian Veers",
+    "role": "Imperial ground forces general",
+    "eras": ["rebellion"],
+    "description": "Veers led armoured troops toward Echo Base. His walkers reached firing range of the shield generator and opened the way for the rest of the Imperial assault.",
+    "links": [
+      ["fleet", "at-at", "Related craft"],
+      ["worlds", "hoth", "Related location"],
+      ["people", "piett", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/general-maximilian-veers",
+      "https://starwars.fandom.com/wiki/Maximilian_Veers"
+    ],
+    "appearances": ["ep5"],
+    "affiliations": ["empire"],
+    "firstAppearance": "ep5"
+  },
+  {
+    "id": "rieekan",
+    "name": "Carlist Rieekan",
+    "role": "Rebel base commander",
+    "eras": ["rebellion"],
+    "description": "Rieekan had responsibility for Echo Base when an Imperial probe reached Hoth. He ordered evacuation after the defenders identified what the probe had found.",
+    "links": [
+      ["worlds", "hoth", "Related location"],
+      ["people", "leia", "Related person"],
+      ["factions", "rebel", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/general-carlist-rieekan",
+      "https://starwars.fandom.com/wiki/Carlist_Rieekan"
+    ],
+    "appearances": ["ep5"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "ep5"
+  },
+  {
+    "id": "nien",
+    "name": "Nien Nunb",
+    "role": "Sullustan pilot",
+    "eras": ["rebellion", "first"],
+    "description": "Nien co-piloted the Falcon with Lando during the assault on the second Death Star. He returned to fly for Leia's Resistance.",
+    "links": [
+      ["people", "lando", "Related person"],
+      ["fleet", "falcon", "Related craft"],
+      ["chronicle", "battle-endor", "Related event"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/nien-nunb",
+      "https://starwars.fandom.com/wiki/Nien_Nunb"
+    ],
+    "appearances": ["ep6"],
+    "affiliations": ["rebel", "resistance"],
+    "firstAppearance": "ep6"
+  },
+  {
+    "id": "wicket",
+    "name": "Wicket W. Warrick",
+    "role": "Ewok scout",
+    "eras": ["rebellion", "first"],
+    "description": "Wicket encountered Leia in the forest and helped her reach his village. The Ewoks then fought beside the Rebels against the Imperial troops guarding the shield generator.",
+    "links": [
+      ["people", "leia", "Related person"],
+      ["worlds", "endor", "Related location"],
+      ["factions", "ewoks", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/wicket-w-warrick",
+      "https://starwars.fandom.com/wiki/Wicket_W._Warrick"
+    ],
+    "appearances": ["ep6"],
+    "affiliations": ["ewoks"],
+    "firstAppearance": "ep6"
+  },
+  {
+    "id": "qira",
+    "name": "Qi’ra",
+    "role": "Crimson Dawn lieutenant",
+    "eras": ["empire", "rebellion"],
+    "description": "Qi'ra was separated from Han when he escaped Corellia. She later replaced Dryden Vos and reported to the person behind his syndicate.",
+    "links": [
+      ["people", "han", "Related person"],
+      ["people", "dryden", "Related person"],
+      ["people", "maul", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/qira",
+      "https://starwars.fandom.com/wiki/Qi’ra"
+    ],
+    "appearances": ["solo"],
+    "affiliations": ["crimson-dawn"],
+    "firstAppearance": "solo"
+  },
+  {
+    "id": "beckett",
+    "name": "Tobias Beckett",
+    "role": "Smuggler and crew leader",
+    "eras": ["empire"],
+    "description": "Beckett recruited Han and Chewbacca after encountering them on Mimban. The loss of his own crew left him entangled with Dryden Vos and a debt in coaxium.",
+    "links": [
+      ["people", "han", "Related person"],
+      ["people", "val", "Related person"],
+      ["worlds", "vandor", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tobias-beckett",
+      "https://starwars.fandom.com/wiki/Tobias_Beckett"
+    ],
+    "appearances": ["solo"],
+    "affiliations": [],
+    "firstAppearance": "solo"
+  },
+  {
+    "id": "dryden",
+    "name": "Dryden Vos",
+    "role": "Crimson Dawn public face",
+    "eras": ["empire"],
+    "description": "Dryden managed Crimson Dawn's dealings from a yacht and pressed Beckett to replace a lost shipment. Qi'ra killed him and contacted Maul after Han left Savareen.",
+    "links": [
+      ["people", "qira", "Related person"],
+      ["people", "maul", "Related person"],
+      ["factions", "crimson-dawn", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/dryden-vos",
+      "https://starwars.fandom.com/wiki/Dryden_Vos"
+    ],
+    "appearances": ["solo"],
+    "affiliations": ["crimson-dawn"],
+    "firstAppearance": "solo"
+  },
+  {
+    "id": "rey",
+    "name": "Rey",
+    "role": "Jedi and former Jakku scavenger",
+    "eras": ["first", "order"],
+    "description": "Rey left Jakku after helping BB-8 and was drawn into Leia's fight. She trained with Luke and Leia before confronting Palpatine on Exegol.",
+    "links": [
+      ["people", "leia", "Related person"],
+      ["people", "luke", "Related person"],
+      ["worlds", "jakku", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/rey",
+      "https://starwars.fandom.com/wiki/Rey"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["jedi", "resistance"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "finn",
+    "name": "Finn",
+    "role": "Defector and Resistance general",
+    "eras": ["first"],
+    "description": "The soldier designated FN-2187 refused to keep fighting for the First Order and helped Poe escape. He later rallied other former stormtroopers during the attack at Exegol.",
+    "links": [
+      ["people", "poe", "Related person"],
+      ["people", "jannah", "Related person"],
+      ["people", "rose", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/finn",
+      "https://starwars.fandom.com/wiki/Finn"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["first-order", "resistance"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "poe",
+    "name": "Poe Dameron",
+    "role": "Resistance pilot and general",
+    "eras": ["first"],
+    "description": "Poe put a fragment of Luke's map in BB-8 before the First Order caught him. He came to command the Resistance after Leia's death.",
+    "links": [
+      ["people", "bb8", "Related person"],
+      ["people", "finn", "Related person"],
+      ["fleet", "t70", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/poe-dameron",
+      "https://starwars.fandom.com/wiki/Poe_Dameron"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["resistance"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "bb8",
+    "name": "BB-8",
+    "role": "Resistance astromech",
+    "eras": ["first"],
+    "description": "Poe's rolling astromech carried his map fragment across Jakku. The droid later helped Poe fly and accompanied the mission to Canto Bight.",
+    "links": [
+      ["people", "poe", "Related person"],
+      ["people", "rey", "Related person"],
+      ["worlds", "jakku", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/bb-8",
+      "https://starwars.fandom.com/wiki/BB-8"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["resistance"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "kylo",
+    "name": "Kylo Ren",
+    "role": "Knight of Ren and First Order commander",
+    "eras": ["new", "first"],
+    "description": "Ben Solo abandoned Luke's school and took the name Kylo Ren. After seizing power from Snoke he finally rejected Palpatine and helped Rey on Exegol.",
+    "links": [
+      ["people", "leia", "Related person"],
+      ["people", "rey", "Related person"],
+      ["people", "snoke", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kylo-ren",
+      "https://starwars.fandom.com/wiki/Kylo_Ren"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["knights-ren", "first-order"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "snoke",
+    "name": "Snoke",
+    "role": "First Order Supreme Leader",
+    "eras": ["first"],
+    "description": "Snoke nurtured Kylo Ren's resentment and used their bond to draw Rey onto his ship. Kylo killed him in the throne room aboard the Supremacy.",
+    "links": [
+      ["people", "kylo", "Related person"],
+      ["people", "palpatine", "Related person"],
+      ["fleet", "supremacy", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/snoke",
+      "https://starwars.fandom.com/wiki/Snoke"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["first-order"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "hux",
+    "name": "Armitage Hux",
+    "role": "First Order general",
+    "eras": ["first"],
+    "description": "Hux commanded Starkiller Base during its strike on the Hosnian system. His rivalry with Kylo Ren later made him an informant for the Resistance.",
+    "links": [
+      ["people", "kylo", "Related person"],
+      ["people", "phasma", "Related person"],
+      ["factions", "first-order", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/armitage-hux",
+      "https://starwars.fandom.com/wiki/Armitage_Hux"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["first-order"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "phasma",
+    "name": "Captain Phasma",
+    "role": "First Order stormtrooper commander",
+    "eras": ["first"],
+    "description": "Phasma trained soldiers including FN-2187 and answered to the First Order. Finn confronted her again aboard the Supremacy after the attack on Starkiller Base.",
+    "links": [
+      ["people", "finn", "Related person"],
+      ["people", "hux", "Related person"],
+      ["fleet", "supremacy", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/captain-phasma",
+      "https://starwars.fandom.com/wiki/Captain_Phasma"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["first-order"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "maz",
+    "name": "Maz Kanata",
+    "role": "Takodana castle keeper",
+    "eras": ["first"],
+    "description": "Maz made her castle a place where smugglers and travellers could meet. There she showed Rey the lightsaber that had belonged to Luke and Anakin.",
+    "links": [
+      ["worlds", "takodana", "Related location"],
+      ["people", "rey", "Related person"],
+      ["people", "han", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/maz-kanata",
+      "https://starwars.fandom.com/wiki/Maz_Kanata"
+    ],
+    "appearances": ["ep7"],
+    "affiliations": ["resistance"],
+    "firstAppearance": "ep7"
+  },
+  {
+    "id": "rose",
+    "name": "Rose Tico",
+    "role": "Resistance maintenance technician",
+    "eras": ["first"],
+    "description": "Rose joined Finn on a mission to find a way aboard the First Order flagship. At Crait she stopped him from flying into the siege cannon.",
+    "links": [
+      ["people", "finn", "Related person"],
+      ["worlds", "cantonica", "Related location"],
+      ["worlds", "crait", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/rose-tico",
+      "https://starwars.fandom.com/wiki/Rose_Tico"
+    ],
+    "appearances": ["ep8"],
+    "affiliations": ["resistance"],
+    "firstAppearance": "ep8"
+  },
+  {
+    "id": "holdo",
+    "name": "Amilyn Holdo",
+    "role": "Resistance vice admiral",
+    "eras": ["first"],
+    "description": "Holdo took command of the fleet after an attack incapacitated Leia. She stayed aboard the Raddus while transports made for Crait.",
+    "links": [
+      ["people", "leia", "Related person"],
+      ["worlds", "crait", "Related location"],
+      ["fleet", "raddus", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/amilyn-holdo",
+      "https://starwars.fandom.com/wiki/Amilyn_Holdo"
+    ],
+    "appearances": ["ep8"],
+    "affiliations": ["resistance"],
+    "firstAppearance": "ep8"
+  },
+  {
+    "id": "din",
+    "name": "Din Djarin",
+    "role": "Mandalorian bounty hunter",
+    "eras": ["new"],
+    "description": "Din accepted payment to recover a child from an abandoned compound. He then took Grogu out of Imperial hands and eventually brought him into his clan.",
+    "links": [
+      ["people", "grogu", "Related person"],
+      ["people", "bo-katan", "Related person"],
+      ["fleet", "razor-crest", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/the-mandalorian",
+      "https://starwars.fandom.com/wiki/Din_Djarin"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": ["guild", "clans"],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "grogu",
+    "name": "Grogu",
+    "role": "Mandalorian foundling",
+    "eras": ["fall", "new"],
+    "description": "Grogu survived the attack on the Jedi Temple with help from Kelleran Beq. Din Djarin later took him into his care and found himself pursued by Moff Gideon.",
+    "links": [
+      ["people", "din", "Related person"],
+      ["people", "gideon", "Related person"],
+      ["worlds", "tython", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/grogu",
+      "https://starwars.fandom.com/wiki/Grogu"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": ["jedi", "clans"],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "cara",
+    "name": "Cara Dune",
+    "role": "Former Rebel shock trooper",
+    "eras": ["new"],
+    "description": "Cara helped Din defend a village on Sorgan after leaving Rebel service. She later accepted a marshal's commission on Nevarro.",
+    "links": [
+      ["people", "din", "Related person"],
+      ["worlds", "sorgan", "Related location"],
+      ["worlds", "nevarro", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/cara-dune",
+      "https://starwars.fandom.com/wiki/Cara_Dune"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": ["rebel", "new-republic"],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "greef",
+    "name": "Greef Karga",
+    "role": "Guild agent and Nevarro magistrate",
+    "eras": ["new"],
+    "description": "Greef arranged the commission that brought Din to Grogu. He later took charge of an independent settlement on Nevarro and recruited Din's help against pirates.",
+    "links": [
+      ["people", "din", "Related person"],
+      ["worlds", "nevarro", "Related location"],
+      ["factions", "guild", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/greef-karga",
+      "https://starwars.fandom.com/wiki/Greef_Karga"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": ["guild"],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "gideon",
+    "name": "Moff Gideon",
+    "role": "Imperial remnant commander",
+    "eras": ["new"],
+    "description": "Gideon hunted Grogu for his blood and carried the Darksaber after the purge of Mandalore. He later kept an armoured force and cloning facility on the planet itself.",
+    "links": [
+      ["people", "grogu", "Related person"],
+      ["people", "bo-katan", "Related person"],
+      ["worlds", "mandalore", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/moff-gideon",
+      "https://starwars.fandom.com/wiki/Moff_Gideon"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": ["empire"],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "fennec",
+    "name": "Fennec Shand",
+    "role": "Assassin and lieutenant to Boba Fett",
+    "eras": ["empire", "new"],
+    "description": "Fennec survived a shooting because Boba Fett found her in the desert. She then helped Fett take over Jabba's old palace and confront the Pykes in Mos Espa.",
+    "links": [
+      ["people", "boba", "Related person"],
+      ["worlds", "tatooine", "Related location"],
+      ["factions", "pykes", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/fennec-shand",
+      "https://starwars.fandom.com/wiki/Fennec_Shand"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": ["guild"],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "luthen",
+    "name": "Luthen Rael",
+    "role": "Rebel organizer and antiquities dealer",
+    "eras": ["empire"],
+    "description": "Luthen used his shop on Coruscant to cover a network of agents. Recruiting Cassian for Aldhani put him at odds with Imperial investigators and rival rebels.",
+    "links": [
+      ["people", "kleya", "Related person"],
+      ["people", "cassian", "Related person"],
+      ["worlds", "aldhani", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/luthen-rael",
+      "https://starwars.fandom.com/wiki/Luthen_Rael"
+    ],
+    "appearances": ["andor-1"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "andor-1"
+  },
+  {
+    "id": "syril",
+    "name": "Syril Karn",
+    "role": "Corporate security officer",
+    "eras": ["empire"],
+    "description": "Syril pursued Cassian after two corporate officers died. His failed expedition to Ferrix cost him his job and began an uneasy association with Dedra Meero.",
+    "links": [
+      ["people", "cassian", "Related person"],
+      ["people", "dedra", "Related person"],
+      ["worlds", "ferrix", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/syril-karn",
+      "https://starwars.fandom.com/wiki/Syril_Karn"
+    ],
+    "appearances": ["andor-1"],
+    "affiliations": ["empire"],
+    "firstAppearance": "andor-1"
+  },
+  {
+    "id": "dedra",
+    "name": "Dedra Meero",
+    "role": "Imperial Security Bureau supervisor",
+    "eras": ["empire"],
+    "description": "Dedra recognized that thefts reported as isolated incidents reflected a larger Rebel operation. Her investigation brought her to Ferrix and eventually to the search for Luthen's network.",
+    "links": [
+      ["people", "syril", "Related person"],
+      ["people", "luthen", "Related person"],
+      ["factions", "isb", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/dedra-meero",
+      "https://starwars.fandom.com/wiki/Dedra_Meero"
+    ],
+    "appearances": ["andor-1"],
+    "affiliations": ["isb", "empire"],
+    "firstAppearance": "andor-1"
+  },
+  {
+    "id": "maarva",
+    "name": "Maarva Andor",
+    "role": "Ferrix salvager and Cassian’s adoptive mother",
+    "eras": ["empire"],
+    "description": "Maarva found Cassian on Kenari while searching a crashed ship for salvage. Her recorded funeral address turned the public gathering on Ferrix into a revolt.",
+    "links": [
+      ["people", "cassian", "Related person"],
+      ["worlds", "ferrix", "Related location"],
+      ["worlds", "kenari", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/maarva-andor",
+      "https://starwars.fandom.com/wiki/Maarva_Andor"
+    ],
+    "appearances": ["andor-1"],
+    "affiliations": [],
+    "firstAppearance": "andor-1"
+  },
+  {
+    "id": "kleya",
+    "name": "Kleya Marki",
+    "role": "Rebel intelligence operative",
+    "eras": ["empire"],
+    "description": "Kleya kept Luthen's communications and contacts secure behind the antiques shop. When that cover collapsed she worked to get intelligence about the Empire's weapon to Yavin.",
+    "links": [
+      ["people", "luthen", "Related person"],
+      ["people", "cassian", "Related person"],
+      ["worlds", "yavin", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kleya-marki",
+      "https://starwars.fandom.com/wiki/Kleya_Marki"
+    ],
+    "appearances": ["andor-1"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "andor-1"
+  },
+  {
+    "id": "reva",
+    "name": "Reva Sevander",
+    "role": "Imperial Inquisitor",
+    "eras": ["empire"],
+    "description": "Reva survived the attack on the Jedi Temple and joined the Imperial Inquisitors. Her pursuit of Obi-Wan gave her a path to Vader, whom she blamed for the massacre.",
+    "links": [
+      ["people", "vader", "Related person"],
+      ["people", "obi-wan", "Related person"],
+      ["factions", "inquisitorius", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/third-sister",
+      "https://starwars.fandom.com/wiki/Reva_Sevander"
+    ],
+    "appearances": ["kenobi"],
+    "affiliations": ["inquisitorius", "empire"],
+    "firstAppearance": "kenobi"
+  },
+  {
+    "id": "grand-inquisitor",
+    "name": "The Grand Inquisitor",
+    "role": "Leader of the Imperial Inquisitors",
+    "eras": ["empire"],
+    "description": "A former Jedi Temple Guard led Vader's hunters after the purge. He pursued Kanan and Ezra until the two faced him aboard an Imperial ship above Mustafar.",
+    "links": [
+      ["people", "kanan", "Related person"],
+      ["people", "ezra", "Related person"],
+      ["factions", "inquisitorius", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/the-grand-inquisitor",
+      "https://starwars.fandom.com/wiki/The_Grand_Inquisitor"
+    ],
+    "appearances": ["rebels-1"],
+    "affiliations": ["inquisitorius", "empire"],
+    "firstAppearance": "rebels-1"
+  },
+  {
+    "id": "hunter",
+    "name": "Hunter",
+    "role": "Sergeant of Clone Force 99",
+    "eras": ["fall", "empire"],
+    "description": "Hunter relied on heightened senses to lead Clone Force 99. The Empire's rise made him responsible for taking the squad and Omega out of Imperial service.",
+    "links": [
+      ["people", "omega", "Related person"],
+      ["people", "crosshair", "Related person"],
+      ["worlds", "kamino", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/hunter",
+      "https://starwars.fandom.com/wiki/Hunter"
+    ],
+    "appearances": ["clone-wars-7"],
+    "affiliations": ["clone-army", "bad-batch"],
+    "firstAppearance": "clone-wars-7"
+  },
+  {
+    "id": "wrecker",
+    "name": "Wrecker",
+    "role": "Clone Force 99 demolition specialist",
+    "eras": ["fall", "empire"],
+    "description": "Wrecker supplied strength and explosives when Clone Force 99 needed either. His bond with Omega made him especially protective of her after the squad left Kamino.",
+    "links": [
+      ["people", "hunter", "Related person"],
+      ["people", "omega", "Related person"],
+      ["factions", "bad-batch", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/wrecker",
+      "https://starwars.fandom.com/wiki/Wrecker"
+    ],
+    "appearances": ["clone-wars-7"],
+    "affiliations": ["clone-army", "bad-batch"],
+    "firstAppearance": "clone-wars-7"
+  },
+  {
+    "id": "tech",
+    "name": "Tech",
+    "role": "Clone Force 99 pilot and technician",
+    "eras": ["fall", "empire"],
+    "description": "Tech decoded signals and flew the squad's ship on jobs after the war. On Eriadu he cut himself loose so the others could escape a damaged rail car.",
+    "links": [
+      ["people", "hunter", "Related person"],
+      ["people", "echo", "Related person"],
+      ["fleet", "marauder", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tech",
+      "https://starwars.fandom.com/wiki/Tech"
+    ],
+    "appearances": ["clone-wars-7"],
+    "affiliations": ["clone-army", "bad-batch"],
+    "firstAppearance": "clone-wars-7"
+  },
+  {
+    "id": "crosshair",
+    "name": "Crosshair",
+    "role": "Clone sharpshooter",
+    "eras": ["fall", "empire"],
+    "description": "Crosshair stayed with the Empire when the rest of his squad fled. His own unit's treatment changed his loyalties and eventually reunited him with Omega.",
+    "links": [
+      ["people", "hunter", "Related person"],
+      ["people", "omega", "Related person"],
+      ["people", "cody", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/crosshair",
+      "https://starwars.fandom.com/wiki/Crosshair"
+    ],
+    "appearances": ["clone-wars-7"],
+    "affiliations": ["clone-army", "bad-batch", "empire"],
+    "firstAppearance": "clone-wars-7"
+  },
+  {
+    "id": "echo",
+    "name": "Echo",
+    "role": "ARC trooper and clone operative",
+    "eras": ["fall", "empire"],
+    "description": "Echo survived the Citadel mission and was exploited by the Separatists before Clone Force 99 freed him. He stayed with the squad for a time and then joined Rex's efforts to help other clones.",
+    "links": [
+      ["people", "rex", "Related person"],
+      ["people", "tech", "Related person"],
+      ["factions", "bad-batch", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/echo",
+      "https://starwars.fandom.com/wiki/Echo"
+    ],
+    "appearances": ["clone-wars-1"],
+    "affiliations": ["clone-army", "bad-batch"],
+    "firstAppearance": "clone-wars-1"
+  },
+  {
+    "id": "omega",
+    "name": "Omega",
+    "role": "Kaminoan clone and Clone Force 99 foundling",
+    "eras": ["empire"],
+    "description": "Omega left the cloning facilities on Kamino with Hunter's squad. The Empire later held her at Mount Tantiss while its scientists pursued their own cloning programme.",
+    "links": [
+      ["people", "hunter", "Related person"],
+      ["people", "crosshair", "Related person"],
+      ["worlds", "kamino", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/omega",
+      "https://starwars.fandom.com/wiki/Omega"
+    ],
+    "appearances": ["bad-batch-1"],
+    "affiliations": ["bad-batch"],
+    "firstAppearance": "bad-batch-1"
+  },
+  {
+    "id": "baylan",
+    "name": "Baylan Skoll",
+    "role": "Former Jedi and mercenary",
+    "eras": ["new"],
+    "description": "Baylan survived the fall of the Jedi and took an apprentice of his own. He helped Morgan reach Peridea, then set off in search of something on the planet.",
+    "links": [
+      ["people", "shin", "Related person"],
+      ["people", "morgan", "Related person"],
+      ["worlds", "peridea", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/baylan-skoll",
+      "https://starwars.fandom.com/wiki/Baylan_Skoll"
+    ],
+    "appearances": ["ahsoka-1"],
+    "affiliations": [],
+    "firstAppearance": "ahsoka-1"
+  },
+  {
+    "id": "morgan",
+    "name": "Morgan Elsbeth",
+    "role": "Nightsister and Imperial ally",
+    "eras": ["new"],
+    "description": "Morgan administered Calodan before Ahsoka came looking for Thrawn. She gathered the means to cross to Peridea and brought the admiral's exile to an end.",
+    "links": [
+      ["people", "thrawn", "Related person"],
+      ["people", "baylan", "Related person"],
+      ["worlds", "seatos", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/morgan-elsbeth",
+      "https://starwars.fandom.com/wiki/Morgan_Elsbeth"
+    ],
+    "appearances": ["mandalorian-2"],
+    "affiliations": ["nightsisters", "empire"],
+    "firstAppearance": "mandalorian-2"
+  },
+  {
+    "id": "shin",
+    "name": "Shin Hati",
+    "role": "Apprentice to Baylan Skoll",
+    "eras": ["new"],
+    "description": "Shin carried out missions with Baylan and faced Sabine Wren on Seatos. On Peridea, Baylan went his own way and left her to pursue their opponents.",
+    "links": [
+      ["people", "baylan", "Related person"],
+      ["people", "sabine", "Related person"],
+      ["worlds", "peridea", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/shin-hati",
+      "https://starwars.fandom.com/wiki/Shin_Hati"
+    ],
+    "appearances": ["ahsoka-1"],
+    "affiliations": [],
+    "firstAppearance": "ahsoka-1"
+  },
+  {
+    "id": "cham",
+    "name": "Cham Syndulla",
+    "role": "Twi’lek resistance leader",
+    "eras": ["fall", "empire"],
+    "description": "Cham fought the Separatist occupation of Ryloth with help from the Republic. After the war, he resisted Imperial intervention while his daughter Hera took that fight offworld.",
+    "links": [
+      ["people", "hera", "Related person"],
+      ["worlds", "ryloth", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/cham-syndulla",
+      "https://starwars.fandom.com/wiki/Cham_Syndulla"
+    ],
+    "appearances": ["clone-wars-1"],
+    "affiliations": ["republic", "rebel"],
+    "firstAppearance": "clone-wars-1"
+  },
+  {
+    "id": "poggle",
+    "name": "Poggle the Lesser",
+    "role": "Geonosian archduke",
+    "eras": ["fall", "empire"],
+    "description": "Poggle oversaw factories that supplied the Separatists with battle droids. His people also took part in the early construction of the Death Star.",
+    "links": [
+      ["worlds", "geonosis", "Related location"],
+      ["people", "dooku", "Related person"],
+      ["fleet", "death-star", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/poggle-the-lesser",
+      "https://starwars.fandom.com/wiki/Poggle_the_Lesser"
+    ],
+    "appearances": ["ep2"],
+    "affiliations": ["separatists"],
+    "firstAppearance": "ep2"
+  },
+  {
+    "id": "boss-nass",
+    "name": "Boss Nass",
+    "role": "Gungan leader",
+    "eras": ["fall"],
+    "description": "Nass received Qui-Gon and Obi-Wan in the Gungan city beneath Lake Paonga. Padmé later won his support for a joint action against the Trade Federation.",
+    "links": [
+      ["people", "padme", "Related person"],
+      ["people", "jar-jar", "Related person"],
+      ["worlds", "naboo", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/boss-nass",
+      "https://starwars.fandom.com/wiki/Boss_Nass"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["gungans"],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "nute",
+    "name": "Nute Gunray",
+    "role": "Trade Federation viceroy",
+    "eras": ["fall"],
+    "description": "Gunray blockaded and occupied Naboo under instructions from Darth Sidious. He later campaigned for Padmé's death and joined the Separatist leadership.",
+    "links": [
+      ["people", "padme", "Related person"],
+      ["people", "dooku", "Related person"],
+      ["worlds", "naboo", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/nute-gunray",
+      "https://starwars.fandom.com/wiki/Nute_Gunray"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["trade-federation", "separatists"],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "savage",
+    "name": "Savage Opress",
+    "role": "Nightbrother and Maul’s apprentice",
+    "eras": ["fall"],
+    "description": "The Nightsisters used Savage in their campaign against Dooku. He found Maul and fought beside him until Sidious confronted both brothers on Mandalore.",
+    "links": [
+      ["people", "maul", "Related person"],
+      ["people", "ventress", "Related person"],
+      ["worlds", "dathomir", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/savage-opress",
+      "https://starwars.fandom.com/wiki/Savage_Opress"
+    ],
+    "appearances": ["clone-wars-3"],
+    "affiliations": ["nightsisters"],
+    "firstAppearance": "clone-wars-3"
+  },
+  {
+    "id": "kallus",
+    "name": "Alexsandr Kallus",
+    "role": "Imperial officer turned Rebel informant",
+    "eras": ["empire"],
+    "description": "Kallus hunted Hera's cell for the Empire and fought Zeb more than once. After a shared ordeal with Zeb, he secretly began passing information to the Rebellion.",
+    "links": [
+      ["people", "zeb", "Related person"],
+      ["people", "hera", "Related person"],
+      ["factions", "isb", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/alexsandr-kallus",
+      "https://starwars.fandom.com/wiki/Alexsandr_Kallus"
+    ],
+    "appearances": ["rebels-1"],
+    "affiliations": ["isb", "empire", "rebel"],
+    "firstAppearance": "rebels-1"
+  },
+  {
+    "id": "bix",
+    "name": "Bix Caleen",
+    "role": "Ferrix mechanic and Rebel operative",
+    "eras": ["empire"],
+    "description": "Bix repaired machinery on Ferrix and linked Cassian to Luthen. Imperial interrogation left lasting injuries, but she stayed in the fight and later joined Cassian away from the town.",
+    "links": [
+      ["people", "cassian", "Related person"],
+      ["people", "luthen", "Related person"],
+      ["worlds", "ferrix", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/bix-caleen",
+      "https://starwars.fandom.com/wiki/Bix_Caleen"
+    ],
+    "appearances": ["andor-1"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "andor-1"
+  },
+  {
+    "id": "vel",
+    "name": "Vel Sartha",
+    "role": "Rebel cell leader",
+    "eras": ["empire"],
+    "description": "Vel commanded the team that stole Imperial payroll from Aldhani. Her work brought her into conflict with the family expectations familiar to her cousin Mon Mothma.",
+    "links": [
+      ["people", "mon", "Related person"],
+      ["people", "cassian", "Related person"],
+      ["worlds", "aldhani", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/vel-sartha",
+      "https://starwars.fandom.com/wiki/Vel_Sartha"
+    ],
+    "appearances": ["andor-1"],
+    "affiliations": ["rebel"],
+    "firstAppearance": "andor-1"
+  },
+  {
+    "id": "kino",
+    "name": "Kino Loy",
+    "role": "Prison floor supervisor",
+    "eras": ["empire"],
+    "description": "Kino managed prisoner production on Narkina 5 while believing he might earn release. When that prospect collapsed, he delivered the call to escape over the prison's public address system.",
+    "links": [
+      ["people", "cassian", "Related person"],
+      ["worlds", "narkina", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kino-loy",
+      "https://starwars.fandom.com/wiki/Kino_Loy"
+    ],
+    "appearances": ["andor-1"],
+    "affiliations": [],
+    "firstAppearance": "andor-1"
+  },
+  {
+    "id": "l3",
+    "name": "L3-37",
+    "role": "Droid pilot and advocate",
+    "eras": ["empire"],
+    "description": "L3 co-piloted the Falcon with Lando and encouraged droids on Kessel to seize control of their own work. After she was damaged, her navigational knowledge helped the ship escape.",
+    "links": [
+      ["people", "lando", "Related person"],
+      ["worlds", "kessel", "Related location"],
+      ["fleet", "falcon", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/l3-37",
+      "https://starwars.fandom.com/wiki/L3-37"
+    ],
+    "appearances": ["solo"],
+    "affiliations": [],
+    "firstAppearance": "solo"
+  },
+  {
+    "id": "val",
+    "name": "Val",
+    "role": "Smuggler and demolition specialist",
+    "eras": ["empire"],
+    "description": "Val worked with Beckett on jobs that took them between Imperial supply lines. She died destroying a bridge during their attempt to steal coaxium on Vandor.",
+    "links": [
+      ["people", "beckett", "Related person"],
+      ["worlds", "vandor", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/val",
+      "https://starwars.fandom.com/wiki/Val"
+    ],
+    "appearances": ["solo"],
+    "affiliations": [],
+    "firstAppearance": "solo"
+  },
+  {
+    "id": "enfys",
+    "name": "Enfys Nest",
+    "role": "Cloud-Rider leader",
+    "eras": ["empire"],
+    "description": "Enfys led raids against syndicate shipments and caught up with Han's crew on Savareen. Her account of Crimson Dawn convinced Han to turn over the coaxium.",
+    "links": [
+      ["people", "han", "Related person"],
+      ["factions", "crimson-dawn", "Related faction"],
+      ["worlds", "savareen", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/enfys-nest",
+      "https://starwars.fandom.com/wiki/Enfys_Nest"
+    ],
+    "appearances": ["solo"],
+    "affiliations": ["cloud-riders"],
+    "firstAppearance": "solo"
+  },
+  {
+    "id": "jannah",
+    "name": "Jannah",
+    "role": "Former First Order trooper",
+    "eras": ["first"],
+    "description": "Jannah led soldiers who had defected before the battle at Exegol. She met Finn on Kef Bir and joined the assault on Palpatine's fleet.",
+    "links": [
+      ["people", "finn", "Related person"],
+      ["worlds", "kef-bir", "Related location"],
+      ["chronicle", "battle-exegol", "Related event"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jannah",
+      "https://starwars.fandom.com/wiki/Jannah"
+    ],
+    "appearances": ["ep9"],
+    "affiliations": ["resistance"],
+    "firstAppearance": "ep9"
+  },
+  {
+    "id": "osha",
+    "name": "Osha Aniseya",
+    "role": "Former Jedi Padawan and mechanic",
+    "eras": ["high"],
+    "description": "Osha trained with Sol after the fire on Brendok and later left the Order. A series of attacks forced her to confront her twin and the Jedi who had told her what happened at home.",
+    "links": [
+      ["people", "mae", "Related person"],
+      ["people", "sol", "Related person"],
+      ["worlds", "brendok", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/osha-aniseya",
+      "https://starwars.fandom.com/wiki/Osha_Aniseya"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "mae",
+    "name": "Mae Aniseya",
+    "role": "Acolyte trained outside the Jedi",
+    "eras": ["high"],
+    "description": "Mae survived the fire on Brendok and took revenge against Jedi connected to it. She eventually reunited with Osha and learned what her sister had been told.",
+    "links": [
+      ["people", "osha", "Related person"],
+      ["people", "sol", "Related person"],
+      ["worlds", "brendok", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mae-aniseya",
+      "https://starwars.fandom.com/wiki/Mae_Aniseya"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": [],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "sol",
+    "name": "Sol",
+    "role": "Jedi Master",
+    "eras": ["high"],
+    "description": "Sol brought Osha to the Order after his mission to Brendok. The deaths of Jedi from that mission forced him to revisit the choices he had kept from her.",
+    "links": [
+      ["people", "osha", "Related person"],
+      ["people", "torbin", "Related person"],
+      ["worlds", "brendok", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/master-sol",
+      "https://starwars.fandom.com/wiki/Sol"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "torbin",
+    "name": "Torbin",
+    "role": "Jedi Master of Olega",
+    "eras": ["high"],
+    "description": "Torbin went to Brendok as a young Padawan and later withdrew into a long meditation. Mae reached him in Olega and offered poison in exchange for silence.",
+    "links": [
+      ["people", "mae", "Related person"],
+      ["people", "sol", "Related person"],
+      ["worlds", "olega", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/torbin",
+      "https://starwars.fandom.com/wiki/Torbin"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "qimir",
+    "name": "Qimir",
+    "role": "The Stranger",
+    "eras": ["high"],
+    "description": "Qimir appeared to help Mae as a supplier before revealing himself as the Stranger. He challenged the Jedi's claim to decide who could study the Force.",
+    "links": [
+      ["people", "mae", "Related person"],
+      ["people", "osha", "Related person"],
+      ["people", "sol", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/qimir",
+      "https://starwars.fandom.com/wiki/Qimir"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": [],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "vernestra",
+    "name": "Vernestra Rwoh",
+    "role": "Jedi Master and investigator",
+    "eras": ["high"],
+    "description": "Vernestra took charge of the Jedi response to a string of murders. A scar and a familiar presence connected the investigation to a part of her own past.",
+    "links": [
+      ["people", "sol", "Related person"],
+      ["people", "qimir", "Related person"],
+      ["factions", "jedi", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/vernestra-rwoh",
+      "https://starwars.fandom.com/wiki/Vernestra_Rwoh"
+    ],
+    "appearances": ["acolyte"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "acolyte"
+  },
+  {
+    "id": "kai",
+    "name": "Kai Brightstar",
+    "role": "Jedi youngling",
+    "eras": ["high"],
+    "description": "Kai studied at the temple on Tenoo with Lys and Nubs. Missions outside the temple taught him what helping people required beyond passing a lesson.",
+    "links": [
+      ["people", "lys", "Related person"],
+      ["people", "nubs", "Related person"],
+      ["worlds", "tenoo", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kai-brightstar",
+      "https://starwars.fandom.com/wiki/Kai_Brightstar"
+    ],
+    "appearances": ["young-jedi-1"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "young-jedi-1"
+  },
+  {
+    "id": "lys",
+    "name": "Lys Solay",
+    "role": "Jedi youngling and animal enthusiast",
+    "eras": ["high"],
+    "description": "Lys learned the Force alongside Kai and Nubs on Tenoo. Her familiarity with creatures often helped the younglings see what was causing trouble.",
+    "links": [
+      ["people", "kai", "Related person"],
+      ["people", "nubs", "Related person"],
+      ["worlds", "tenoo", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/lys-solay",
+      "https://starwars.fandom.com/wiki/Lys_Solay"
+    ],
+    "appearances": ["young-jedi-1"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "young-jedi-1"
+  },
+  {
+    "id": "nubs",
+    "name": "Nubs",
+    "role": "Pooba Jedi youngling",
+    "eras": ["high"],
+    "description": "Nubs trained with Kai and Lys at the Tenoo temple. He joined flights with Nash Durango when the young Jedi were called away from home.",
+    "links": [
+      ["people", "kai", "Related person"],
+      ["people", "lys", "Related person"],
+      ["people", "nash", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/nubs",
+      "https://starwars.fandom.com/wiki/Nubs"
+    ],
+    "appearances": ["young-jedi-1"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "young-jedi-1"
+  },
+  {
+    "id": "nash",
+    "name": "Nash Durango",
+    "role": "Young pilot",
+    "eras": ["high"],
+    "description": "Nash flew the Crimson Firehawk and took young Jedi on missions away from Tenoo. Her droid RJ-83 helped keep the ship and its travels in working order.",
+    "links": [
+      ["people", "kai", "Related person"],
+      ["people", "nubs", "Related person"],
+      ["worlds", "tenoo", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/nash-durango",
+      "https://starwars.fandom.com/wiki/Nash_Durango"
+    ],
+    "appearances": ["young-jedi-1"],
+    "affiliations": [],
+    "firstAppearance": "young-jedi-1"
+  },
+  {
+    "id": "wim",
+    "name": "Wim",
+    "role": "At Attin student and explorer",
+    "eras": ["new"],
+    "description": "Wim imagined a life beyond his town before finding a buried starship. Leaving At Attin taught him that the stories he admired offered an incomplete guide to the people he would meet.",
+    "links": [
+      ["people", "fern", "Related person"],
+      ["people", "neel", "Related person"],
+      ["worlds", "at-attin", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/wim",
+      "https://starwars.fandom.com/wiki/Wim"
+    ],
+    "appearances": ["skeleton-crew"],
+    "affiliations": [],
+    "firstAppearance": "skeleton-crew"
+  },
+  {
+    "id": "fern",
+    "name": "Fern",
+    "role": "Young captain of the Onyx Cinder",
+    "eras": ["new"],
+    "description": "Fern claimed command of the Onyx Cinder after she and the other children found themselves in space. She learned to use the ship's rules against pirates who wanted its route home.",
+    "links": [
+      ["people", "wim", "Related person"],
+      ["people", "kb", "Related person"],
+      ["fleet", "onyx-cinder", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/fern",
+      "https://starwars.fandom.com/wiki/Fern"
+    ],
+    "appearances": ["skeleton-crew"],
+    "affiliations": [],
+    "firstAppearance": "skeleton-crew"
+  },
+  {
+    "id": "neel",
+    "name": "Neel",
+    "role": "At Attin student and Wim’s friend",
+    "eras": ["new"],
+    "description": "Neel left home aboard the Onyx Cinder with three other children. On a world divided into hostile groups, he listened while others expected a fight.",
+    "links": [
+      ["people", "wim", "Related person"],
+      ["people", "fern", "Related person"],
+      ["worlds", "at-attin", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/neel",
+      "https://starwars.fandom.com/wiki/Neel"
+    ],
+    "appearances": ["skeleton-crew"],
+    "affiliations": [],
+    "firstAppearance": "skeleton-crew"
+  },
+  {
+    "id": "kb",
+    "name": "KB",
+    "role": "At Attin student and technical specialist",
+    "eras": ["new"],
+    "description": "KB helped Fern navigate the Onyx Cinder and understand its machinery. A breakdown away from home forced her to trust Wim with repairs she depended on.",
+    "links": [
+      ["people", "fern", "Related person"],
+      ["people", "wim", "Related person"],
+      ["fleet", "onyx-cinder", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kb",
+      "https://starwars.fandom.com/wiki/KB"
+    ],
+    "appearances": ["skeleton-crew"],
+    "affiliations": [],
+    "firstAppearance": "skeleton-crew"
+  },
+  {
+    "id": "jod",
+    "name": "Jod Na Nawood",
+    "role": "Pirate using the Force",
+    "eras": ["new"],
+    "description": "Jod offered to help four lost children after meeting them away from At Attin. Once he understood what their world contained, he tried to take the ship and the route for himself.",
+    "links": [
+      ["people", "fern", "Related person"],
+      ["people", "wim", "Related person"],
+      ["worlds", "at-attin", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jod-na-nawood",
+      "https://starwars.fandom.com/wiki/Jod_Na_Nawood"
+    ],
+    "appearances": ["skeleton-crew"],
+    "affiliations": [],
+    "firstAppearance": "skeleton-crew"
+  },
+  {
+    "id": "sm33",
+    "name": "SM-33",
+    "role": "Onyx Cinder first mate",
+    "eras": ["new"],
+    "description": "SM-33 woke to find a new captain aboard a ship he had known under a pirate. His memory held information about At Attin that an earlier order had made him suppress.",
+    "links": [
+      ["people", "fern", "Related person"],
+      ["people", "jod", "Related person"],
+      ["fleet", "onyx-cinder", "Related craft"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/sm-33",
+      "https://starwars.fandom.com/wiki/SM-33"
+    ],
+    "appearances": ["skeleton-crew"],
+    "affiliations": [],
+    "firstAppearance": "skeleton-crew"
+  },
+  {
+    "id": "devon",
+    "name": "Devon Izara",
+    "role": "Fugitive Jedi Padawan",
+    "eras": ["empire"],
+    "description": "Devon fled the Imperial purge and reached Janix with her master. Maul saw in her disappointment with the Jedi a chance to recruit an apprentice.",
+    "links": [
+      ["people", "maul", "Related person"],
+      ["people", "lawson", "Related person"],
+      ["worlds", "janix", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/devon-izara",
+      "https://starwars.fandom.com/wiki/Devon_Izara"
+    ],
+    "appearances": ["maul-shadow-lord-1"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "maul-shadow-lord-1"
+  },
+  {
+    "id": "lawson",
+    "name": "Brander Lawson",
+    "role": "Janix police captain",
+    "eras": ["empire"],
+    "description": "Lawson investigated the violence around Maul's efforts to rebuild his syndicate. The arrival of Imperial interest left the captain and his family caught between competing authorities.",
+    "links": [
+      ["people", "devon", "Related person"],
+      ["people", "maul", "Related person"],
+      ["worlds", "janix", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/brander-lawson",
+      "https://starwars.fandom.com/wiki/Brander_Lawson"
+    ],
+    "appearances": ["maul-shadow-lord-1"],
+    "affiliations": [],
+    "firstAppearance": "maul-shadow-lord-1"
+  },
+  {
+    "id": "rotta",
+    "name": "Rotta the Hutt",
+    "role": "Jabba’s son",
+    "eras": ["fall", "new"],
+    "description": "Rotta was taken from Jabba as a child during the Clone Wars. Years later Din Djarin and Grogu encountered him while working for the New Republic.",
+    "links": [
+      ["people", "jabba", "Related person"],
+      ["people", "din", "Related person"],
+      ["chronicle", "mandalorian-grogu", "Related event"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/rotta-the-hutt",
+      "https://starwars.fandom.com/wiki/Rotta_the_Hutt"
+    ],
+    "appearances": ["clone-wars-film"],
+    "affiliations": ["hutt-cartel"],
+    "firstAppearance": "clone-wars-film"
+  },
+  {
+    "id": "ward",
+    "name": "Colonel Ward",
+    "role": "New Republic officer",
+    "eras": ["new"],
+    "description": "Ward worked with Din Djarin and Grogu in the campaigns against Imperial holdouts. Their assignment brought them into Hutt affairs after the war with the Empire.",
+    "links": [
+      ["people", "din", "Related person"],
+      ["people", "grogu", "Related person"],
+      ["people", "rotta", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/colonel-ward",
+      "https://starwars.fandom.com/wiki/Colonel_Ward"
+    ],
+    "appearances": ["mandalorian-grogu"],
+    "affiliations": ["new-republic"],
+    "firstAppearance": "mandalorian-grogu"
+  },
+  {
+    "id": "kaz",
+    "name": "Kazuda Xiono",
+    "role": "Resistance pilot and spy",
+    "eras": ["first"],
+    "description": "Poe recruited Kaz to report on First Order activity aboard the Colossus. Kaz worked under the cover of a mechanic and found the assignment entangled with his friends.",
+    "links": [
+      ["people", "poe", "Related person"],
+      ["people", "yeager", "Related person"],
+      ["factions", "resistance", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kazuda-xiono",
+      "https://starwars.fandom.com/wiki/Kazuda_Xiono"
+    ],
+    "appearances": ["resistance-1"],
+    "affiliations": ["resistance"],
+    "firstAppearance": "resistance-1"
+  },
+  {
+    "id": "yeager",
+    "name": "Jarek Yeager",
+    "role": "Mechanic and veteran pilot",
+    "eras": ["first"],
+    "description": "Yeager maintained racers on the Colossus after flying with the Rebellion. He agreed to give Kaz cover despite his reluctance to return to the war.",
+    "links": [
+      ["people", "kaz", "Related person"],
+      ["people", "poe", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/jarek-yeager",
+      "https://starwars.fandom.com/wiki/Jarek_Yeager"
+    ],
+    "appearances": ["resistance-1"],
+    "affiliations": ["rebel", "resistance"],
+    "firstAppearance": "resistance-1"
+  },
+  {
+    "id": "tam",
+    "name": "Tam Ryvora",
+    "role": "Colossus mechanic and pilot",
+    "eras": ["first"],
+    "description": "Tam repaired racers in Yeager's shop and wanted to fly them herself. Anger at the secrets kept by Kaz led her to enlist with the First Order before she reconsidered.",
+    "links": [
+      ["people", "kaz", "Related person"],
+      ["people", "yeager", "Related person"],
+      ["factions", "first-order", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tam-ryvora",
+      "https://starwars.fandom.com/wiki/Tam_Ryvora"
+    ],
+    "appearances": ["resistance-1"],
+    "affiliations": ["first-order", "resistance"],
+    "firstAppearance": "resistance-1"
+  },
+  {
+    "id": "neeku",
+    "name": "Neeku Vozo",
+    "role": "Colossus mechanic",
+    "eras": ["first"],
+    "description": "Neeku worked beside Kaz in Yeager's maintenance team. As the Colossus fled the First Order, his mechanical work helped meet emergencies aboard the station.",
+    "links": [
+      ["people", "kaz", "Related person"],
+      ["people", "tam", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/neeku-vozo",
+      "https://starwars.fandom.com/wiki/Neeku_Vozo"
+    ],
+    "appearances": ["resistance-1"],
+    "affiliations": ["resistance"],
+    "firstAppearance": "resistance-1"
+  },
+  {
+    "id": "kelleran",
+    "name": "Kelleran Beq",
+    "role": "Jedi Master and youngling instructor",
+    "eras": ["fall"],
+    "description": "Kelleran taught young Jedi before Order 66. When clones entered the Temple, he got Grogu out and reached a waiting Naboo ship.",
+    "links": [
+      ["people", "grogu", "Related person"],
+      ["factions", "jedi", "Related faction"],
+      ["worlds", "coruscant", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kelleran-beq",
+      "https://starwars.fandom.com/wiki/Kelleran_Beq"
+    ],
+    "appearances": ["mandalorian-3"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "mandalorian-3"
+  },
+  {
+    "id": "armorer",
+    "name": "The Armorer",
+    "role": "Mandalorian armour smith",
+    "eras": ["new"],
+    "description": "The Armorer forged beskar for Din's covert and assigned him responsibility for Grogu. She later helped bring the covert to Mandalore.",
+    "links": [
+      ["people", "din", "Related person"],
+      ["people", "grogu", "Related person"],
+      ["worlds", "mandalore", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/the-armorer",
+      "https://starwars.fandom.com/wiki/The_Armorer"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": ["clans"],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "carson",
+    "name": "Carson Teva",
+    "role": "New Republic patrol pilot",
+    "eras": ["new"],
+    "description": "Teva patrolled worlds far from the New Republic's capital. He passed on signs of organized Imperial activity even when the reports drew little help from command.",
+    "links": [
+      ["people", "din", "Related person"],
+      ["people", "hera", "Related person"],
+      ["worlds", "nevarro", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/carson-teva",
+      "https://starwars.fandom.com/wiki/Carson_Teva"
+    ],
+    "appearances": ["mandalorian-2"],
+    "affiliations": ["new-republic"],
+    "firstAppearance": "mandalorian-2"
+  },
+  {
+    "id": "ig11",
+    "name": "IG-11",
+    "role": "Assassin droid turned protector",
+    "eras": ["new"],
+    "description": "IG-11 initially had a commission to kill the child Din was seeking. Kuiil rebuilt and reprogrammed the droid, which later protected Grogu on Nevarro.",
+    "links": [
+      ["people", "din", "Related person"],
+      ["people", "kuiil", "Related person"],
+      ["people", "grogu", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/ig-11",
+      "https://starwars.fandom.com/wiki/IG-11"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": ["guild"],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "kuiil",
+    "name": "Kuiil",
+    "role": "Ugnaught rancher and technician",
+    "eras": ["new"],
+    "description": "Kuiil helped Din cross the ground near the compound where Grogu was held. He repaired IG-11 and tried to carry the child to safety during the siege on Nevarro.",
+    "links": [
+      ["people", "ig11", "Related person"],
+      ["people", "din", "Related person"],
+      ["people", "grogu", "Related person"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/kuiil",
+      "https://starwars.fandom.com/wiki/Kuiil"
+    ],
+    "appearances": ["mandalorian-1"],
+    "affiliations": [],
+    "firstAppearance": "mandalorian-1"
+  },
+  {
+    "id": "talzin",
+    "name": "Mother Talzin",
+    "role": "Nightsister leader",
+    "eras": ["fall"],
+    "description": "Talzin welcomed Ventress back to Dathomir and helped turn Savage against Dooku. Her plans put her in direct conflict with Sidious and the Separatist army.",
+    "links": [
+      ["people", "ventress", "Related person"],
+      ["people", "savage", "Related person"],
+      ["worlds", "dathomir", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/mother-talzin",
+      "https://starwars.fandom.com/wiki/Mother_Talzin"
+    ],
+    "appearances": ["clone-wars-3"],
+    "affiliations": ["nightsisters"],
+    "firstAppearance": "clone-wars-3"
+  },
+  {
+    "id": "barriss",
+    "name": "Barriss Offee",
+    "role": "Former Jedi Padawan and Inquisitor recruit",
+    "eras": ["fall", "empire"],
+    "description": "Barriss framed Ahsoka for an attack on the Jedi Temple, then denounced the Order's role in the war. The Empire recruited her into the Inquisitorius after the purge.",
+    "links": [
+      ["people", "ahsoka", "Related person"],
+      ["people", "morgan", "Related person"],
+      ["factions", "inquisitorius", "Related faction"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/barriss-offee",
+      "https://starwars.fandom.com/wiki/Barriss_Offee"
+    ],
+    "appearances": ["ep2"],
+    "affiliations": ["jedi", "inquisitorius"],
+    "firstAppearance": "ep2"
+  },
+  {
+    "id": "quinlan",
+    "name": "Quinlan Vos",
+    "role": "Jedi tracker",
+    "eras": ["fall", "empire"],
+    "description": "Vos used the Force to read traces left on objects and served as a Jedi before Order 66. A message on the Path indicated he had survived and helped others escape.",
+    "links": [
+      ["people", "obi-wan", "Related person"],
+      ["people", "ventress", "Related person"],
+      ["chronicle", "kenobi", "Related event"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/quinlan-vos",
+      "https://starwars.fandom.com/wiki/Quinlan_Vos"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["jedi"],
+    "firstAppearance": "ep1",
+    "note": "His background appearance on Tatooine was identified later. The Clone Wars first gave him a speaking role."
+  },
+  {
+    "id": "owen",
+    "name": "Owen Lars",
+    "role": "Moisture farmer and Luke’s guardian",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Owen and Beru took in Luke after the fall of the Republic. He tried to keep the boy clear of Obi-Wan and the conflict that had taken Anakin from Tatooine.",
+    "links": [
+      ["people", "luke", "Related person"],
+      ["people", "beru", "Related person"],
+      ["worlds", "tatooine", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/owen-lars",
+      "https://starwars.fandom.com/wiki/Owen_Lars"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": [],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "beru",
+    "name": "Beru Lars",
+    "role": "Moisture farmer and Luke’s guardian",
+    "eras": ["fall", "empire", "rebellion"],
+    "description": "Beru raised Luke with Owen on their moisture farm. She helped defend the homestead when Reva came looking for the boy.",
+    "links": [
+      ["people", "luke", "Related person"],
+      ["people", "reva", "Related person"],
+      ["worlds", "tatooine", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/beru-lars",
+      "https://starwars.fandom.com/wiki/Beru_Lars"
+    ],
+    "appearances": ["ep4"],
+    "affiliations": [],
+    "firstAppearance": "ep4"
+  },
+  {
+    "id": "valorum",
+    "name": "Chancellor Valorum",
+    "role": "Supreme Chancellor before Palpatine",
+    "eras": ["fall"],
+    "description": "Valorum sent two Jedi to see whether diplomacy could resolve the Naboo blockade. Padmé lost patience with the Senate's procedures and called for a vote that removed him.",
+    "links": [
+      ["people", "padme", "Related person"],
+      ["people", "palpatine", "Related person"],
+      ["worlds", "coruscant", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/chancellor-valorum",
+      "https://starwars.fandom.com/wiki/Chancellor_Valorum"
+    ],
+    "appearances": ["ep1"],
+    "affiliations": ["republic"],
+    "firstAppearance": "ep1"
+  },
+  {
+    "id": "tarfful",
+    "name": "Tarfful",
+    "role": "Wookiee chieftain",
+    "eras": ["fall"],
+    "description": "Tarfful commanded Wookiee defenders on Kashyyyk during the Clone Wars. He helped Yoda leave after the clone army turned against the Jedi.",
+    "links": [
+      ["people", "chewbacca", "Related person"],
+      ["people", "yoda", "Related person"],
+      ["worlds", "kashyyyk", "Related location"]
+    ],
+    "sources": [
+      "https://www.starwars.com/databank/tarfful",
+      "https://starwars.fandom.com/wiki/Tarfful"
+    ],
+    "appearances": ["ep3"],
+    "affiliations": ["wookiees"],
+    "firstAppearance": "ep3"
+  }
+]

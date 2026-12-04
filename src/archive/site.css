@@ -835,3 +835,6 @@ h2 {
     font-size: 19px;
   }
 }
+.scene-title h1 {
+  letter-spacing: 0.018em;
+}
