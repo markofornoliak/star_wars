@@ -1,31 +1,28 @@
 import { address, element, parseRoute, sections } from "./catalog";
 import type { Route, Section } from "./catalog";
 import { eras } from "./eras";
+import type { EraId } from "./eras";
 import { headerVisibility, sectionAtOffset } from "./page-state";
 import type { HeaderState } from "./page-state";
 import type { Selection } from "./selection";
-import "./single-page.css";
 
-const labels = {
-  galaxy: "Galaxy",
-  people: "People",
-  factions: "Factions",
-  worlds: "Worlds",
-  fleet: "Fleet",
-  chronicle: "Chronicle",
-};
+interface Projection {
+  body: HTMLDivElement;
+  select?: (id?: string, reveal?: boolean) => void;
+  dispose?: () => void;
+  clean: boolean;
+}
 
 interface Region {
   root: HTMLElement;
   title: HTMLElement;
   heading: HTMLHeadingElement;
   eyebrow: HTMLElement;
-  body: HTMLDivElement;
+  view: Projection;
+  era?: EraId;
   id?: string;
   generation: number;
   pending?: Promise<void>;
-  select?: (id?: string, reveal?: boolean) => void;
-  dispose?: () => void;
 }
 
 export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
@@ -41,6 +38,8 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   let headerHeight = 0;
   let spyFrame = 0;
   let restoring = false;
+  let eraAnchor: { root: HTMLElement; offset: number } | undefined;
+  let anchorTimer = 0;
   let destination: HTMLElement | undefined;
   let smoothArrival = false;
   let version = 0;
@@ -51,24 +50,20 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     direction: 0,
   };
 
+  const prepared = new Map<string, Projection>();
+  const preparations = new Set<string>();
+
   for (const section of sections) {
-    const root = element("section", "era-section");
-    root.id = section;
-    const title = element("header", "scene-title scene-title-" + section);
-    const heading = element("h2", "", labels[section]);
-    heading.id = section + "-heading";
-    heading.tabIndex = -1;
-    root.setAttribute("aria-labelledby", heading.id);
-    const eyebrow = element("p", "eyebrow", eras[selection.era].name);
-    const body = element("div", "scene-body");
-    title.append(eyebrow, heading);
-    root.append(title, body);
-    docket.append(root);
+    const root = document.getElementById(section)!;
+    const title = root.querySelector<HTMLElement>(".scene-title")!;
+    const heading = title.querySelector("h2")!;
+    const eyebrow = title.querySelector<HTMLElement>(".eyebrow")!;
+    const body = root.querySelector<HTMLDivElement>(".scene-body")!;
     regions.set(section, {
       root,
       title,
       heading,
-      body,
+      view: { body, clean: false },
       eyebrow,
       generation: 0,
     });
@@ -83,7 +78,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       else anchor.removeAttribute("aria-current");
     }
     document.title = section
-      ? labels[section] + " / The Saga in Order"
+      ? regions.get(section)!.heading.textContent + " / The Saga in Order"
       : "Star Wars / The Saga in Order";
   }
 
@@ -171,6 +166,30 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     unlockTimer = window.setTimeout(unlock, 220);
   }
 
+  function stopRestoring() {
+    eraAnchor = undefined;
+    restoring = false;
+    clearTimeout(anchorTimer);
+    headerState = {
+      ...headerState,
+      position: scrollY,
+      pivot: scrollY,
+      direction: 0,
+    };
+    queueSpy();
+  }
+
+  function correctAnchor() {
+    if (!eraAnchor) return;
+    const bounds = eraAnchor.root.getBoundingClientRect();
+    const furthest = headerHeight - Math.max(0, bounds.height - 110);
+    const shift = bounds.top - Math.max(eraAnchor.offset, furthest);
+    if (Math.abs(shift) > 2)
+      window.scrollBy({ top: shift, behavior: "instant" });
+    clearTimeout(anchorTimer);
+    anchorTimer = window.setTimeout(stopRestoring, 200);
+  }
+
   function unlock() {
     if (routeLock)
       headerState = {
@@ -187,64 +206,55 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   }
 
   new ResizeObserver(() => {
-    if (destination && !smoothArrival) settle();
+    if (eraAnchor) correctAnchor();
+    else if (destination && !smoothArrival) settle();
   }).observe(docket);
   window.addEventListener("scroll", queueSpy, { passive: true });
   document.addEventListener("scrollend", () => {
     if (destination) settle();
   });
-  window.addEventListener("wheel", unlock, { passive: true });
-  window.addEventListener("touchmove", unlock, { passive: true });
+  const userScroll = () => {
+    if (restoring) stopRestoring();
+    if (routeLock) unlock();
+  };
+  window.addEventListener("wheel", userScroll, { passive: true });
+  window.addEventListener("touchmove", userScroll, { passive: true });
   mast.addEventListener("focusin", refreshHeader);
   mast.addEventListener("focusout", queueSpy);
   mobile.addEventListener("change", queueSpy);
 
-  async function render(section: Section, region: Region, generation: number) {
-    const era = eras[selection.era].id;
-    const id = region.id;
-    let projectedId = id;
-    let note = "";
-    const date = selection.date;
-    if (!id && date && section !== "chronicle") {
-      const { resolveDate } = await import("./date-record");
-      ({ id: projectedId, note } = await resolveDate(section, era, date));
-    }
-    if (region.generation !== generation) return;
+  const cacheKey = (section: Section, era: EraId) => section + "/" + era;
 
+  async function prepareView(
+    section: Section,
+    era: EraId,
+    id?: string,
+  ): Promise<Projection> {
     const body = element("div", "scene-body");
-    const attach = () => {
-      if (generation !== region.generation) return false;
-      region.dispose?.();
-      region.dispose = undefined;
-      region.select = undefined;
-      region.body.replaceWith(body);
-      region.body = body;
-      region.title.querySelector(".date-fallback")?.remove();
-      if (note) region.title.append(element("p", "date-fallback", note));
-      return true;
+    const view: Projection = { body, clean: !id };
+    const dirty = () => {
+      view.clean = false;
+      if (section === "chronicle") {
+        for (const key of prepared.keys())
+          if (key.startsWith("chronicle/")) prepared.delete(key);
+      }
     };
+    for (const type of ["click", "input", "change"])
+      body.addEventListener(type, dirty, { once: true });
     if (section === "galaxy") {
       const { mountMap } = await import("./map");
-      if (attach()) mountMap(body, era, projectedId);
+      mountMap(body, era, id);
     } else if (section === "worlds") {
       const { makeOrbit } = await import("./orbit");
-      if (!attach()) return;
-      const orbit = await makeOrbit(body, era, projectedId, motion);
-      if (generation !== region.generation) orbit?.dispose();
-      else if (orbit) {
-        region.select = orbit.select;
-        region.dispose = orbit.dispose;
-      }
+      const orbit = await makeOrbit(body, era, id, motion);
+      view.select = orbit?.select;
+      view.dispose = orbit?.dispose;
     } else if (section === "fleet") {
       const { makeFleet } = await import("./fleet");
-      if (!attach()) return;
-      const select = await makeFleet(body, era, projectedId);
-      if (generation === region.generation) region.select = select;
+      view.select = await makeFleet(body, era, id);
     } else if (section === "chronicle") {
       const { makeChronicle } = await import("./chronicle");
-      if (!attach()) return;
-      const select = await makeChronicle(body, era, id, selection);
-      if (generation === region.generation) region.select = select;
+      view.select = await makeChronicle(body, era, id, selection);
     } else {
       const { getCollection, getNames, mountRecords } = await import(
         "./records"
@@ -253,20 +263,84 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
         getCollection(section),
         getNames(),
       ]);
-      if (attach())
-        region.select = mountRecords(
-          body,
-          section,
-          entries,
-          era,
-          names,
-          projectedId,
-        );
+      view.select = mountRecords(body, section, entries, era, names, id);
     }
-    if (generation === region.generation) {
-      region.root.dataset.era = era;
-      region.root.dataset.mounted = "true";
+    return view;
+  }
+
+  function cache(section: Section, era: EraId, view: Projection) {
+    const key = cacheKey(section, era);
+    prepared.get(key)?.dispose?.();
+    prepared.set(key, view);
+    if (prepared.size > 18) {
+      const oldest = prepared.keys().next().value!;
+      prepared.get(oldest)?.dispose?.();
+      prepared.delete(oldest);
     }
+  }
+
+  function warm(section: Section) {
+    const base = selection.era;
+    for (const index of [base + 1, base - 1]) {
+      const era = eras[index]?.id;
+      if (!era) continue;
+      const key = cacheKey(section, era);
+      if (prepared.has(key) || preparations.has(key)) continue;
+      preparations.add(key);
+      const load = () => {
+        if (selection.era === base && !selection.date && !prepared.has(key))
+          void prepareView(section, era)
+            .then((view) => {
+              if (selection.era === base && !selection.date)
+                cache(section, era, view);
+              else view.dispose?.();
+            })
+            .finally(() => preparations.delete(key));
+        else preparations.delete(key);
+      };
+      if (typeof window.requestIdleCallback === "function")
+        requestIdleCallback(load, { timeout: 300 });
+      else window.setTimeout(load, 40);
+    }
+  }
+
+  async function render(section: Section, region: Region, generation: number) {
+    const era = eras[selection.era].id;
+    const id = region.id;
+    const date = selection.date;
+    const key = cacheKey(section, era);
+    let note = "";
+    let projectedId = id;
+    if (!id && date && section !== "chronicle") {
+      const { resolveDate } = await import("./date-record");
+      ({ id: projectedId, note } = await resolveDate(section, era, date));
+    }
+    if (region.generation !== generation) return;
+    let view = !id && !date ? prepared.get(key) : undefined;
+    if (view) prepared.delete(key);
+    else view = await prepareView(section, era, projectedId);
+    if (region.generation !== generation) {
+      view.dispose?.();
+      return;
+    }
+    const previous = region.view;
+    if (
+      previous.clean &&
+      region.era &&
+      region.era !== era &&
+      section !== "worlds"
+    )
+      cache(section, region.era, previous);
+    else previous.dispose?.();
+    view.clean &&= !date;
+    previous.body.replaceWith(view.body);
+    region.view = view;
+    region.era = era;
+    region.title.querySelector(".date-fallback")?.remove();
+    if (note) region.title.append(element("p", "date-fallback", note));
+    region.root.dataset.era = era;
+    region.root.dataset.mounted = "true";
+    warm(section);
   }
 
   function mount(section: Section, replace = false) {
@@ -301,7 +375,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
 
   async function navigate(next: Route, intent: "initial" | "link" | "record") {
     const id = ++version;
-    restoring = false;
+    if (restoring) stopRestoring();
     const wasCurrent = current;
     const oldDate = selection.date?.id;
     lock(id);
@@ -319,11 +393,12 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     const previous = region.id;
     region.id = next.id ?? region.id;
     showCurrent(section);
-    if (section === "chronicle" && next.id && !region.select) {
+    if (section === "chronicle" && next.id && !region.view.select) {
       await mount(section, Boolean(region.pending));
-    } else if (next.id && previous !== next.id && region.select) {
+    } else if (next.id && previous !== next.id && region.view.select) {
       region.title.querySelector(".date-fallback")?.remove();
-      region.select(next.id, false);
+      region.view.clean = false;
+      region.view.select(next.id, false);
     } else {
       await mount(
         section,
@@ -350,7 +425,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
 
     const record =
       next.id && mobile.matches
-        ? region.body.querySelector<HTMLElement>(
+        ? region.view.body.querySelector<HTMLElement>(
             ".dossier-view, .chronicle-dossier",
           )
         : undefined;
@@ -410,8 +485,13 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
 
   return (direction: number) => {
     const id = ++version;
+    destination = undefined;
+    smoothArrival = false;
     const anchor = current ? regions.get(current) : undefined;
-    const offset = anchor?.root.getBoundingClientRect().top ?? 0;
+    const offset =
+      eraAnchor?.offset ?? anchor?.root.getBoundingClientRect().top ?? 0;
+    clearTimeout(anchorTimer);
+    eraAnchor = undefined;
     restoring = Boolean(anchor);
     if (current && route.id) replaceHash(address(current));
     const visible = sections.filter((key) => regions.get(key)!.generation);
@@ -432,19 +512,9 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     void Promise.all(visible.map((key) => mount(key, true))).then(() => {
       if (id !== version) return;
       if (anchor) {
-        const bounds = anchor.root.getBoundingClientRect();
-        const furthest = headerHeight - Math.max(0, bounds.height - 110);
-        const shift = bounds.top - Math.max(offset, furthest);
-        if (shift) window.scrollBy({ top: shift, behavior: "instant" });
-        headerState = {
-          ...headerState,
-          position: scrollY,
-          pivot: scrollY,
-          direction: 0,
-        };
-      }
-      restoring = false;
-      queueSpy();
+        eraAnchor = { root: anchor.root, offset };
+        correctAnchor();
+      } else queueSpy();
     });
   };
 }

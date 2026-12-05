@@ -15,7 +15,6 @@ export async function makeOrbit(
   motion: MediaQueryList,
 ) {
   const index = await getNames();
-  if (!body.isConnected) return;
   body.classList.add("orbit-deck");
   const collection = records.filter((record) => record.eras.includes(era));
   const controls = element("div", "orbit-controls");

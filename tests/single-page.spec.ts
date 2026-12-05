@@ -31,11 +31,15 @@ async function go(page: Page, id: string) {
 }
 
 async function at(page: Page, id: string, offset = 0) {
-  await page.locator("#" + id).evaluate((node, plus) => {
-    const top = node.getBoundingClientRect().top + scrollY + plus;
+  const delta = await page.locator("#" + id).evaluate((node, plus) => {
     (document.activeElement as HTMLElement)?.blur();
-    window.scrollTo({ top, behavior: "instant" });
+    return node.getBoundingClientRect().top + plus;
   }, offset);
+  await page.mouse.move(
+    page.viewportSize()!.width - 5,
+    page.viewportSize()!.height / 2,
+  );
+  await page.mouse.wheel(0, delta);
 }
 
 test("six ordered landmarks, anchored navigation, scrollspy and mobile mast", async ({
@@ -105,8 +109,8 @@ test("mobile-era swipe keeps the mast hidden and changing era keeps Fleet anchor
   await expect(page.locator(".era-touch-track")).toHaveCount(2);
   if (viewport!.width <= 768) {
     await at(page, "fleet", -28);
-    await page.evaluate(() => window.scrollBy(0, 25));
     await expect(page.locator(mast)).toHaveAttribute("data-hidden", "");
+    await expect(page.locator(mast)).not.toBeInViewport();
   }
   const header = page.locator("#fleet .scene-title");
   const box = (await header.boundingBox())!;

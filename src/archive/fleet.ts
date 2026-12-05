@@ -21,7 +21,6 @@ export async function makeFleet(
   initial: string | undefined,
 ) {
   const names = await getNames();
-  if (!body.isConnected) return;
   body.classList.add("fleet-deck");
   const inEra = entries.filter((item) => item.eras.includes(era));
   const controls = element("div", "fleet-controls");

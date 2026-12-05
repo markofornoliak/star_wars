@@ -2,6 +2,7 @@ import "@fontsource/libre-franklin/latin-900.css";
 import "@fontsource/source-sans-3/latin-400.css";
 import "@fontsource/source-sans-3/latin-600.css";
 import "./archive/site.css";
+import "./archive/single-page.css";
 import { defaultEra, eras } from "./archive/eras";
 import { mountIntro } from "./archive/intros";
 import { element } from "./archive/catalog";
@@ -22,6 +23,7 @@ const locations = [
 const shot = document.querySelector<HTMLElement>("#shot")!;
 const matte = shot.querySelector<HTMLElement>(".matte")!;
 let frame: HTMLElement | undefined;
+let heroVisible = true;
 let grade: Animation | undefined;
 function lightScene(id: string) {
   if (frame?.dataset.era === id) return;
@@ -84,7 +86,7 @@ function applyEra() {
   const era = eras[selection.era];
   const root = document.documentElement;
   root.dataset.era = era.id;
-  if (!shot.hidden) lightScene(era.id);
+  if (heroVisible) lightScene(era.id);
   root.style.setProperty("--accent", era.accent);
   root.style.setProperty("--shade", era.shade);
   root.style.setProperty(
@@ -119,6 +121,10 @@ void import("./archive/era-gesture").then(({ bindEraGestures }) =>
   bindEraGestures(slider, () => selection.era, selectEra),
 );
 applyEra();
+new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  if (heroVisible) lightScene(eras[selection.era].id);
+}).observe(shot);
 mountIntro();
 void singlePage.then(({ mountSinglePage }) => {
   changePageEra = mountSinglePage(selection, reduced);

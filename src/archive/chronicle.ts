@@ -25,8 +25,6 @@ const printRelease = (date: string) =>
   longDate.format(new Date(date + "T00:00:00Z"));
 type Axis = "galactic" | "release";
 let previousAxis: Axis = "galactic";
-let showAll = false;
-let previousEra: EraId | undefined;
 
 export async function makeChronicle(
   body: HTMLElement,
@@ -35,9 +33,7 @@ export async function makeChronicle(
   selection: Selection,
 ) {
   const names = await getNames();
-  if (!body.isConnected) return;
-  if (previousEra !== era) showAll = false;
-  previousEra = era;
+  let showAll = false;
   body.classList.add("chronicle-deck");
   const controls = element("section", "chronicle-controls");
   const axes = element("div", "chronicle-modes");
