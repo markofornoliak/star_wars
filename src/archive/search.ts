@@ -10,6 +10,7 @@ const labels: Record<Collection, string> = {
   chronicle: "Chronicle",
 };
 type SearchRow = readonly [Collection, string, string];
+const searchData = import("./data/index.json");
 
 export function mountSearch() {
   if (mounted) return;
@@ -89,7 +90,7 @@ export function mountSearch() {
     modal.showModal();
     input.focus();
     if (!entries.length)
-      void import("./data/index.json").then((data) => {
+      void searchData.then((data) => {
         entries = data.default as unknown as readonly SearchRow[];
         search();
       });

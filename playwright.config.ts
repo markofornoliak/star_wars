@@ -16,32 +16,44 @@ export default defineConfig({
       args: ["--disable-webgl", "--disable-webgl2", "--disable-dev-shm-usage"],
     },
   },
-  projects: [
-    {
-      name: "desktop",
-      use: {
-        ...devices["Desktop Chrome"],
-        viewport: { width: 1440, height: 900 },
-      },
-    },
-    {
-      name: "tablet",
-      use: {
-        ...devices["Desktop Chrome"],
-        viewport: { width: 768, height: 1024 },
-        hasTouch: true,
-      },
-    },
-    {
-      name: "mobile",
-      use: {
-        ...devices["Desktop Chrome"],
-        viewport: { width: 390, height: 844 },
-        isMobile: true,
-        hasTouch: true,
-      },
-    },
-  ],
+  projects: process.env.ERA_WEBKIT
+    ? [
+        {
+          name: "webkit-mobile",
+          testMatch: "era-edge.spec.ts",
+          use: {
+            ...devices["iPhone 13"],
+            viewport: { width: 390, height: 844 },
+            launchOptions: { args: [] },
+          },
+        },
+      ]
+    : [
+        {
+          name: "desktop",
+          use: {
+            ...devices["Desktop Chrome"],
+            viewport: { width: 1440, height: 900 },
+          },
+        },
+        {
+          name: "tablet",
+          use: {
+            ...devices["Desktop Chrome"],
+            viewport: { width: 768, height: 1024 },
+            hasTouch: true,
+          },
+        },
+        {
+          name: "mobile",
+          use: {
+            ...devices["Desktop Chrome"],
+            viewport: { width: 390, height: 844 },
+            isMobile: true,
+            hasTouch: true,
+          },
+        },
+      ],
   webServer: live
     ? undefined
     : {

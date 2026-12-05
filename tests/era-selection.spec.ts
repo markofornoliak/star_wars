@@ -6,8 +6,12 @@ import {
   rememberDate,
 } from "../src/archive/selection";
 import type { Selection } from "../src/archive/selection";
-import { classifySwipe, lockAxis } from "../src/archive/swipe";
-import { nearestRecord } from "../src/archive/nearest";
+import {
+  classifySwipe,
+  lockAxis,
+  startsInSwipeArea,
+} from "../src/archive/swipe";
+import { nearestRecord, projectDate } from "../src/archive/nearest";
 
 test("swipe classifier locks vertical or horizontal axis and requires 40px", () => {
   expect(lockAxis(5, 3, undefined)).toBeUndefined();
@@ -21,6 +25,12 @@ test("swipe classifier locks vertical or horizontal axis and requires 40px", () 
   expect(classifySwipe(40, 10, 100)).toBe("prev");
   expect(classifySwipe(40, 35, 100)).toBe("none");
   expect(classifySwipe(40, 0, -1)).toBe("none");
+});
+
+test("touch swipe guard reserves the first and last 20 pixels", () => {
+  for (const x of [0, 19, 20, 370, 371, 390])
+    expect(startsInSwipeArea(x, 390)).toBe(false);
+  for (const x of [21, 195, 369]) expect(startsInSwipeArea(x, 390)).toBe(true);
 });
 
 test("nearest record uses only same-era dates, exact events and stable ties", () => {
@@ -48,6 +58,21 @@ test("nearest record uses only same-era dates, exact events and stable ties", ()
   ] as const;
   const inRebellion = { ...date, era: "rebellion" } as const;
   expect(nearestRecord(inRebellion, records)).toEqual(records[1]);
+  expect(nearestRecord(inRebellion, [records[2], records[1]])).toEqual(
+    records[2],
+  );
+  expect(projectDate({ ...inRebellion, year: -1 }, records)).toEqual({
+    id: "earlier",
+    note: "Closest record: Earlier",
+  });
+  expect(projectDate({ ...inRebellion, year: 12 }, records)).toEqual({
+    id: "later",
+    note: "Closest record: Later",
+  });
+  expect(projectDate({ ...date, era: "dawn" }, records)).toEqual({
+    id: undefined,
+    note: "",
+  });
   const exact = {
     id: "exact",
     name: "Exact",
@@ -55,6 +80,10 @@ test("nearest record uses only same-era dates, exact events and stable ties", ()
     dates: [date],
   } as const;
   expect(nearestRecord(inRebellion, [...records, exact])).toEqual(exact);
+  expect(projectDate(inRebellion, [...records, exact])).toEqual({
+    id: "exact",
+    note: "",
+  });
   expect(
     nearestRecord({ ...inRebellion, id: "same-year", year: 4 }, records),
   ).toEqual(records[1]);

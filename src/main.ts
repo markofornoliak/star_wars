@@ -337,12 +337,14 @@ applyEra();
 render();
 mountIntro();
 
-// Load the global search dialog on first intent, not on initial page load.
 const searchButton = document.querySelector<HTMLButtonElement>("#search-open")!;
+const loadSearch = () => import("./archive/search");
+searchButton.addEventListener("pointerover", loadSearch, { once: true });
+searchButton.addEventListener("focus", loadSearch, { once: true });
 const openSearch = () => {
   searchButton.removeEventListener("click", openSearch);
   document.removeEventListener("keydown", searchShortcut);
-  void import("./archive/search").then(({ mountSearch }) => {
+  void loadSearch().then(({ mountSearch }) => {
     mountSearch();
     searchButton.click();
   });

@@ -1,5 +1,9 @@
 export type Axis = "x" | "y" | undefined;
 
+export function startsInSwipeArea(x: number, width: number) {
+  return x > 20 && x < width - 20;
+}
+
 export function lockAxis(dx: number, dy: number, axis: Axis): Axis {
   if (axis) return axis;
   const x = Math.abs(dx);
