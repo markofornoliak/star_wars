@@ -8,6 +8,11 @@ interface DatedRecord {
   dates: readonly SelectedDate[];
 }
 
+// Chronicle dates are its own galactic years. People, Factions, Worlds and
+// Fleet use in-era Chronicle appearances, first appearances and links in
+// either direction. Galaxy projects the same dates as Worlds. Release dates
+// are display-only. Exact event IDs take priority, then absolute year distance.
+// Equal distances keep the earlier record in catalog order.
 export function nearestRecord<T extends DatedRecord>(
   date: SelectedDate & { era: EraId },
   records: readonly T[],
@@ -27,4 +32,24 @@ export function nearestRecord<T extends DatedRecord>(
     }
   }
   return best;
+}
+
+export function projectDate(
+  date: SelectedDate & { era: EraId },
+  records: readonly DatedRecord[],
+) {
+  const match = nearestRecord(date, records);
+  if (!match) {
+    const first = records.find((record) => record.eras.includes(date.era));
+    return {
+      id: first?.id,
+      note: first ? "No dated records in this era." : "",
+    };
+  }
+  const exact = match.dates.some(
+    (moment) =>
+      moment.id === date.id ||
+      (date.year !== null && moment.year === date.year),
+  );
+  return { id: match.id, note: exact ? "" : "Closest record: " + match.name };
 }

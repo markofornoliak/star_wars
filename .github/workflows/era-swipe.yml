@@ -19,6 +19,10 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
+      - name: Install WebKit
+        id: webkit
+        continue-on-error: true
+        run: npx playwright install --with-deps webkit
       - name: Unit checks
         run: SITE_URL=http://127.0.0.1:4173/ npx playwright test tests/era-selection.spec.ts --project=desktop
       - name: Build baseline and capture before evidence
@@ -29,7 +33,7 @@ jobs:
           (cd /tmp/era-baseline && GITHUB_SHA=f6d76e9735659f5c5e2a5cab2cf40886c34e36a1 npm run build)
           (cd /tmp/era-baseline && npm run preview -- --host 127.0.0.1 --port 4174) > /tmp/era-baseline.log 2>&1 &
           for attempt in {1..30}; do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
-          ERA_BASELINE=1 SITE_URL=http://127.0.0.1:4174/ npx playwright test tests/era-swipe.spec.ts --project=desktop --project=mobile --workers=1
+          ERA_BASELINE=1 SITE_URL=http://127.0.0.1:4174/ npx playwright test tests/era-swipe.spec.ts --workers=1
       - name: Typecheck
         if: always()
         run: npm run typecheck
@@ -46,7 +50,10 @@ jobs:
           mkdir -p evidence
           npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/era-feature.log 2>&1 &
           for attempt in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
-          SITE_URL=http://127.0.0.1:4173/ npx playwright test tests/era-swipe.spec.ts --project=desktop --project=mobile --workers=1 --trace=on
+          SEARCH_BASELINE_URL=http://127.0.0.1:4174/ SITE_URL=http://127.0.0.1:4173/ npx playwright test tests/era-swipe.spec.ts tests/era-edge.spec.ts tests/search-latency.spec.ts --workers=1 --trace=on
+      - name: WebKit swipe checks
+        if: always() && steps.candidate.outcome == 'success' && steps.webkit.outcome == 'success'
+        run: ERA_WEBKIT=1 SITE_URL=http://127.0.0.1:4173/ npx playwright test --workers=1 --trace=on
       - name: Preserve feature interaction traces
         if: always()
         run: |

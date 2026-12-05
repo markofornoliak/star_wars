@@ -54,7 +54,6 @@ async function go(page: Page, section: string) {
 
 // prettier-ignore
 test("mobile rail swipe changes era; desktop header swipe and native range work", async ({ page }, info) => {
-  test.skip(info.project.name === "tablet");
   await mkdir(output, { recursive: true });
   if (!baseline) await page.addInitScript(() => {
     const w = window as unknown as Window & { eraDurations: number[] };
@@ -71,7 +70,7 @@ test("mobile rail swipe changes era; desktop header swipe and native range work"
   const era = page.locator("html");
   const rail = page.locator(".transport-rail");
   if (!baseline) await expect(page.locator(".era-touch-track")).toHaveCount(2);
-  if (info.project.name === "mobile") {
+  if (info.project.name !== "desktop") {
     const box = (await rail.boundingBox())!;
     await touchSwipe(page, box.x + box.width * .42, box.y + 12, -55);
   } else {
@@ -124,7 +123,6 @@ test("mobile rail swipe changes era; desktop header swipe and native range work"
 
 // prettier-ignore
 test("era and date persist across sections; missing date shows closest in-era record", async ({ page }, info) => {
-  test.skip(info.project.name === "tablet");
   await mkdir(output, { recursive: true });
   await start(page, "chronicle");
   await page.locator('.chronicle-record[href="#/chronicle/battle-jakku"]').click();
@@ -166,8 +164,8 @@ test("era and date persist across sections; missing date shows closest in-era re
 });
 
 // prettier-ignore
-test("header axis lock, reduced motion and empty era selection", async ({ page }, info) => {
-  test.skip(baseline || info.project.name === "tablet");
+test("header axis lock, reduced motion and empty era selection", async ({ page }) => {
+  test.skip(baseline);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await start(page, "chronicle");
   await expect(page.locator(".chronicle-list")).toBeVisible();

@@ -1,4 +1,4 @@
-import { classifySwipe, lockAxis } from "./swipe";
+import { classifySwipe, lockAxis, startsInSwipeArea } from "./swipe";
 import type { Axis } from "./swipe";
 
 export function bindEraGestures(
@@ -37,6 +37,11 @@ export function bindEraGestures(
         !event.isPrimary ||
         event.button !== 0 ||
         target === slider ||
+        (event.pointerType === "touch" &&
+          !startsInSwipeArea(
+            event.clientX,
+            document.documentElement.clientWidth,
+          )) ||
         !target.closest(".transport-rail, .clock, .scene-title, .shot-copy")
       )
         return;
