@@ -266,6 +266,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   const revisions = new ResizeObserver(() => {
     if (eraAnchor) queueAnchor();
     else if (destination && !smoothArrival) settle();
+    else queueSpy();
   });
   for (const { root } of regions.values()) revisions.observe(root);
   window.addEventListener("scroll", queueSpy, { passive: true });

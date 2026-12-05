@@ -56,7 +56,7 @@ async function at(page: Page, id: string, offset = 0) {
         if (Math.abs(shift) > 2)
           window.scrollBy({ top: shift, behavior: "instant" });
         await new Promise<void>((done) =>
-          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+          setTimeout(() => requestAnimationFrame(() => done()), 120),
         );
         return Math.abs(node.getBoundingClientRect().top + plus);
       }, offset),
