@@ -211,8 +211,25 @@ function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
   return chart;
 }
 
+// Retain the two most recent era/record projections. Reattaching the chart
+// avoids reconstructing the SVG on ordinary cross-section navigation.
+const chartViews = new Map<
+  string,
+  { chart: HTMLElement; sidebar: HTMLElement; selectedId: string }
+>();
+
 export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   body.classList.add("map-body");
+  const cacheKey = era + "/" + (id ?? "");
+  const cached = chartViews.get(cacheKey);
+  if (cached) {
+    chartViews.delete(cacheKey);
+    chartViews.set(cacheKey, cached);
+    cached.sidebar.querySelector<HTMLSelectElement>("#map-system")!.value =
+      cached.selectedId;
+    body.append(cached.chart, cached.sidebar);
+    return;
+  }
   const active = worlds.filter((world) => world.eras.includes(era));
   const selected =
     worlds.find((world) => world.id === id) ??
@@ -264,4 +281,9 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   });
   sidebar.append(panel, label, select, key);
   body.append(chart, sidebar);
+  chartViews.set(cacheKey, { chart, sidebar, selectedId: selected?.id ?? "" });
+  if (chartViews.size > 2) {
+    const oldest = chartViews.keys().next().value;
+    if (oldest !== undefined) chartViews.delete(oldest);
+  }
 }

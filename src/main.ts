@@ -350,7 +350,9 @@ const openSearch = () => {
 const searchShortcut = (event: KeyboardEvent) => {
   if (
     event.key === "/" &&
-    !(event.target as Element).closest("input,textarea,select,[contenteditable]")
+    !(event.target as Element).closest(
+      "input,textarea,select,[contenteditable]",
+    )
   ) {
     event.preventDefault();
     openSearch();
