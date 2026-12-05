@@ -27,7 +27,6 @@ interface Region {
 }
 
 export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
-  const docket = document.querySelector<HTMLElement>("#docket")!;
   const mast = document.querySelector<HTMLElement>(".mast")!;
   const mobile = matchMedia("(max-width: 768px)");
   const links = [...mast.querySelectorAll<HTMLAnchorElement>(".sections a")];
@@ -44,6 +43,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   let anchorFrame = 0;
   let destination: HTMLElement | undefined;
   let smoothArrival = false;
+  let arrivalDelay = 450;
   let version = 0;
   let headerState: HeaderState = {
     hidden: false,
@@ -138,10 +138,18 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     },
     { rootMargin: "560px 0px" },
   );
+  const lastHeight = new WeakMap<HTMLElement, number>();
   const screen = new IntersectionObserver(
     (entries) => {
-      for (const { target, isIntersecting } of entries)
-        target.toggleAttribute("data-far", !isIntersecting);
+      for (const { target, isIntersecting } of entries) {
+        const root = target as HTMLElement;
+        const far = !isIntersecting && !(routeLock && root.id === current);
+        if (far === root.hasAttribute("data-far")) continue;
+        const height = lastHeight.get(root);
+        if (far && height)
+          root.style.setProperty("--scene-height", height + "px");
+        root.toggleAttribute("data-far", far);
+      }
     },
     { rootMargin: "200px 0px" },
   );
@@ -151,10 +159,8 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       borderBoxSize: [size],
     } of entries) {
       const root = target.parentElement;
-      if (root && !root.hasAttribute("data-far")) {
-        const height = Math.round(size.blockSize);
-        root.style.setProperty("--scene-height", height + "px");
-      }
+      if (root && !root.hasAttribute("data-far"))
+        lastHeight.set(root, Math.round(size.blockSize));
     }
   });
   for (const { root } of regions.values()) {
@@ -188,7 +194,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     if (Math.abs(target - scrollY) > 2)
       window.scrollTo({ top: target, behavior: "instant" });
     clearTimeout(unlockTimer);
-    unlockTimer = window.setTimeout(unlock, 450);
+    unlockTimer = window.setTimeout(unlock, arrivalDelay);
   }
 
   function stopRestoring() {
@@ -237,10 +243,11 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     queueSpy();
   }
 
-  new ResizeObserver(() => {
+  const revisions = new ResizeObserver(() => {
     if (eraAnchor) queueAnchor();
     else if (destination && !smoothArrival) settle();
-  }).observe(docket);
+  });
+  for (const { root } of regions.values()) revisions.observe(root);
   window.addEventListener("scroll", queueSpy, { passive: true });
   document.addEventListener("scrollend", () => {
     if (destination) settle();
@@ -254,6 +261,9 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   };
   window.addEventListener("wheel", userScroll, { passive: true });
   window.addEventListener("touchmove", userScroll, { passive: true });
+  window.addEventListener("load", () => {
+    if (destination && !smoothArrival) settle();
+  });
   mast.addEventListener("focusin", refreshHeader);
   mast.addEventListener("focusout", queueSpy);
   mobile.addEventListener("change", queueSpy);
@@ -410,8 +420,9 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     return region.pending;
   }
 
-  function lock(token: number) {
+  function lock(token: number, initial: boolean) {
     routeLock = token;
+    arrivalDelay = initial ? 1250 : 450;
     destination = undefined;
     smoothArrival = false;
     clearTimeout(unlockTimer);
@@ -434,7 +445,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     if (restoring) stopRestoring();
     const wasCurrent = current;
     const oldDate = selection.date?.id;
-    lock(id);
+    lock(id, intent === "initial");
     if (next.section === "home") {
       showCurrent(undefined);
       window.scrollTo({
@@ -446,6 +457,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
 
     const section = next.section;
     const region = regions.get(section)!;
+    region.root.removeAttribute("data-far");
     const previous = region.id;
     region.id = next.id ?? region.id;
     showCurrent(section);

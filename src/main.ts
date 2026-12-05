@@ -132,6 +132,12 @@ void singlePage.then(({ mountSinglePage }) => {
 
 const searchButton = document.querySelector<HTMLButtonElement>("#search-open")!;
 const loadSearch = () => import("./archive/search");
+const preloadSearch = () => {
+  void loadSearch();
+};
+if (typeof window.requestIdleCallback === "function")
+  requestIdleCallback(preloadSearch, { timeout: 160 });
+else window.setTimeout(preloadSearch, 70);
 searchButton.addEventListener("pointerover", loadSearch, { once: true });
 searchButton.addEventListener("focus", loadSearch, { once: true });
 const openSearch = () => {
