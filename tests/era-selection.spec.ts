@@ -1,0 +1,86 @@
+import { expect, test } from "@playwright/test";
+import { parseRoute } from "../src/archive/catalog";
+import {
+  changeEra,
+  dateForRoute,
+  lockAxis,
+  nearestRecord,
+  rememberDate,
+  swipeStep,
+} from "../src/archive/selection";
+import type { Selection } from "../src/archive/selection";
+
+test("swipe classifier locks vertical or horizontal axis and requires 40px", () => {
+  expect(lockAxis(5, 3, undefined)).toBeUndefined();
+  expect(lockAxis(9, 12, undefined)).toBe("y");
+  expect(lockAxis(65, 12, "y")).toBe("y");
+  expect(swipeStep(65, "y")).toBe(0);
+  expect(lockAxis(12, 4, undefined)).toBe("x");
+  expect(lockAxis(20, 50, "x")).toBe("x");
+  expect(swipeStep(-39, "x")).toBe(0);
+  expect(swipeStep(-40, "x")).toBe(1);
+  expect(swipeStep(40, "x")).toBe(-1);
+});
+
+test("nearest record uses only same-era dates, exact events and stable ties", () => {
+  const date = { id: "target", year: 5 };
+  const records = [
+    { id: "outside", name: "Outside", eras: ["new"], dates: [date] },
+    {
+      id: "earlier",
+      name: "Earlier",
+      eras: ["rebellion"],
+      dates: [{ id: "previous", year: 4 }],
+    },
+    {
+      id: "later",
+      name: "Later",
+      eras: ["rebellion"],
+      dates: [{ id: "later", year: 6 }],
+    },
+    {
+      id: "undated",
+      name: "Undated",
+      eras: ["rebellion"],
+      dates: [{ id: "unknown", year: null }],
+    },
+  ] as const;
+  expect(nearestRecord(records, "rebellion", date)).toEqual({
+    record: records[1],
+    exact: false,
+  });
+  const exact = {
+    id: "exact",
+    name: "Exact",
+    eras: ["rebellion"],
+    dates: [date],
+  } as const;
+  expect(nearestRecord([...records, exact], "rebellion", date)).toEqual({
+    record: exact,
+    exact: true,
+  });
+  expect(
+    nearestRecord(records, "rebellion", { id: "same-year", year: 4 }),
+  ).toEqual({ record: records[1], exact: true });
+  expect(nearestRecord(records, "dawn", date)).toBeUndefined();
+  expect(
+    nearestRecord(records, "rebellion", { id: "missing", year: null }),
+  ).toBeUndefined();
+});
+
+test("era and date persist across section changes and explicit links", () => {
+  const state: Selection = { era: 5 };
+  const date = { id: "battle-jakku", year: 5 };
+  rememberDate(state, date);
+  for (const section of ["galaxy", "people", "factions", "worlds", "fleet"]) {
+    expect(dateForRoute(state, parseRoute("#/" + section))).toEqual(date);
+    expect(state).toEqual({ era: 5, date });
+  }
+  expect(dateForRoute(state, parseRoute("#/people/luke"))).toBeUndefined();
+  expect(dateForRoute(state, parseRoute("#/chronicle"))).toBeUndefined();
+  expect(state.date).toEqual(date);
+  changeEra(state, 5);
+  expect(state.date).toEqual(date);
+  changeEra(state, 6);
+  expect(state).toEqual({ era: 6, date: undefined });
+});

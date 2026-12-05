@@ -1,4 +1,5 @@
 import type { EraId } from "./eras";
+import type { Route } from "./catalog";
 
 export interface SelectedDate {
   id: string;
@@ -19,6 +20,13 @@ export function changeEra(state: Selection, era: number) {
 
 export function rememberDate(state: Selection, date: SelectedDate) {
   state.date = { id: date.id, year: date.year };
+}
+
+// A section change projects the shared date; it never consumes or rewrites it.
+export function dateForRoute(state: Selection, route: Route) {
+  return route.id || route.section === "home" || route.section === "chronicle"
+    ? undefined
+    : state.date;
 }
 
 export type Axis = "x" | "y" | undefined;

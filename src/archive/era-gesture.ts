@@ -19,7 +19,9 @@ export function bindEraGestures(
     rail.append(track);
   }
   for (const surface of surfaces) {
-    let start: { id: number; x: number; y: number; axis: Axis; track: boolean } | undefined;
+    let start:
+      | { id: number; x: number; y: number; axis: Axis; track: boolean }
+      | undefined;
     let suppress = false;
     surface.addEventListener("pointerdown", (event) => {
       suppress = false;
@@ -42,7 +44,11 @@ export function bindEraGestures(
     });
     surface.addEventListener("pointermove", (event) => {
       if (start?.id !== event.pointerId) return;
-      start.axis = lockAxis(event.clientX - start.x, event.clientY - start.y, start.axis);
+      start.axis = lockAxis(
+        event.clientX - start.x,
+        event.clientY - start.y,
+        start.axis,
+      );
     });
     surface.addEventListener("pointercancel", () => {
       start = undefined;
@@ -58,19 +64,27 @@ export function bindEraGestures(
         select(current() + step);
       } else if (start.track && Math.abs(dx) < 8 && Math.abs(dy) < 8) {
         const { left, width } = slider.getBoundingClientRect();
-        select(Math.round(((event.clientX - left - 5.5) / (width - 11)) * Number(slider.max)));
+        select(
+          Math.round(
+            ((event.clientX - left - 5.5) / (width - 11)) * Number(slider.max),
+          ),
+        );
         slider.focus({ preventScroll: true });
       } else if (axis) {
         suppress = true;
       }
       start = undefined;
     });
-    surface.addEventListener("click", (event) => {
-      if (suppress && event.detail) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-      suppress = false;
-    }, true);
+    surface.addEventListener(
+      "click",
+      (event) => {
+        if (suppress && event.detail) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+        suppress = false;
+      },
+      true,
+    );
   }
 }

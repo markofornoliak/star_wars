@@ -26,8 +26,12 @@ export async function resolveDate(
         (moment) =>
           record.appearances?.includes(moment.id) ||
           record.firstAppearance === moment.id ||
-          record.links.some(([kind, id]) => kind === "chronicle" && id === moment.id) ||
-          moment.links.some(([kind, id]) => kind === collection && id === record.id),
+          record.links.some(
+            ([kind, id]) => kind === "chronicle" && id === moment.id,
+          ) ||
+          moment.links.some(
+            ([kind, id]) => kind === collection && id === record.id,
+          ),
       ),
     })),
     era,

@@ -8,7 +8,7 @@ import { mountSearch } from "./archive/search";
 import { address, element, link, parseRoute } from "./archive/catalog";
 import type { Route, Section } from "./archive/catalog";
 import type { Selection } from "./archive/selection";
-import { changeEra } from "./archive/selection";
+import { changeEra, dateForRoute } from "./archive/selection";
 
 const labels: Record<Section, string> = {
   galaxy: "Galaxy",
@@ -138,11 +138,18 @@ function selectEra(index: number) {
   }
   applyEra();
   render();
-  if (!reduced.matches)
-    (shot.hidden ? docket.firstElementChild : shot.querySelector(".shot-copy"))?.animate(
-      [{ transform: `translateX(${direction * 16}px)` }, { transform: "translateX(0)" }],
+  if (!reduced.matches) {
+    const title = shot.hidden
+      ? docket.firstElementChild
+      : shot.querySelector(".shot-copy");
+    title?.animate(
+      [
+        { transform: `translateX(${direction * 16}px)` },
+        { transform: "translateX(0)" },
+      ],
       { duration: 180, easing: "ease-out" },
     );
+  }
 }
 
 slider.addEventListener("input", () => selectEra(slider.valueAsNumber));
@@ -216,62 +223,62 @@ function render() {
   const body = directory?.body ?? element("div", "scene-body");
   docket.replaceChildren(header, body);
   function mount(id?: string) {
-  if (directory) {
-    selectRecord = directory.select;
-    directory.select(id, false);
-    return;
+    if (directory) {
+      selectRecord = directory.select;
+      directory.select(id, false);
+      return;
+    }
+    if (section === "galaxy") {
+      void import("./archive/map").then(({ mountMap }) => {
+        if (serial === request) mountMap(body, era, id);
+      });
+      return;
+    }
+    if (section === "worlds") {
+      void import("./archive/orbit").then(async ({ makeOrbit }) => {
+        if (serial !== request) return;
+        const orbit = await makeOrbit(body, era, id, reduced);
+        if (!orbit) return;
+        if (serial !== request) {
+          orbit.dispose();
+          return;
+        }
+        selectRecord = orbit.select;
+        cleanup = orbit.dispose;
+      });
+      return;
+    }
+    if (section === "fleet") {
+      void import("./archive/fleet").then(async ({ makeFleet }) => {
+        if (serial !== request) return;
+        const select = await makeFleet(body, era, id);
+        if (serial === request) selectRecord = select;
+      });
+      return;
+    }
+    if (section === "chronicle") {
+      void import("./archive/chronicle").then(async ({ makeChronicle }) => {
+        if (serial !== request) return;
+        const select = await makeChronicle(body, era, id, selection);
+        if (serial === request) selectRecord = select;
+      });
+      return;
+    }
+    void import("./archive/records").then(
+      async ({ getCollection, getNames, mountRecords }) => {
+        const [records, names] = await Promise.all([
+          getCollection(section),
+          getNames(),
+        ]);
+        if (serial !== request) return;
+        const select = mountRecords(body, section, records, era, names, id);
+        directoryViews.set(section, { era, body, select });
+        selectRecord = select;
+      },
+    );
   }
-  if (section === "galaxy") {
-    void import("./archive/map").then(({ mountMap }) => {
-      if (serial === request) mountMap(body, era, id);
-    });
-    return;
-  }
-  if (section === "worlds") {
-    void import("./archive/orbit").then(async ({ makeOrbit }) => {
-      if (serial !== request) return;
-      const orbit = await makeOrbit(body, era, id, reduced);
-      if (!orbit) return;
-      if (serial !== request) {
-        orbit.dispose();
-        return;
-      }
-      selectRecord = orbit.select;
-      cleanup = orbit.dispose;
-    });
-    return;
-  }
-  if (section === "fleet") {
-    void import("./archive/fleet").then(async ({ makeFleet }) => {
-      if (serial !== request) return;
-      const select = await makeFleet(body, era, id);
-      if (serial === request) selectRecord = select;
-    });
-    return;
-  }
-  if (section === "chronicle") {
-    void import("./archive/chronicle").then(async ({ makeChronicle }) => {
-      if (serial !== request) return;
-      const select = await makeChronicle(body, era, id, selection);
-      if (serial === request) selectRecord = select;
-    });
-    return;
-  }
-  void import("./archive/records").then(
-    async ({ getCollection, getNames, mountRecords }) => {
-      const [records, names] = await Promise.all([
-        getCollection(section),
-        getNames(),
-      ]);
-      if (serial !== request) return;
-      const select = mountRecords(body, section, records, era, names, id);
-      directoryViews.set(section, { era, body, select });
-      selectRecord = select;
-    },
-  );
-  }
-  if (!active.id && selection.date && section !== "chronicle") {
-    const date = selection.date;
+  const date = dateForRoute(selection, active);
+  if (date && section !== "chronicle") {
     void import("./archive/date-record")
       .then(({ resolveDate }) => resolveDate(section, era, date))
       .then(({ id, note }) => {
