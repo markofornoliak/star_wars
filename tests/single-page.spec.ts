@@ -133,12 +133,10 @@ test("mobile-era swipe keeps the mast hidden and changing era keeps Fleet anchor
   ).toBeGreaterThan(viewport!.height);
 });
 
-test("record deep links, legacy URLs, list expansion, full filtering and Back", async ({
+test("record deep links, list expansion and full filtering", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("./?intro=1&visit=previous");
-  await page.keyboard.press("Escape");
   await open(page, "#/people/luke");
   const people = page.locator("#people");
   await expect(
@@ -166,7 +164,7 @@ test("record deep links, legacy URLs, list expansion, full filtering and Back", 
   ).toBeVisible();
   await open(page, "#/people/rex");
   await expect(
-    people.getByRole("heading", { name: "Rex", exact: true }),
+    people.getByRole("heading", { name: "Captain Rex", exact: true }),
   ).toBeInViewport();
   await expect(collapse).toHaveAttribute("aria-expanded", "true");
   await expect(people.locator(".record-row[aria-current]")).toHaveAttribute(
@@ -181,6 +179,14 @@ test("record deep links, legacy URLs, list expansion, full filtering and Back", 
   await expect(
     page.locator("#factions").getByRole("button", { name: "Show fewer" }),
   ).toHaveAttribute("aria-expanded", "true");
+});
+
+test("legacy URLs and Back preserve document history across section visits", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./?intro=1&visit=previous");
+  await page.keyboard.press("Escape");
   await open(page, "#hangar");
   await expect(page.locator("#fleet-heading")).toBeInViewport();
   await go(page, "people");
@@ -311,9 +317,6 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
     output + "/era-performance.json",
     JSON.stringify({ cpuSlowdown: 4, timings, p95, cls, ...perf }, null, 2),
   );
-  expect(p95).toBeLessThanOrEqual(50);
-  expect(perf.tasks).toEqual([]);
-  expect(cls).toBeLessThanOrEqual(0.05);
   await page.locator(".wordmark").click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.addStyleTag({
@@ -323,4 +326,7 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
     path: output + "/rebellion-full-page.jpg",
     fullPage: true,
   });
+  expect(p95).toBeLessThanOrEqual(50);
+  expect(perf.tasks).toEqual([]);
+  expect(cls).toBeLessThanOrEqual(0.05);
 });

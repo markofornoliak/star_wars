@@ -314,6 +314,16 @@ export function mountRecords(
       view.replaceChildren(blank);
     }
     filter();
+    if (selected && ids.indexOf(selected.id) >= 10) {
+      const row = rows.get(selected.id)!.node;
+      requestAnimationFrame(() => {
+        if (shown !== selected || row.hidden || !row.isConnected) return;
+        const overflow =
+          row.getBoundingClientRect().bottom -
+          list.getBoundingClientRect().bottom;
+        if (overflow > 0) list.scrollTop += overflow;
+      });
+    }
   }
   select(id);
   return (next?: string, reveal = true) => {

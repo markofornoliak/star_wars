@@ -103,8 +103,9 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
 
   function checkSection() {
     spyFrame = 0;
+    if (restoring) return;
     refreshHeader();
-    if (routeLock || restoring) return;
+    if (routeLock) return;
     const anchor = (headerState.hidden ? 0 : headerHeight) + 32;
     const visible = sectionAtOffset(
       sections.map((section) => ({
@@ -387,7 +388,9 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     void Promise.all(visible.map((key) => mount(key, true))).then(() => {
       if (id !== version) return;
       if (anchor) {
-        const shift = anchor.root.getBoundingClientRect().top - offset;
+        const bounds = anchor.root.getBoundingClientRect();
+        const furthest = headerHeight - Math.max(0, bounds.height - 110);
+        const shift = bounds.top - Math.max(offset, furthest);
         if (shift) window.scrollBy({ top: shift, behavior: "instant" });
         headerState = {
           ...headerState,

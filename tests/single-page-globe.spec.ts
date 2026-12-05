@@ -48,6 +48,11 @@ test("in-view WebGL scales and pauses, releases resources away from Worlds and s
   await expect(stage).toHaveAttribute("data-renderer", "webgl", {
     timeout: 15000,
   });
+  const rasterWidth = () =>
+    stage
+      .locator("canvas")
+      .evaluate((canvas: HTMLCanvasElement) => canvas.width);
+  const initialWidth = await rasterWidth();
   await expect(stage).toHaveAttribute("data-fps", /\d+\.\d+/, {
     timeout: 20000,
   });
@@ -62,7 +67,7 @@ test("in-view WebGL scales and pauses, releases resources away from Worlds and s
     .evaluate((canvas: HTMLCanvasElement) => canvas.width / canvas.clientWidth);
   expect(widthRatio).toBeLessThanOrEqual(2);
   if (measuredFps < 50)
-    await expect(stage).toHaveAttribute("data-render-scale", /^(0\.|1\.0)/);
+    await expect.poll(rasterWidth).toBeLessThan(initialWidth);
 
   await stage.evaluate((node) => {
     window.scrollTo({
@@ -109,6 +114,7 @@ test("in-view WebGL scales and pauses, releases resources away from Worlds and s
         cpuSlowdown: 4,
         averageFrameTimeMs: 1000 / measuredFps,
         firstScale: initialScale,
+        initialWidth,
         widthRatio,
         paused,
         peakContexts: 1,
@@ -123,6 +129,14 @@ test("reduced motion presents a stable frame without smooth scrolling or mast an
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    const scroll = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (options) {
+      if (this.id === "galaxy" && typeof options === "object")
+        Reflect.set(window, "galaxyScrollBehavior", options.behavior);
+      return scroll.call(this, options);
+    };
+  });
   await page.goto("./?intro=1#/worlds/tatooine");
   await page.keyboard.press("Escape");
   const stage = page.locator(".planet-stage");
@@ -134,9 +148,12 @@ test("reduced motion presents a stable frame without smooth scrolling or mast an
   await page.waitForTimeout(180);
   await expect(stage).toHaveAttribute("data-frame-count", count!);
   await expect(page.locator(".mast")).toHaveCSS("transition-duration", "0s");
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Galaxy" })
+    .click();
+  await expect(page.locator("#galaxy-heading")).toBeInViewport();
   expect(
-    await page.evaluate(
-      () => getComputedStyle(document.documentElement).scrollBehavior,
-    ),
-  ).toBe("auto");
+    await page.evaluate(() => Reflect.get(window, "galaxyScrollBehavior")),
+  ).toBe("instant");
 });

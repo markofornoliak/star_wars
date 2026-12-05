@@ -8,6 +8,12 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: [desktop, tablet, mobile]
+    env:
+      VIEWPORT_PROJECT: ${{ matrix.viewport }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,14 +45,14 @@ jobs:
           for port in 4173 4174; do
             for attempt in {1..30}; do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
           done
-          SEARCH_BASELINE_URL=http://127.0.0.1:4174/ SITE_URL=http://127.0.0.1:4173/ npm run test:e2e -- --workers=1 --trace=on
+          SEARCH_BASELINE_URL=http://127.0.0.1:4174/ SITE_URL=http://127.0.0.1:4173/ npm run test:e2e -- --project="$VIEWPORT_PROJECT" --workers=1 --trace=on
       - name: Enforce existing navigation timing budget
-        if: always()
+        if: always() && matrix.viewport == 'desktop'
         run: node scripts/era-evidence.mjs --timing
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: single-page-evidence
+          name: single-page-evidence-${{ matrix.viewport }}
           path: |
             evidence
             test-results
