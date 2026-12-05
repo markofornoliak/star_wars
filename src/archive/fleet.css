@@ -64,13 +64,14 @@
 .fleet-spec {
   display: grid;
   gap: 8px;
-  grid-template-columns: minmax(86px, 0.3fr) 1fr;
+  grid-template-columns: minmax(max-content, 0.3fr) minmax(0, 1fr);
   border-top: 1px solid var(--line);
   margin: 0;
   padding: 12px 0;
 }
 .fleet-spec dd {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .fleet-chart {
   grid-column: 1 / -1;

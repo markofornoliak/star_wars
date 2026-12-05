@@ -269,6 +269,14 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   select.addEventListener("change", () => {
     navigateRecord("galaxy", select.value);
   });
-  sidebar.append(panel, label, select, key);
+  const systems = element("nav", "chart-system-list");
+  systems.setAttribute("aria-label", "Mapped systems and grid references");
+  for (const world of choices) {
+    const row = link(world.name, address("galaxy", world.id), "chart-system");
+    if (world === selected) row.setAttribute("aria-current", "location");
+    if (world.grid) row.append(element("span", "", world.grid));
+    systems.append(row);
+  }
+  sidebar.append(panel, label, select, systems, key);
   body.append(chart, sidebar);
 }
