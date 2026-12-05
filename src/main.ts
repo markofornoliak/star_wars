@@ -112,7 +112,10 @@ function applyEra() {
   if (!shot.hidden) lightScene(era.id);
   root.style.setProperty("--accent", era.accent);
   root.style.setProperty("--shade", era.shade);
-  root.style.setProperty("--progress", String(selection.era / (eras.length - 1)));
+  root.style.setProperty(
+    "--progress",
+    String(selection.era / (eras.length - 1)),
+  );
   slider.value = String(selection.era);
   slider.setAttribute("aria-valuetext", era.name + ", " + era.dates);
   setText("era-name", era.name);
@@ -132,9 +135,9 @@ function selectEra(index: number) {
   if (index === selection.era) return;
   const direction = index > selection.era ? 1 : -1;
   changeEra(selection, index);
-  if (route.section === "chronicle" && route.id) {
-    route = { section: "chronicle" };
-    history.replaceState(null, "", address("chronicle"));
+  if (route.section !== "home" && route.id) {
+    route = { section: route.section };
+    history.replaceState(null, "", address(route.section));
   }
   applyEra();
   render();
@@ -222,7 +225,7 @@ function render() {
   const directory = cached?.era === era ? cached : undefined;
   const body = directory?.body ?? element("div", "scene-body");
   docket.replaceChildren(header, body);
-  function mount(id?: string) {
+  const mount = (id?: string) => {
     if (directory) {
       selectRecord = directory.select;
       directory.select(id, false);
@@ -276,7 +279,7 @@ function render() {
         selectRecord = select;
       },
     );
-  }
+  };
   const date = dateForRoute(selection, active);
   if (date && section !== "chronicle") {
     void import("./archive/date-record")

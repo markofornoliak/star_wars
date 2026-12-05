@@ -26,6 +26,7 @@ const printRelease = (date: string) =>
 type Axis = "galactic" | "release";
 let previousAxis: Axis = "galactic";
 let showAll = false;
+let previousEra: EraId | undefined;
 
 export async function makeChronicle(
   body: HTMLElement,
@@ -35,6 +36,8 @@ export async function makeChronicle(
 ) {
   const names = await getNames();
   if (!body.isConnected) return;
+  if (previousEra !== era) showAll = false;
+  previousEra = era;
   body.classList.add("chronicle-deck");
   const controls = element("section", "chronicle-controls");
   const axes = element("div", "chronicle-modes");
@@ -45,7 +48,6 @@ export async function makeChronicle(
   const list = element("ol", "chronicle-list");
   list.setAttribute("aria-label", "Chronology");
   const view = element("div", "chronicle-dossier");
-  let selected: Moment | undefined;
   const buttons = (
     [
       ["galactic", "Galactic dates"],
@@ -70,6 +72,7 @@ export async function makeChronicle(
   };
 
   function updateTrack() {
+    const selected = moments.find((moment) => moment.id === selection.date?.id);
     const activeAxis = previousAxis;
     for (const { button, axis } of buttons)
       button.setAttribute("aria-pressed", String(axis === activeAxis));
@@ -136,7 +139,7 @@ export async function makeChronicle(
   }
 
   function select(id?: string) {
-    selected =
+    const selected =
       moments.find((moment) => moment.id === id) ??
       moments.find((moment) => moment.id === selection.date?.id) ??
       eraMoments.find((moment) => moment.id === "battle-yavin") ??

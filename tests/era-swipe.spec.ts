@@ -27,6 +27,10 @@ async function touchSwipe(page: Page, x: number, y: number, dx: number, dy = 0) 
       touchPoints: [],
     });
   } finally {
+    if (page.viewportSize()?.width === 1440)
+      await session.send("Emulation.setTouchEmulationEnabled", {
+        enabled: false,
+      });
     await session.detach();
   }
 }
@@ -55,8 +59,8 @@ test("mobile rail swipe changes era; desktop header swipe and native range work"
     const box = (await rail.boundingBox())!;
     await touchSwipe(page, box.x + box.width * .42, box.y + 12, -55);
   } else {
-    const box = (await page.locator(".clock").boundingBox())!;
-    await touchSwipe(page, box.x + 95, box.y + box.height / 2, -60);
+    const box = (await page.locator(".era-stops").boundingBox())!;
+    await touchSwipe(page, box.x + box.width * .55, box.y + box.height / 2, -60);
   }
   if (!baseline) await expect(era).toHaveAttribute("data-era", "new");
   await page.screenshot({ path: output + "/" + info.project.name + "-rail-swipe.png" });
@@ -72,6 +76,16 @@ test("mobile rail swipe changes era; desktop header swipe and native range work"
     await page.mouse.move(box.x + box.width * .75, box.y + box.height / 2);
     await page.mouse.up();
     if (!baseline) await expect(era).toHaveAttribute("data-era", "new");
+    if (!baseline) {
+      const labels = (await page.locator(".era-stops").boundingBox())!;
+      await page.mouse.move(labels.x + labels.width * .5, labels.y + labels.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(labels.x + labels.width * .5 + 65, labels.y + labels.height / 2);
+      await page.mouse.up();
+      await expect(era).toHaveAttribute("data-era", "rebellion");
+      await page.getByRole("button", { name: "The New Republic", exact: true }).click();
+      await expect(era).toHaveAttribute("data-era", "new");
+    }
   }
   await writeFile(output + "/" + info.project.name + "-rail.json", JSON.stringify({
     afterSwipe, afterArrow, afterDrag: await era.getAttribute("data-era"),
