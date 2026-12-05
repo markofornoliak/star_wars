@@ -38,11 +38,18 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
 }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => {
-    const perf = { tasks: [] as number[], shifts: [] as number[] };
+    const perf = {
+      tasks: [] as number[],
+      taskOffsets: [] as number[],
+      shifts: [] as number[],
+    };
     Object.assign(window, { sagaPerf: perf });
-    new PerformanceObserver((list) =>
-      perf.tasks.push(...list.getEntries().map((entry) => entry.duration)),
-    ).observe({ type: "longtask" });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        perf.tasks.push(entry.duration);
+        perf.taskOffsets.push(entry.startTime);
+      }
+    }).observe({ type: "longtask" });
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
         const shift = entry as PerformanceEntry & {
@@ -62,6 +69,7 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
   await page.evaluate(() => {
     const perf = Reflect.get(window, "sagaPerf");
     perf.tasks.length = 0;
+    perf.taskOffsets.length = 0;
   });
   await page.context().tracing.start({ screenshots: false, snapshots: false });
   const timings = [];

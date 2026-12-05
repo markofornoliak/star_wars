@@ -41,9 +41,19 @@ export async function makeOrbit(
   let previous: WorldEntry | undefined;
   let inView = false;
   let nearby = false;
+  let delayed: number | undefined;
   let current: WorldEntry | undefined;
+  function clearDelay() {
+    if (delayed === undefined) return;
+    if (typeof window.cancelIdleCallback === "function")
+      cancelIdleCallback(delayed);
+    else clearTimeout(delayed);
+    delayed = undefined;
+  }
+
   function syncView() {
     if (!nearby || !current) {
+      clearDelay();
       if (!view) return;
       view.dispose();
       view = undefined;
@@ -52,9 +62,22 @@ export async function makeOrbit(
       delete stage.dataset.renderedWorld;
       return;
     }
-    if (!view)
-      view = new WorldsView(stage, motion, current.id, current.planetClass);
-    view.setVisible(inView);
+    const create = () => {
+      delayed = undefined;
+      if (!view && nearby && current)
+        view = new WorldsView(stage, motion, current.id, current.planetClass);
+      view?.setVisible(inView);
+    };
+    if (view) view.setVisible(inView);
+    else if (inView) {
+      clearDelay();
+      create();
+    } else if (delayed === undefined) {
+      delayed =
+        typeof window.requestIdleCallback === "function"
+          ? requestIdleCallback(create)
+          : window.setTimeout(create, 40);
+    }
   }
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;

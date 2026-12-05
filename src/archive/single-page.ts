@@ -41,6 +41,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   let restoring = false;
   let eraAnchor: { root: HTMLElement; offset: number } | undefined;
   let anchorTimer = 0;
+  let anchorFrame = 0;
   let destination: HTMLElement | undefined;
   let smoothArrival = false;
   let version = 0;
@@ -174,6 +175,8 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     eraAnchor = undefined;
     restoring = false;
     clearTimeout(anchorTimer);
+    cancelAnimationFrame(anchorFrame);
+    anchorFrame = 0;
     headerState = {
       ...headerState,
       position: scrollY,
@@ -184,6 +187,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   }
 
   function correctAnchor() {
+    anchorFrame = 0;
     if (!eraAnchor) return;
     const bounds = eraAnchor.root.getBoundingClientRect();
     const furthest = headerHeight - Math.max(0, bounds.height - 110);
@@ -192,6 +196,10 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       window.scrollBy({ top: shift, behavior: "instant" });
     clearTimeout(anchorTimer);
     anchorTimer = window.setTimeout(stopRestoring, 200);
+  }
+
+  function queueAnchor() {
+    if (!anchorFrame) anchorFrame = requestAnimationFrame(correctAnchor);
   }
 
   function unlock() {
@@ -210,10 +218,26 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   }
 
   new ResizeObserver(() => {
-    if (eraAnchor) correctAnchor();
+    if (eraAnchor) queueAnchor();
     else if (destination && !smoothArrival) settle();
   }).observe(docket);
-  window.addEventListener("scroll", queueSpy, { passive: true });
+  function postponePreparation() {
+    warmAfter = performance.now() + 180;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      postponePreparation();
+      queueSpy();
+    },
+    { passive: true },
+  );
+  for (const kind of ["pointerdown", "keydown"])
+    document.addEventListener(kind, postponePreparation, {
+      capture: true,
+      passive: true,
+    });
   document.addEventListener("scrollend", () => {
     if (destination) settle();
   });
@@ -290,10 +314,10 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   function runBackground() {
     if (warming || !warmQueue.length) return;
     warming = true;
-    const run = () => {
+    const run = (deadline?: IdleDeadline) => {
       const remaining = warmAfter - performance.now();
-      if (remaining > 0) {
-        window.setTimeout(run, remaining);
+      if (remaining > 0 || (deadline && deadline.timeRemaining() < 12)) {
+        window.setTimeout(schedule, Math.max(remaining, 32));
         return;
       }
       const task = warmQueue.shift()!;
@@ -302,9 +326,12 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
         runBackground();
       });
     };
-    if (typeof window.requestIdleCallback === "function")
-      requestIdleCallback(run);
-    else window.setTimeout(run, 40);
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === "function")
+        requestIdleCallback(run);
+      else window.setTimeout(run, 40);
+    };
+    schedule();
   }
 
   function warm(section: Section) {
@@ -537,7 +564,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       if (id !== version) return;
       if (anchor) {
         eraAnchor = { root: anchor.root, offset };
-        correctAnchor();
+        queueAnchor();
       } else queueSpy();
     });
   };
