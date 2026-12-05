@@ -866,3 +866,40 @@ h2 {
 #shutter {
   will-change: transform, opacity;
 }
+
+/* Era gestures never intercept lists, tables, or the native slider thumb. */
+.transport-rail {
+  position: relative;
+}
+.transport-rail,
+.clock,
+.scene-title,
+.shot-copy {
+  touch-action: pan-y;
+}
+.era-touch-track {
+  position: absolute;
+  top: 0;
+  height: 24px;
+  touch-action: pan-y;
+  z-index: 1;
+  cursor: ew-resize;
+}
+.era-touch-track.before {
+  left: 0;
+  width: max(0px, calc((100% - 11px) * var(--progress) - 9px));
+}
+.era-touch-track.after {
+  right: 0;
+  width: max(0px, calc((100% - 11px) * (1 - var(--progress)) - 9px));
+}
+@media (max-width: 830px) {
+  .era-touch-track {
+    height: 34px;
+  }
+}
+.date-fallback {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
