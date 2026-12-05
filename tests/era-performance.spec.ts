@@ -69,47 +69,50 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
   await page.locator("#era").focus();
   for (let n = 0; n < 12; n++) {
     const next = n % 2 ? "rebellion" : "new";
-    const timing = page.evaluate(
-      (era) =>
-        new Promise<{ latency: number; dispatch: number; commit: number }>(
-          (resolve) => {
-            const slider = document.querySelector("#era")!;
-            slider.addEventListener(
-              "input",
-              (event) => {
-                const started = event.timeStamp;
-                const entered = performance.now();
-                const observer = new MutationObserver(() => {
-                  if (
-                    document.querySelectorAll(
-                      '.era-section[data-era="' + era + '"]',
-                    ).length !== 6
-                  )
-                    return;
-                  observer.disconnect();
-                  const committed = performance.now();
-                  requestAnimationFrame(() =>
-                    resolve({
-                      latency: performance.now() - started,
-                      dispatch: entered - started,
-                      commit: committed - entered,
-                    }),
-                  );
-                });
-                observer.observe(document.querySelector("#docket")!, {
-                  attributes: true,
-                  subtree: true,
-                  attributeFilter: ["data-era"],
-                });
-              },
-              { once: true, capture: true },
-            );
+    await page.evaluate((era) => {
+      const reading = new Promise<{
+        latency: number;
+        dispatch: number;
+        commit: number;
+      }>((resolve) => {
+        document.querySelector("#era")!.addEventListener(
+          "input",
+          (event) => {
+            const started = event.timeStamp;
+            const entered = performance.now();
+            const selector = '.era-section[data-era="' + era + '"]';
+            const observer = new MutationObserver(() => {
+              if (document.querySelectorAll(selector).length !== 6) return;
+              observer.disconnect();
+              const committed = performance.now();
+              requestAnimationFrame(() =>
+                resolve({
+                  latency: performance.now() - started,
+                  dispatch: entered - started,
+                  commit: committed - entered,
+                }),
+              );
+            });
+            observer.observe(document.querySelector("#docket")!, {
+              attributes: true,
+              subtree: true,
+              attributeFilter: ["data-era"],
+            });
           },
-        ),
-      next,
-    );
+          { once: true, capture: true },
+        );
+      });
+      Reflect.set(window, "sagaEraTiming", reading);
+    }, next);
     await page.keyboard.press(n % 2 ? "ArrowLeft" : "ArrowRight");
-    const measured = await timing;
+    const measured = await page.evaluate(
+      () =>
+        Reflect.get(window, "sagaEraTiming") as Promise<{
+          latency: number;
+          dispatch: number;
+          commit: number;
+        }>,
+    );
     stages.push(measured);
     timings.push(measured.latency);
   }

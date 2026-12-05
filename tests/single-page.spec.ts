@@ -48,12 +48,20 @@ async function at(page: Page, id: string, offset = 0) {
   );
   await page.mouse.wheel(0, 3);
   await started;
-  await page.locator("#" + id).evaluate((node, plus) => {
-    window.scrollTo({
-      top: node.getBoundingClientRect().top + scrollY + plus,
-      behavior: "instant",
-    });
-  }, offset);
+  const target = page.locator("#" + id);
+  await expect
+    .poll(() =>
+      target.evaluate(async (node, plus) => {
+        const shift = node.getBoundingClientRect().top + plus;
+        if (Math.abs(shift) > 2)
+          window.scrollBy({ top: shift, behavior: "instant" });
+        await new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        );
+        return Math.abs(node.getBoundingClientRect().top + plus);
+      }, offset),
+    )
+    .toBeLessThanOrEqual(2);
 }
 
 test("six ordered landmarks, anchored navigation, scrollspy and mobile mast", async ({
