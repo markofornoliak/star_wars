@@ -4,7 +4,6 @@ import "@fontsource/source-sans-3/latin-600.css";
 import "./archive/site.css";
 import { defaultEra, eras } from "./archive/eras";
 import { mountIntro } from "./archive/intros";
-import { mountSearch } from "./archive/search";
 import { address, element, link, parseRoute } from "./archive/catalog";
 import type { Route, Section } from "./archive/catalog";
 import type { Selection } from "./archive/selection";
@@ -338,4 +337,24 @@ applyEra();
 render();
 mountIntro();
 
-mountSearch();
+// Load the global search dialog on first intent, not on initial page load.
+const searchButton = document.querySelector<HTMLButtonElement>("#search-open")!;
+const openSearch = () => {
+  searchButton.removeEventListener("click", openSearch);
+  document.removeEventListener("keydown", searchShortcut);
+  void import("./archive/search").then(({ mountSearch }) => {
+    mountSearch();
+    searchButton.click();
+  });
+};
+const searchShortcut = (event: KeyboardEvent) => {
+  if (
+    event.key === "/" &&
+    !(event.target as Element).closest("input,textarea,select,[contenteditable]")
+  ) {
+    event.preventDefault();
+    openSearch();
+  }
+};
+searchButton.addEventListener("click", openSearch);
+document.addEventListener("keydown", searchShortcut);
