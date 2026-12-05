@@ -967,3 +967,42 @@ h2 {
   padding: 0 2px;
   min-height: 44px;
 }
+
+.chart-system-list {
+  display: none;
+}
+@media (max-width: 830px) {
+  .chart-label {
+    display: none;
+  }
+  .chart-system-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 0 12px;
+    margin-top: 12px;
+  }
+  .chart-system {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .chart-system span {
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  .chart-system[aria-current] {
+    color: var(--accent);
+  }
+}
+@media (max-width: 600px) {
+  .chart-system-list {
+    grid-row: 5;
+  }
+}
