@@ -308,7 +308,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       body.addEventListener(type, dirty, { once: true });
     if (section === "galaxy") {
       const { mountMap } = await import("./map");
-      mountMap(body, era, id);
+      view.attach = mountMap(body, era, id);
     } else if (section === "worlds") {
       const { makeOrbit } = await import("./orbit");
       const orbit = await makeOrbit(body, era, id, motion);
