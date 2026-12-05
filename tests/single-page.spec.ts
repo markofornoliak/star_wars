@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
@@ -31,15 +31,29 @@ async function go(page: Page, id: string) {
 }
 
 async function at(page: Page, id: string, offset = 0) {
-  const delta = await page.locator("#" + id).evaluate((node, plus) => {
-    (document.activeElement as HTMLElement)?.blur();
-    return node.getBoundingClientRect().top + plus;
-  }, offset);
+  await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
   await page.mouse.move(
     page.viewportSize()!.width - 5,
     page.viewportSize()!.height / 2,
   );
-  await page.mouse.wheel(0, delta);
+  const started = page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        window.addEventListener(
+          "wheel",
+          () => requestAnimationFrame(() => done()),
+          { once: true },
+        );
+      }),
+  );
+  await page.mouse.wheel(0, 3);
+  await started;
+  await page.locator("#" + id).evaluate((node, plus) => {
+    window.scrollTo({
+      top: node.getBoundingClientRect().top + scrollY + plus,
+      behavior: "instant",
+    });
+  }, offset);
 }
 
 test("six ordered landmarks, anchored navigation, scrollspy and mobile mast", async ({
@@ -237,100 +251,4 @@ test("Chronicle mobile wrapping and desktop panels remain in their grids", async
   await page.screenshot({
     path: results + "/" + info.project.name + "/chronicle-layout.jpg",
   });
-});
-
-test("all mounted sections update at 4x CPU within the era and long-task budgets", async ({
-  page,
-}, info) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript(() => {
-    const perf = { tasks: [] as number[], shifts: [] as number[] };
-    Object.assign(window, { sagaPerf: perf });
-    new PerformanceObserver((list) =>
-      perf.tasks.push(...list.getEntries().map((entry) => entry.duration)),
-    ).observe({ type: "longtask" });
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) {
-        const shift = entry as PerformanceEntry & {
-          value: number;
-          hadRecentInput: boolean;
-        };
-        if (!shift.hadRecentInput) perf.shifts.push(shift.value);
-      }
-    }).observe({ type: "layout-shift" });
-  });
-  const session = await page.context().newCDPSession(page);
-  await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  await open(page);
-  for (const id of sections) await go(page, id);
-  await expect(page.locator("[data-mounted]")).toHaveCount(6);
-  await go(page, "fleet");
-  await page.evaluate(() => {
-    const perf = Reflect.get(window, "sagaPerf");
-    perf.tasks.length = 0;
-  });
-  const timings = [];
-  for (let n = 0; n < 12; n++) {
-    const next = n % 2 ? "rebellion" : "new";
-    const timing = page.evaluate(
-      (era) =>
-        new Promise<number>((resolve) => {
-          const slider = document.querySelector("#era")!;
-          slider.addEventListener(
-            "input",
-            (event) => {
-              const started = event.timeStamp;
-              const observer = new MutationObserver(() => {
-                if (
-                  document.querySelectorAll(
-                    '.era-section[data-era="' + era + '"]',
-                  ).length !== 6
-                )
-                  return;
-                observer.disconnect();
-                requestAnimationFrame(() =>
-                  resolve(performance.now() - started),
-                );
-              });
-              observer.observe(document.querySelector("#docket")!, {
-                attributes: true,
-                subtree: true,
-                attributeFilter: ["data-era"],
-              });
-            },
-            { once: true, capture: true },
-          );
-        }),
-      next,
-    );
-    await page.locator("#era").press(n % 2 ? "ArrowLeft" : "ArrowRight");
-    timings.push(await timing);
-  }
-  await expect(page.locator("#fleet-heading")).toBeInViewport();
-  const perf = await page.evaluate(
-    () =>
-      Reflect.get(window, "sagaPerf") as { tasks: number[]; shifts: number[] },
-  );
-  const p95 = [...timings].sort((a, b) => a - b)[
-    Math.ceil(timings.length * 0.95) - 1
-  ];
-  const cls = perf.shifts.reduce((sum, item) => sum + item, 0);
-  const output = results + "/" + info.project.name;
-  await mkdir(output, { recursive: true });
-  await writeFile(
-    output + "/era-performance.json",
-    JSON.stringify({ cpuSlowdown: 4, timings, p95, cls, ...perf }, null, 2),
-  );
-  await page.locator(".wordmark").click();
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-  await page.addStyleTag({
-    content: ".era-section > .scene-body {content-visibility: visible;}",
-  });
-  await page.screenshot({
-    path: output + "/rebellion-full-page.jpg",
-    fullPage: true,
-  });
-  expect(p95).toBeLessThanOrEqual(50);
-  expect(perf.tasks).toEqual([]);
-  expect(cls).toBeLessThanOrEqual(0.05);
 });

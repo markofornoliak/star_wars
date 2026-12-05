@@ -118,6 +118,7 @@ export class WorldsView {
   setVisible(visible: boolean) {
     if (visible === this.visible) return;
     this.visible = visible;
+    if (visible && this.maps.has(this.wanted)) this.activate(this.wanted);
     this.schedule();
   }
 
@@ -240,7 +241,7 @@ export class WorldsView {
   }
 
   private activate(id: string) {
-    if (this.scene?.id === id) return;
+    if (!this.visible || this.scene?.id === id) return;
     this.previous = this.motion.matches ? undefined : this.scene;
     this.previousAngle = this.previous
       ? this.previous.profile.rotation +

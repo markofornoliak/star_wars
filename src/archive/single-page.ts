@@ -163,7 +163,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     if (Math.abs(target - scrollY) > 2)
       window.scrollTo({ top: target, behavior: "instant" });
     clearTimeout(unlockTimer);
-    unlockTimer = window.setTimeout(unlock, 220);
+    unlockTimer = window.setTimeout(unlock, 450);
   }
 
   function stopRestoring() {
@@ -215,7 +215,10 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   });
   const userScroll = () => {
     if (restoring) stopRestoring();
-    if (routeLock) unlock();
+    if (routeLock) {
+      window.scrollTo({ top: scrollY, behavior: "instant" });
+      unlock();
+    }
   };
   window.addEventListener("wheel", userScroll, { passive: true });
   window.addEventListener("touchmove", userScroll, { passive: true });

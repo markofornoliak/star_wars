@@ -44,7 +44,7 @@ test("in-view WebGL scales and pauses, releases resources away from Worlds and s
   await page.goto("./?intro=1#/worlds/tatooine");
   await page.keyboard.press("Escape");
   const stage = page.locator(".planet-stage");
-  await stage.scrollIntoViewIfNeeded();
+  await expect(stage).toBeInViewport();
   await expect(stage).toHaveAttribute("data-renderer", "webgl", {
     timeout: 15000,
   });
