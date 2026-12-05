@@ -131,22 +131,17 @@ void singlePage.then(({ mountSinglePage }) => {
 });
 
 const searchButton = document.querySelector<HTMLButtonElement>("#search-open")!;
-const loadSearch = () => import("./archive/search");
-const preloadSearch = () => {
-  void loadSearch();
-};
-if (typeof window.requestIdleCallback === "function")
-  requestIdleCallback(preloadSearch, { timeout: 160 });
-else window.setTimeout(preloadSearch, 70);
-searchButton.addEventListener("pointerover", loadSearch, { once: true });
-searchButton.addEventListener("focus", loadSearch, { once: true });
-const openSearch = () => {
-  searchButton.removeEventListener("click", openSearch);
-  document.removeEventListener("keydown", searchShortcut);
-  void loadSearch().then(({ mountSearch }) => {
+let searchReady: Promise<void> | undefined;
+const prepareSearch = () => {
+  searchReady ??= import("./archive/search").then(({ mountSearch }) => {
+    searchButton.removeEventListener("click", openSearch);
+    document.removeEventListener("keydown", searchShortcut);
     mountSearch();
-    searchButton.click();
   });
+  return searchReady;
+};
+const openSearch = () => {
+  void prepareSearch().then(() => searchButton.click());
 };
 const searchShortcut = (event: KeyboardEvent) => {
   if (
@@ -161,3 +156,11 @@ const searchShortcut = (event: KeyboardEvent) => {
 };
 searchButton.addEventListener("click", openSearch);
 document.addEventListener("keydown", searchShortcut);
+const preloadSearch = () => {
+  void prepareSearch();
+};
+searchButton.addEventListener("pointerover", preloadSearch, { once: true });
+searchButton.addEventListener("focus", preloadSearch, { once: true });
+if (typeof window.requestIdleCallback === "function")
+  requestIdleCallback(preloadSearch, { timeout: 160 });
+else window.setTimeout(preloadSearch, 70);

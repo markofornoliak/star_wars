@@ -903,3 +903,67 @@ h2 {
   margin-top: 8px;
   font-size: 0.9rem;
 }
+
+.dossier-filter input,
+.search-panel input {
+  width: 100%;
+  padding: 8px 11px;
+  height: 45px;
+  background: #10141b;
+  border: 1px solid #6b7080;
+  border-radius: 0;
+  color: var(--ink);
+}
+.dossier-filter input::placeholder,
+.search-panel input::placeholder {
+  color: var(--muted);
+}
+.filter-status {
+  min-height: 23px;
+  color: var(--muted);
+  font-size: 0.87rem;
+  padding: 8px 0 0;
+}
+.dossier-links a,
+.search-results a {
+  display: flex;
+  gap: 7px 14px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.relation-type {
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: right;
+  line-height: 1.2;
+}
+.search-panel {
+  background: #0c1118;
+  color: var(--ink);
+  width: min(680px, calc(100% - 32px));
+  border: 1px solid #77808c;
+  padding: 23px;
+  max-height: calc(100dvh - 45px);
+}
+.search-panel::backdrop {
+  background: #05070ce8;
+}
+.search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+.search-head h2 {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+}
+.search-head button {
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  min-height: 44px;
+}

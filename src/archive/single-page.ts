@@ -167,8 +167,27 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   for (const { root } of regions.values()) {
     observation.observe(root);
     screen.observe(root);
-    mounting.observe(root);
   }
+  let mountingStarted = false;
+  function startMounting() {
+    if (mountingStarted) return;
+    const search = document.querySelector<HTMLDialogElement>(
+      ".search-panel[open]",
+    );
+    if (search) {
+      search.addEventListener("close", startMounting, { once: true });
+      return;
+    }
+    mountingStarted = true;
+    for (const { root } of regions.values()) mounting.observe(root);
+  }
+  if (route.section === "home") {
+    window.addEventListener("scroll", startMounting, {
+      once: true,
+      passive: true,
+    });
+    window.setTimeout(startMounting, 360);
+  } else startMounting();
 
   new ResizeObserver(() => {
     headerHeight = mast.offsetHeight;
