@@ -89,7 +89,7 @@ const landmark = new Set([
   "tython",
 ]);
 
-function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
+function chartBackground() {
   const chart = svg("svg", {
     viewBox: "0 0 1100 1050",
     class: "chart",
@@ -174,6 +174,13 @@ function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
   }
   chart.append(lanes);
 
+  return chart;
+}
+
+let background: SVGElement | undefined;
+function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
+  background ??= chartBackground();
+  const chart = background.cloneNode(true) as SVGElement;
   const arranged = Array.from(active).sort(
     (a, b) => Number(a === current) - Number(b === current),
   );

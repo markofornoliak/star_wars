@@ -54,6 +54,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
 
   const prepared = new Map<string, Projection>();
   const preparations = new Set<string>();
+  const inFlight = new Map<string, Promise<Projection>>();
   const warmQueue: (() => Promise<void>)[] = [];
   let warming = false;
   let warmAfter = 0;
@@ -356,18 +357,24 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       const key = cacheKey(section, era);
       if (prepared.has(key) || preparations.has(key)) continue;
       preparations.add(key);
-      warmQueue.push(async () => {
+      const build = async () => {
         try {
           if (selection.era !== base || selection.date || prepared.has(key))
             return;
-          const view = await prepareView(section, era);
+          const task = prepareView(section, era);
+          inFlight.set(key, task);
+          const view = await task;
+          if (inFlight.get(key) !== task) return;
+          inFlight.delete(key);
           if (selection.era === base && !selection.date && !prepared.has(key))
             cache(section, era, view);
           else view.dispose?.();
         } finally {
           preparations.delete(key);
         }
-      });
+      };
+      if (index > base) warmQueue.unshift(build);
+      else warmQueue.push(build);
     }
     runBackground();
   }
@@ -386,7 +393,13 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     if (region.generation !== generation) return;
     let view = !id && !date ? prepared.get(key) : undefined;
     if (view) prepared.delete(key);
-    else view = await prepareView(section, era, projectedId);
+    else {
+      const queued = !id && !date ? inFlight.get(key) : undefined;
+      if (queued) {
+        inFlight.delete(key);
+        view = await queued;
+      } else view = await prepareView(section, era, projectedId);
+    }
     if (region.generation !== generation) {
       view.dispose?.();
       return;
