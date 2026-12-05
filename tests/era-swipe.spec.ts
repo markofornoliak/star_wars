@@ -5,7 +5,13 @@ import type { Page } from "@playwright/test";
 const baseline = process.env.ERA_BASELINE === "1";
 const output = "evidence/" + (baseline ? "before" : "after");
 
-async function touchSwipe(page: Page, x: number, y: number, dx: number, dy = 0) {
+async function touchSwipe(
+  page: Page,
+  x: number,
+  y: number,
+  dx: number,
+  dy = 0,
+) {
   const session = await page.context().newCDPSession(page);
   try {
     await session.send("Emulation.setTouchEmulationEnabled", {
@@ -50,6 +56,16 @@ async function go(page: Page, section: string) {
 test("mobile rail swipe changes era; desktop header swipe and native range work", async ({ page }, info) => {
   test.skip(info.project.name === "tablet");
   await mkdir(output, { recursive: true });
+  if (!baseline) await page.addInitScript(() => {
+    const w = window as Window & { eraDurations: number[] };
+    w.eraDurations = [];
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      if (this.matches(".scene-title, .shot-copy"))
+        w.eraDurations.push(typeof options === "number" ? options : Number(options?.duration));
+      return animate.call(this, keyframes, options);
+    };
+  });
   await start(page, "people");
   await expect(page.locator(".scene-body h2").first()).toBeVisible();
   const era = page.locator("html");
@@ -65,6 +81,11 @@ test("mobile rail swipe changes era; desktop header swipe and native range work"
   if (!baseline) await expect(era).toHaveAttribute("data-era", "new");
   await page.screenshot({ path: output + "/" + info.project.name + "-rail-swipe.png" });
   const afterSwipe = await era.getAttribute("data-era");
+  if (!baseline) {
+    const durations = await page.evaluate(() => (window as Window & { eraDurations: number[] }).eraDurations);
+    expect(durations).toContain(180);
+    expect(durations.every((duration) => duration <= 250)).toBe(true);
+  }
   await page.locator("#era").focus();
   await page.keyboard.press("ArrowLeft");
   if (!baseline) await expect(era).toHaveAttribute("data-era", "rebellion");
@@ -87,6 +108,15 @@ test("mobile rail swipe changes era; desktop header swipe and native range work"
       await expect(era).toHaveAttribute("data-era", "new");
     }
   }
+  if (info.project.name === "mobile" && !baseline) {
+    const box = (await page.locator("#era").boundingBox())!;
+    const position = (progress: number) => box.x + 5.5 + (box.width - 11) * progress;
+    const y = box.y + box.height / 2;
+    await touchSwipe(page, position(.25), y, 0);
+    await expect(era).toHaveAttribute("data-era", "high");
+    await touchSwipe(page, position(.25), y, (box.width - 11) * .25);
+    await expect(era).toHaveAttribute("data-era", "empire");
+  }
   await writeFile(output + "/" + info.project.name + "-rail.json", JSON.stringify({
     afterSwipe, afterArrow, afterDrag: await era.getAttribute("data-era"),
   }, null, 2));
@@ -99,6 +129,14 @@ test("era and date persist across sections; missing date shows closest in-era re
   await start(page, "chronicle");
   await page.locator('.chronicle-record[href="#/chronicle/battle-jakku"]').click();
   await expect(page.locator(".chronicle-record[aria-current]")).toHaveAttribute("href", "#/chronicle/battle-jakku");
+  if (!baseline) await page.evaluate(() => {
+    const w = window as Window & { eraLongTasks: number[] };
+    w.eraLongTasks = [];
+    const observer = new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) w.eraLongTasks.push(entry.duration);
+    });
+    observer.observe({ type: "longtask" });
+  });
   await go(page, "people");
   await expect(page.locator("html")).toHaveAttribute("data-era", "rebellion");
   await page.screenshot({ path: output + "/" + info.project.name + "-people-from-chronicle.png" });
@@ -116,7 +154,12 @@ test("era and date persist across sections; missing date shows closest in-era re
     await expect(page.locator("html")).toHaveAttribute("data-era", "rebellion");
   }
   const restored = await page.locator(".chronicle-record[aria-current]").getAttribute("href");
-  if (!baseline) expect(restored).toBe("#/chronicle/battle-jakku");
+  if (!baseline) {
+    expect(restored).toBe("#/chronicle/battle-jakku");
+    const tasks = await page.evaluate(() => (window as Window & { eraLongTasks: number[] }).eraLongTasks);
+    await writeFile(output + "/" + info.project.name + "-date-navigation-longtasks.json", JSON.stringify(tasks));
+    expect(tasks).toEqual([]);
+  }
   await writeFile(output + "/" + info.project.name + "-selection.json", JSON.stringify({
     restored, note: baseline ? "not present in baseline" : "Closest record: Luke Skywalker",
   }, null, 2));

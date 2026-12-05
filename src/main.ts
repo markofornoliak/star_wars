@@ -136,8 +136,8 @@ function selectEra(index: number) {
   const direction = index > selection.era ? 1 : -1;
   changeEra(selection, index);
   if (route.section !== "home" && route.id) {
-    route = { section: route.section };
     history.replaceState(null, "", address(route.section));
+    route = { section: route.section };
   }
   applyEra();
   render();
