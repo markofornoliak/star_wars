@@ -52,6 +52,12 @@ export function parseRoute(hash: string): Route {
 export const address = (section: Section, id?: string) =>
   `#/${section}${id ? "/" + id : ""}`;
 
+export function navigateRecord(section: Section, id: string) {
+  document.dispatchEvent(
+    new CustomEvent("saga-record", { detail: address(section, id) }),
+  );
+}
+
 export function link(label: string, href: string, className = "") {
   const anchor = document.createElement("a");
   anchor.href = href;

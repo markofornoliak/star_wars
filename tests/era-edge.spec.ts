@@ -8,8 +8,9 @@ test("edge touch gestures leave the era alone and interior gestures advance it",
   await page.keyboard.press("Escape");
   await expect(page.locator("#opening")).toBeHidden();
   await expect(page.locator(".era-touch-track")).toHaveCount(2);
-  const title = page.locator(".scene-title");
+  const title = page.locator("#people .scene-title");
   await expect(title).toHaveCSS("touch-action", "pan-y");
+  await expect(title).toBeInViewport();
   const box = (await title.boundingBox())!;
   const width = page.viewportSize()!.width;
   const y = box.y + 20;

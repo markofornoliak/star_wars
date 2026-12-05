@@ -49,7 +49,9 @@ async function start(page: Page, path = "") {
 
 async function go(page: Page, section: string) {
   await page.locator(`.sections a[href="#/${section}"]`).click();
-  await expect(page.locator(".scene-body h2").first()).toBeVisible();
+  const root = page.locator("#" + section);
+  const scope = (await root.count()) ? root : page.locator("#docket");
+  await expect(scope.locator(".scene-body h2").first()).toBeVisible();
 }
 
 // prettier-ignore
@@ -138,11 +140,11 @@ test("era and date persist across sections; missing date shows closest in-era re
   await go(page, "people");
   await expect(page.locator("html")).toHaveAttribute("data-era", "rebellion");
   await page.screenshot({ path: output + "/" + info.project.name + "-people-from-chronicle.png" });
-  const note = page.locator(".date-fallback");
+  const note = page.locator("#people .date-fallback, #docket > .scene-title .date-fallback");
   if (!baseline) {
     await expect(note).toHaveText("Closest record: Luke Skywalker");
-    await expect(page.locator(".dossier-heading h2")).toHaveText("Luke Skywalker");
-    await expect(page.locator('.dossier-era-list [aria-current="true"]')).toHaveText("Age of Rebellion");
+    await expect(page.locator("#people .dossier-heading h2")).toHaveText("Luke Skywalker");
+    await expect(page.locator('#people .dossier-era-list [aria-current="true"]')).toHaveText("Age of Rebellion");
     await note.screenshot({ path: output + "/" + info.project.name + "-fallback-note.png" });
   } else {
     await page.screenshot({ path: output + "/" + info.project.name + "-fallback-note-absent.png" });
@@ -170,14 +172,14 @@ test("header axis lock, reduced motion and empty era selection", async ({ page }
   await start(page, "chronicle");
   await expect(page.locator(".chronicle-list")).toBeVisible();
   await expect(page.locator(".era-touch-track")).toHaveCount(2);
-  const title = (await page.locator(".scene-title").boundingBox())!;
+  const title = (await page.locator("#chronicle .scene-title").boundingBox())!;
   await touchSwipe(page, title.x + 140, title.y + 20, -12, 65);
   await expect(page.locator("html")).toHaveAttribute("data-era", "rebellion");
-  await page.locator(".scene-title").scrollIntoViewIfNeeded();
-  const next = (await page.locator(".scene-title").boundingBox())!;
+  await page.locator("#chronicle .scene-title").scrollIntoViewIfNeeded();
+  const next = (await page.locator("#chronicle .scene-title").boundingBox())!;
   await touchSwipe(page, next.x + 140, next.y + 20, -65);
   await expect(page.locator("html")).toHaveAttribute("data-era", "new");
-  expect(await page.locator(".scene-title").evaluate((node) => node.getAnimations().length)).toBe(0);
+  expect(await page.locator("#chronicle .scene-title").evaluate((node) => node.getAnimations().length)).toBe(0);
   const slider = page.locator("#era");
   await slider.focus();
   await page.keyboard.press("Home");

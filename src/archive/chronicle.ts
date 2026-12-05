@@ -25,8 +25,6 @@ const printRelease = (date: string) =>
   longDate.format(new Date(date + "T00:00:00Z"));
 type Axis = "galactic" | "release";
 let previousAxis: Axis = "galactic";
-let showAll = false;
-let previousEra: EraId | undefined;
 
 export async function makeChronicle(
   body: HTMLElement,
@@ -35,9 +33,7 @@ export async function makeChronicle(
   selection: Selection,
 ) {
   const names = await getNames();
-  if (!body.isConnected) return;
-  if (previousEra !== era) showAll = false;
-  previousEra = era;
+  let showAll = false;
   body.classList.add("chronicle-deck");
   const controls = element("section", "chronicle-controls");
   const axes = element("div", "chronicle-modes");
@@ -71,8 +67,9 @@ export async function makeChronicle(
     updateTrack();
   };
 
+  let selected: Moment | undefined;
+
   function updateTrack() {
-    const selected = moments.find((moment) => moment.id === selection.date?.id);
     const activeAxis = previousAxis;
     for (const { button, axis } of buttons)
       button.setAttribute("aria-pressed", String(axis === activeAxis));
@@ -139,18 +136,18 @@ export async function makeChronicle(
   }
 
   function select(id?: string) {
-    const selected =
+    selected =
       moments.find((moment) => moment.id === id) ??
       moments.find((moment) => moment.id === selection.date?.id) ??
       eraMoments.find((moment) => moment.id === "battle-yavin") ??
       eraMoments[0];
-    if (selected && (id || !selection.date)) rememberDate(selection, selected);
+    if (selected && id) rememberDate(selection, selected);
     updateTrack();
   }
   select(initial);
-  return (next: string | undefined) => {
+  return (next: string | undefined, reveal = true) => {
     select(next);
-    if (matchMedia("(max-width: 920px)").matches) {
+    if (reveal && matchMedia("(max-width: 920px)").matches) {
       view.scrollIntoView({ block: "start" });
       const title = view.querySelector<HTMLElement>("h2");
       if (title) {

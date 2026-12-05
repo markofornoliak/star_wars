@@ -55,9 +55,9 @@ test("assemble unlabelled contact sheets from the public revision", async ({
         await page.goto(baseURL + "?intro=1&frame=" + index + "#/" + route);
         await page.keyboard.press("Escape");
         await expect(page.locator("#opening")).toBeHidden();
-        await expect(page.locator("main h1:visible")).toBeVisible();
+        await expect(page.locator(route ? "#" + route.split("/")[0] + "-heading" : "#main-title")).toBeVisible();
         if (route)
-          await expect(page.locator(".scene-body h2").first()).toBeVisible();
+          await expect(page.locator("#" + route.split("/")[0] + " .scene-body h2").first()).toBeVisible();
         if (route.startsWith("worlds/"))
           await expect(page.locator(".planet-stage")).toHaveAttribute(
             "data-rendered-world",

@@ -1,4 +1,4 @@
-import { address, element, link } from "./catalog";
+import { address, element, link, navigateRecord } from "./catalog";
 import { describeDossier, getNames } from "./records";
 import type { Entry } from "./records";
 import type { EraId } from "./eras";
@@ -21,7 +21,6 @@ export async function makeFleet(
   initial: string | undefined,
 ) {
   const names = await getNames();
-  if (!body.isConnected) return;
   body.classList.add("fleet-deck");
   const inEra = entries.filter((item) => item.eras.includes(era));
   const controls = element("div", "fleet-controls");
@@ -51,7 +50,7 @@ export async function makeFleet(
   controls.append(label, picker, compare);
   body.append(controls, figure, dossier, chart);
   picker.addEventListener("change", () => {
-    location.hash = address("fleet", picker.value);
+    navigateRecord("fleet", picker.value);
   });
   let active: Craft | undefined;
   let max = inEra.some((item) => item.lengthM && item.lengthM < 50) ? 50 : 4000;

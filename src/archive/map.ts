@@ -1,5 +1,5 @@
 import data from "./data/worlds.json";
-import { address, element, link } from "./catalog";
+import { address, element, link, navigateRecord } from "./catalog";
 import type { RecordEntry } from "./catalog";
 import type { EraId } from "./eras";
 
@@ -89,7 +89,7 @@ const landmark = new Set([
   "tython",
 ]);
 
-function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
+function chartBackground() {
   const chart = svg("svg", {
     viewBox: "0 0 1100 1050",
     class: "chart",
@@ -174,6 +174,13 @@ function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
   }
   chart.append(lanes);
 
+  return chart;
+}
+
+let background: SVGElement | undefined;
+function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
+  background ??= chartBackground();
+  const chart = background.cloneNode(true) as SVGElement;
   const arranged = Array.from(active).sort(
     (a, b) => Number(a === current) - Number(b === current),
   );
@@ -211,25 +218,8 @@ function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
   return chart;
 }
 
-// Retain the two most recent era/record projections. Reattaching the chart
-// avoids reconstructing the SVG on ordinary cross-section navigation.
-const chartViews = new Map<
-  string,
-  { chart: HTMLElement; sidebar: HTMLElement; selectedId: string }
->();
-
 export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   body.classList.add("map-body");
-  const cacheKey = era + "/" + (id ?? "");
-  const cached = chartViews.get(cacheKey);
-  if (cached) {
-    chartViews.delete(cacheKey);
-    chartViews.set(cacheKey, cached);
-    cached.sidebar.querySelector<HTMLSelectElement>("#map-system")!.value =
-      cached.selectedId;
-    body.append(cached.chart, cached.sidebar);
-    return;
-  }
   const active = worlds.filter((world) => world.eras.includes(era));
   const selected =
     worlds.find((world) => world.id === id) ??
@@ -240,7 +230,7 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   const key = element("ul", "route-key");
   key.setAttribute("aria-label", "Hyperspace routes");
   for (const [name] of routes) key.append(element("li", "", name));
-  const sidebar = element("aside", "map-sidebar");
+  const sidebar = element("div", "map-sidebar");
   const panel = element("article", "record-sheet");
   panel.append(
     element(
@@ -277,13 +267,8 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   for (const world of choices)
     select.add(new Option(world.name, world.id, false, world === selected));
   select.addEventListener("change", () => {
-    location.hash = address("galaxy", select.value);
+    navigateRecord("galaxy", select.value);
   });
   sidebar.append(panel, label, select, key);
   body.append(chart, sidebar);
-  chartViews.set(cacheKey, { chart, sidebar, selectedId: selected?.id ?? "" });
-  if (chartViews.size > 2) {
-    const oldest = chartViews.keys().next().value;
-    if (oldest !== undefined) chartViews.delete(oldest);
-  }
 }

@@ -129,7 +129,9 @@ test("dossier links and global search navigate between collections", async ({
     page.getByRole("heading", { name: "Grogu", exact: true }),
   ).toBeVisible();
   await expect(
-    page.locator(".dossier-links").getByRole("link", { name: /Din Djarin/ }),
+    page
+      .locator("#people .dossier-links")
+      .getByRole("link", { name: /Din Djarin/ }),
   ).toBeVisible();
 });
 

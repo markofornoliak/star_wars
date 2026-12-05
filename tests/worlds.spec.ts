@@ -24,5 +24,5 @@ test("the orbit rail preserves a renderer across hand-tuned and generated worlds
   expect(await original!.evaluate((node) => node.isConnected)).toBe(true);
   await page.getByRole("link", { name: "Locate on the galaxy map" }).click();
   await expect(page).toHaveURL(/#\/galaxy\/bespin$/);
-  await expect(stage).toHaveCount(0);
+  await expect(stage).toHaveAttribute("data-renderer", "idle");
 });

@@ -3,6 +3,7 @@ import type { Collection, RecordEntry, Relation } from "./catalog";
 import { eras } from "./eras";
 import type { EraId } from "./eras";
 import { insignia } from "./signs";
+import { visibleRecordIds } from "./page-state";
 import "./records.css";
 
 export interface Entry extends RecordEntry {
@@ -55,10 +56,10 @@ export function searchForm(section: Collection) {
     "sr-only",
     "Filter " + namesOfCollections[section],
   );
-  label.htmlFor = "record-filter";
+  label.htmlFor = "record-filter-" + section;
   const input = element("input");
   input.type = "search";
-  input.id = "record-filter";
+  input.id = label.htmlFor;
   input.placeholder = "Filter " + namesOfCollections[section].toLowerCase();
   input.autocomplete = "off";
   form.append(label, input);
@@ -217,59 +218,90 @@ export function mountRecords(
   id?: string,
 ) {
   body.classList.add("dossier-deck");
-  const rail = element("aside", "directory");
+  const rail = element("div", "directory");
   const { form, input } = searchForm(section);
   const list = element("nav", "record-list");
+  list.id = section + "-records";
   list.setAttribute("aria-label", namesOfCollections[section] + " in this era");
   const status = element("p", "filter-status");
   status.setAttribute("role", "status");
-  rail.append(form, status, list);
+  const toggle = element("button", "mode-button directory-toggle");
+  toggle.type = "button";
+  toggle.setAttribute("aria-controls", list.id);
+  rail.append(form, status, list, toggle);
+
   const records = entries.filter((entry) => entry.eras.includes(era));
-  const rows = new Map(
-    records.map((entry) => [
-      entry,
-      {
-        node: link(entry.name, address(section, entry.id), "record-row"),
-        search: normalize(
-          [
-            entry.name,
-            entry.role,
-            ...(entry.affiliations?.map((id) => index.get("factions/" + id)) ??
-              []),
-          ].join(" "),
-        ),
-      },
-    ]),
-  );
-  for (const { node } of rows.values()) list.append(node);
+  const rows = new Map<string, { node: HTMLAnchorElement; search: string }>();
+  function add(entry: Entry, outside = false) {
+    const node = link(entry.name, address(section, entry.id), "record-row");
+    rows.set(entry.id, {
+      node,
+      search: normalize(
+        [
+          entry.name,
+          entry.role,
+          ...(entry.affiliations?.map((id) => index.get("factions/" + id)) ??
+            []),
+        ].join(" "),
+      ),
+    });
+    if (outside) list.prepend(node);
+    else list.append(node);
+  }
+  for (const entry of records) add(entry);
+  const ids = records.map((entry) => entry.id);
   const view = element("div", "dossier-view");
   body.append(rail, view);
+  let shown: Entry | undefined;
+  let initialized = false;
+  let expanded = false;
+  let outside: Entry | undefined;
+
   function filter() {
     const query = normalize(input.value.trim());
     body.classList.toggle("directory-filtering", Boolean(query));
-    let visible = 0;
-    for (const { node, search } of rows.values()) {
-      const hidden = !search.includes(query);
-      if (node.hidden !== hidden) node.hidden = hidden;
-      if (!node.hidden) visible++;
-    }
+    const matches = query
+      ? new Set(ids.filter((id) => rows.get(id)!.search.includes(query)))
+      : undefined;
+    const visible = visibleRecordIds(ids, shown?.id, expanded, matches);
+    if (outside) visible.add(outside.id);
+    for (const [id, { node }] of rows) node.hidden = !visible.has(id);
+    toggle.hidden = Boolean(query) || records.length <= 10;
+    toggle.textContent = expanded
+      ? "Show fewer"
+      : `Show all (${records.length})`;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    const count = matches?.size ?? records.length;
     status.textContent =
-      visible === 0
+      count === 0
         ? "No records match"
-        : `${visible} ${visible === 1 ? "record" : "records"} in this era`;
+        : `${count} ${count === 1 ? "record" : "records"} in this era`;
   }
+  toggle.onclick = () => {
+    expanded = !expanded;
+    filter();
+  };
   input.addEventListener("input", filter);
-  let shown: Entry | undefined;
-  let initialized = false;
   function select(id?: string) {
     const selected = entries.find((entry) => entry.id === id) ?? records[0];
     if (initialized && selected === shown) return;
     initialized = true;
-    if (shown) rows.get(shown)?.node.removeAttribute("aria-current");
+    if (shown) rows.get(shown.id)?.node.removeAttribute("aria-current");
+    if (outside) {
+      rows.get(outside.id)?.node.remove();
+      rows.delete(outside.id);
+      outside = undefined;
+    }
     shown = selected;
-    if (selected)
-      rows.get(selected)?.node.setAttribute("aria-current", "location");
-    if (!selected) {
+    if (selected) {
+      if (!rows.has(selected.id)) {
+        outside = selected;
+        add(selected, true);
+      }
+      if (ids.indexOf(selected.id) >= 10) expanded = true;
+      rows.get(selected.id)?.node.setAttribute("aria-current", "location");
+      view.replaceChildren(describeDossier(selected, section, era, index));
+    } else {
       const blank = element("article", "record-sheet");
       blank.append(
         element("h2", "", "No records in this era"),
@@ -280,19 +312,27 @@ export function mountRecords(
         ),
       );
       view.replaceChildren(blank);
-      return;
     }
-    view.replaceChildren(describeDossier(selected, section, era, index));
+    filter();
+    if (selected && ids.indexOf(selected.id) >= 10) {
+      const row = rows.get(selected.id)!.node;
+      requestAnimationFrame(() => {
+        if (shown !== selected || row.hidden || !row.isConnected) return;
+        const overflow =
+          row.getBoundingClientRect().bottom -
+          list.getBoundingClientRect().bottom;
+        if (overflow > 0) list.scrollTop += overflow;
+      });
+    }
   }
-  filter();
   select(id);
-  return (next?: string, focus = true) => {
+  return (next?: string, reveal = true) => {
     if (input.value) {
       input.value = "";
       filter();
     }
     select(next);
-    if (focus && matchMedia("(max-width: 600px)").matches) {
+    if (reveal && matchMedia("(max-width: 768px)").matches) {
       view.scrollIntoView({ block: "start" });
       view.querySelector<HTMLElement>("h2")?.setAttribute("tabindex", "-1");
       view.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
