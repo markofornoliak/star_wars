@@ -240,7 +240,7 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   const key = element("ul", "route-key");
   key.setAttribute("aria-label", "Hyperspace routes");
   for (const [name] of routes) key.append(element("li", "", name));
-  const sidebar = element("aside", "map-sidebar");
+  const sidebar = element("div", "map-sidebar");
   const panel = element("article", "record-sheet");
   panel.append(
     element(

@@ -218,7 +218,7 @@ export function mountRecords(
   id?: string,
 ) {
   body.classList.add("dossier-deck");
-  const rail = element("aside", "directory");
+  const rail = element("div", "directory");
   const { form, input } = searchForm(section);
   const list = element("nav", "record-list");
   list.id = section + "-records";

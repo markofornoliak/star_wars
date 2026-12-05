@@ -130,11 +130,12 @@ test("reduced motion presents a stable frame without smooth scrolling or mast an
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => {
-    const scroll = Element.prototype.scrollIntoView;
-    Element.prototype.scrollIntoView = function (options) {
-      if (this.id === "galaxy" && typeof options === "object")
+    const scroll = window.scrollTo;
+    window.scrollTo = function (...args: unknown[]) {
+      const options = args[0] as ScrollToOptions | number | undefined;
+      if (options && typeof options === "object")
         Reflect.set(window, "galaxyScrollBehavior", options.behavior);
-      return scroll.call(this, options);
+      Reflect.apply(scroll, window, args);
     };
   });
   await page.goto("./?intro=1#/worlds/tatooine");

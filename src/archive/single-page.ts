@@ -41,6 +41,8 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   let headerHeight = 0;
   let spyFrame = 0;
   let restoring = false;
+  let destination: HTMLElement | undefined;
+  let smoothArrival = false;
   let version = 0;
   let headerState: HeaderState = {
     hidden: false,
@@ -149,14 +151,47 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     );
     queueSpy();
   }).observe(mast);
-  const unlock = () => {
+  function destinationOffset() {
+    if (!destination?.isConnected) return scrollY;
+    const target =
+      destination.getBoundingClientRect().top + scrollY - headerHeight;
+    return Math.max(
+      0,
+      Math.min(target, document.documentElement.scrollHeight - innerHeight),
+    );
+  }
+
+  function settle() {
+    if (!routeLock) return;
+    smoothArrival = false;
+    const target = destinationOffset();
+    if (Math.abs(target - scrollY) > 2)
+      window.scrollTo({ top: target, behavior: "instant" });
+    clearTimeout(unlockTimer);
+    unlockTimer = window.setTimeout(unlock, 220);
+  }
+
+  function unlock() {
+    if (routeLock)
+      headerState = {
+        hidden: false,
+        position: scrollY,
+        pivot: scrollY,
+        direction: 0,
+      };
     routeLock = 0;
+    destination = undefined;
+    smoothArrival = false;
     clearTimeout(unlockTimer);
     queueSpy();
-  };
+  }
+
+  new ResizeObserver(() => {
+    if (destination && !smoothArrival) settle();
+  }).observe(docket);
   window.addEventListener("scroll", queueSpy, { passive: true });
-  window.addEventListener("scrollend", () => {
-    if (routeLock) unlock();
+  document.addEventListener("scrollend", () => {
+    if (destination) settle();
   });
   window.addEventListener("wheel", unlock, { passive: true });
   window.addEventListener("touchmove", unlock, { passive: true });
@@ -247,16 +282,21 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
 
   function lock(token: number) {
     routeLock = token;
+    destination = undefined;
+    smoothArrival = false;
     clearTimeout(unlockTimer);
     refreshHeader();
-    unlockTimer = window.setTimeout(unlock, 900);
+    unlockTimer = window.setTimeout(unlock, 1500);
   }
 
-  function align(region: Region, smooth: boolean) {
-    region.root.scrollIntoView({
-      block: "start",
-      behavior: smooth && !motion.matches ? "smooth" : "instant",
+  function align(target: HTMLElement, smooth: boolean) {
+    destination = target;
+    smoothArrival = smooth && !motion.matches;
+    window.scrollTo({
+      top: destinationOffset(),
+      behavior: smoothArrival ? "smooth" : "instant",
     });
+    if (!smoothArrival) settle();
   }
 
   async function navigate(next: Route, intent: "initial" | "link" | "record") {
@@ -283,7 +323,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       await mount(section, Boolean(region.pending));
     } else if (next.id && previous !== next.id && region.select) {
       region.title.querySelector(".date-fallback")?.remove();
-      region.select(next.id, intent !== "initial");
+      region.select(next.id, false);
     } else {
       await mount(
         section,
@@ -299,25 +339,29 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       const updates = sections.filter(
         (key) => key !== section && regions.get(key)!.generation,
       );
-      void Promise.all(
+      await Promise.all(
         updates.map((key) => {
           regions.get(key)!.id = undefined;
           return mount(key, true);
         }),
       );
+      if (id !== version) return;
     }
 
-    if (wasCurrent !== section || !next.id || intent === "initial") {
-      if (intent !== "initial") region.heading.focus({ preventScroll: true });
-      align(region, intent !== "initial" && !next.id);
-      if (
-        next.id &&
-        mobile.matches &&
-        (section === "people" || section === "factions")
-      )
-        region.body
-          .querySelector(".dossier-view")
-          ?.scrollIntoView({ block: "start", behavior: "instant" });
+    const record =
+      next.id && mobile.matches
+        ? region.body.querySelector<HTMLElement>(
+            ".dossier-view, .chronicle-dossier",
+          )
+        : undefined;
+    if (wasCurrent !== section || !next.id || intent === "initial" || record) {
+      align(record || region.root, intent !== "initial" && !next.id);
+      if (intent !== "initial") {
+        const heading =
+          record?.querySelector<HTMLElement>("h2") ?? region.heading;
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
     }
   }
 
