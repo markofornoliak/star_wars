@@ -67,8 +67,7 @@ export async function makeOrbit(
     },
     { rootMargin: "600px 0px" },
   );
-  visibility.observe(stage);
-  proximity.observe(stage);
+
   let showing: readonly WorldEntry[] = collection;
   function select(id?: string) {
     const chosen = records.find((record) => record.id === id) ?? collection[0];
@@ -136,10 +135,16 @@ export async function makeOrbit(
   select(initial);
   return {
     select,
+    attach: () => {
+      visibility.observe(stage);
+      proximity.observe(stage);
+    },
     dispose: () => {
       visibility.disconnect();
       proximity.disconnect();
-      view?.dispose();
+      inView = false;
+      nearby = false;
+      syncView();
     },
   };
 }

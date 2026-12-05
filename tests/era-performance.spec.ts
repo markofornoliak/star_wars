@@ -65,41 +65,53 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
   });
   await page.context().tracing.start({ screenshots: false, snapshots: false });
   const timings = [];
+  const stages = [];
+  await page.locator("#era").focus();
   for (let n = 0; n < 12; n++) {
     const next = n % 2 ? "rebellion" : "new";
     const timing = page.evaluate(
       (era) =>
-        new Promise<number>((resolve) => {
-          const slider = document.querySelector("#era")!;
-          slider.addEventListener(
-            "input",
-            (event) => {
-              const started = event.timeStamp;
-              const observer = new MutationObserver(() => {
-                if (
-                  document.querySelectorAll(
-                    '.era-section[data-era="' + era + '"]',
-                  ).length !== 6
-                )
-                  return;
-                observer.disconnect();
-                requestAnimationFrame(() =>
-                  resolve(performance.now() - started),
-                );
-              });
-              observer.observe(document.querySelector("#docket")!, {
-                attributes: true,
-                subtree: true,
-                attributeFilter: ["data-era"],
-              });
-            },
-            { once: true, capture: true },
-          );
-        }),
+        new Promise<{ latency: number; dispatch: number; commit: number }>(
+          (resolve) => {
+            const slider = document.querySelector("#era")!;
+            slider.addEventListener(
+              "input",
+              (event) => {
+                const started = event.timeStamp;
+                const entered = performance.now();
+                const observer = new MutationObserver(() => {
+                  if (
+                    document.querySelectorAll(
+                      '.era-section[data-era="' + era + '"]',
+                    ).length !== 6
+                  )
+                    return;
+                  observer.disconnect();
+                  const committed = performance.now();
+                  requestAnimationFrame(() =>
+                    resolve({
+                      latency: performance.now() - started,
+                      dispatch: entered - started,
+                      commit: committed - entered,
+                    }),
+                  );
+                });
+                observer.observe(document.querySelector("#docket")!, {
+                  attributes: true,
+                  subtree: true,
+                  attributeFilter: ["data-era"],
+                });
+              },
+              { once: true, capture: true },
+            );
+          },
+        ),
       next,
     );
-    await page.locator("#era").press(n % 2 ? "ArrowLeft" : "ArrowRight");
-    timings.push(await timing);
+    await page.keyboard.press(n % 2 ? "ArrowLeft" : "ArrowRight");
+    const measured = await timing;
+    stages.push(measured);
+    timings.push(measured.latency);
   }
   await expect(page.locator("#fleet-heading")).toBeInViewport();
   await page.context().tracing.stop({
@@ -117,7 +129,11 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
   await mkdir(output, { recursive: true });
   await writeFile(
     output + "/era-performance.json",
-    JSON.stringify({ cpuSlowdown: 4, timings, p95, cls, ...perf }, null, 2),
+    JSON.stringify(
+      { cpuSlowdown: 4, timings, stages, p95, cls, ...perf },
+      null,
+      2,
+    ),
   );
   await page.locator(".wordmark").click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);

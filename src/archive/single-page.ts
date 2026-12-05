@@ -9,6 +9,7 @@ import type { Selection } from "./selection";
 interface Projection {
   body: HTMLDivElement;
   select?: (id?: string, reveal?: boolean) => void;
+  attach?: () => void;
   dispose?: () => void;
   clean: boolean;
 }
@@ -52,6 +53,9 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
 
   const prepared = new Map<string, Projection>();
   const preparations = new Set<string>();
+  const warmQueue: (() => Promise<void>)[] = [];
+  let warming = false;
+  let warmAfter = 0;
 
   for (const section of sections) {
     const root = document.getElementById(section)!;
@@ -251,6 +255,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       const { makeOrbit } = await import("./orbit");
       const orbit = await makeOrbit(body, era, id, motion);
       view.select = orbit?.select;
+      view.attach = orbit?.attach;
       view.dispose = orbit?.dispose;
     } else if (section === "fleet") {
       const { makeFleet } = await import("./fleet");
@@ -282,6 +287,26 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     }
   }
 
+  function runBackground() {
+    if (warming || !warmQueue.length) return;
+    warming = true;
+    const run = () => {
+      const remaining = warmAfter - performance.now();
+      if (remaining > 0) {
+        window.setTimeout(run, remaining);
+        return;
+      }
+      const task = warmQueue.shift()!;
+      void task().finally(() => {
+        warming = false;
+        runBackground();
+      });
+    };
+    if (typeof window.requestIdleCallback === "function")
+      requestIdleCallback(run);
+    else window.setTimeout(run, 40);
+  }
+
   function warm(section: Section) {
     const base = selection.era;
     for (const index of [base + 1, base - 1]) {
@@ -290,21 +315,20 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       const key = cacheKey(section, era);
       if (prepared.has(key) || preparations.has(key)) continue;
       preparations.add(key);
-      const load = () => {
-        if (selection.era === base && !selection.date && !prepared.has(key))
-          void prepareView(section, era)
-            .then((view) => {
-              if (selection.era === base && !selection.date)
-                cache(section, era, view);
-              else view.dispose?.();
-            })
-            .finally(() => preparations.delete(key));
-        else preparations.delete(key);
-      };
-      if (typeof window.requestIdleCallback === "function")
-        requestIdleCallback(load, { timeout: 300 });
-      else window.setTimeout(load, 40);
+      warmQueue.push(async () => {
+        try {
+          if (selection.era !== base || selection.date || prepared.has(key))
+            return;
+          const view = await prepareView(section, era);
+          if (selection.era === base && !selection.date && !prepared.has(key))
+            cache(section, era, view);
+          else view.dispose?.();
+        } finally {
+          preparations.delete(key);
+        }
+      });
     }
+    runBackground();
   }
 
   async function render(section: Section, region: Region, generation: number) {
@@ -327,16 +351,12 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       return;
     }
     const previous = region.view;
-    if (
-      previous.clean &&
-      region.era &&
-      region.era !== era &&
-      section !== "worlds"
-    )
+    previous.dispose?.();
+    if (previous.clean && region.era && region.era !== era)
       cache(section, region.era, previous);
-    else previous.dispose?.();
     view.clean &&= !date;
     previous.body.replaceWith(view.body);
+    view.attach?.();
     region.view = view;
     region.era = era;
     region.title.querySelector(".date-fallback")?.remove();
@@ -487,6 +507,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   if (route.section !== "home") void navigate(route, "initial");
 
   return (direction: number) => {
+    warmAfter = performance.now() + 180;
     const id = ++version;
     destination = undefined;
     smoothArrival = false;
