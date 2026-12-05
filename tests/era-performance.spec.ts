@@ -66,12 +66,12 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
   for (const id of sections) await go(page, id);
   await expect(page.locator("[data-mounted]")).toHaveCount(6);
   await go(page, "fleet");
+  await page.context().tracing.start({ screenshots: false, snapshots: false });
   await page.evaluate(() => {
     const perf = Reflect.get(window, "sagaPerf");
     perf.tasks.length = 0;
     perf.taskOffsets.length = 0;
   });
-  await page.context().tracing.start({ screenshots: false, snapshots: false });
   const timings = [];
   const stages = [];
   await page.locator("#era").focus();
@@ -124,14 +124,20 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
     stages.push(measured);
     timings.push(measured.latency);
   }
-  await expect(page.locator("#fleet-heading")).toBeInViewport();
+  const perf = await page.evaluate(async () => {
+    await new Promise<void>((ready) =>
+      requestAnimationFrame(() => setTimeout(ready, 0)),
+    );
+    return Reflect.get(window, "sagaPerf") as {
+      tasks: number[];
+      shifts: number[];
+      taskOffsets: number[];
+    };
+  });
   await page.context().tracing.stop({
     path: results + "/" + info.project.name + "/era-interaction-trace.zip",
   });
-  const perf = await page.evaluate(
-    () =>
-      Reflect.get(window, "sagaPerf") as { tasks: number[]; shifts: number[] },
-  );
+  await expect(page.locator("#fleet-heading")).toBeInViewport();
   const p95 = [...timings].sort((a, b) => a - b)[
     Math.ceil(timings.length * 0.95) - 1
   ];
@@ -149,7 +155,8 @@ test("all mounted sections update at 4x CPU within the era and long-task budgets
   await page.locator(".wordmark").click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.addStyleTag({
-    content: ".era-section > .scene-body {content-visibility: visible;}",
+    content:
+      ".era-section[data-far] > .scene-body, .era-section > .scene-body {content-visibility: visible;}",
   });
   await page.screenshot({
     path: output + "/rebellion-full-page.jpg",

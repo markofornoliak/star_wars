@@ -138,8 +138,28 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     },
     { rootMargin: "560px 0px" },
   );
+  const screen = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries)
+        target.toggleAttribute("data-far", !isIntersecting);
+    },
+    { rootMargin: "200px 0px" },
+  );
+  const sceneSizes = new ResizeObserver((entries) => {
+    for (const {
+      target,
+      borderBoxSize: [size],
+    } of entries) {
+      const root = target.parentElement;
+      if (root && !root.hasAttribute("data-far")) {
+        const height = Math.round(size.blockSize);
+        root.style.setProperty("--scene-height", height + "px");
+      }
+    }
+  });
   for (const { root } of regions.values()) {
     observation.observe(root);
+    screen.observe(root);
     mounting.observe(root);
   }
 
@@ -221,23 +241,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     if (eraAnchor) queueAnchor();
     else if (destination && !smoothArrival) settle();
   }).observe(docket);
-  function postponePreparation() {
-    warmAfter = performance.now() + 180;
-  }
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      postponePreparation();
-      queueSpy();
-    },
-    { passive: true },
-  );
-  for (const kind of ["pointerdown", "keydown"])
-    document.addEventListener(kind, postponePreparation, {
-      capture: true,
-      passive: true,
-    });
+  window.addEventListener("scroll", queueSpy, { passive: true });
   document.addEventListener("scrollend", () => {
     if (destination) settle();
   });
@@ -316,7 +320,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     warming = true;
     const run = (deadline?: IdleDeadline) => {
       const remaining = warmAfter - performance.now();
-      if (remaining > 0 || (deadline && deadline.timeRemaining() < 12)) {
+      if (remaining > 0 || (deadline && deadline.timeRemaining() < 5)) {
         window.setTimeout(schedule, Math.max(remaining, 32));
         return;
       }
@@ -382,7 +386,9 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
     if (previous.clean && region.era && region.era !== era)
       cache(section, region.era, previous);
     view.clean &&= !date;
+    sceneSizes.unobserve(previous.body);
     previous.body.replaceWith(view.body);
+    sceneSizes.observe(view.body);
     view.attach?.();
     region.view = view;
     region.era = era;

@@ -10,7 +10,10 @@
 }
 .era-section > .scene-body {
   content-visibility: auto;
-  contain-intrinsic-size: auto 380px;
+  contain-intrinsic-size: auto var(--scene-height, 380px);
+}
+.era-section[data-far] > .scene-body {
+  content-visibility: hidden;
 }
 .era-section:not([data-mounted]) > .scene-body {
   min-block-size: 240px;
