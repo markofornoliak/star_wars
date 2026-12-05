@@ -57,7 +57,7 @@ test("mobile rail swipe changes era; desktop header swipe and native range work"
   test.skip(info.project.name === "tablet");
   await mkdir(output, { recursive: true });
   if (!baseline) await page.addInitScript(() => {
-    const w = window as Window & { eraDurations: number[] };
+    const w = window as unknown as Window & { eraDurations: number[] };
     w.eraDurations = [];
     const animate = Element.prototype.animate;
     Element.prototype.animate = function (keyframes, options) {
@@ -82,7 +82,7 @@ test("mobile rail swipe changes era; desktop header swipe and native range work"
   await page.screenshot({ path: output + "/" + info.project.name + "-rail-swipe.png" });
   const afterSwipe = await era.getAttribute("data-era");
   if (!baseline) {
-    const durations = await page.evaluate(() => (window as Window & { eraDurations: number[] }).eraDurations);
+    const durations = await page.evaluate(() => (window as unknown as Window & { eraDurations: number[] }).eraDurations);
     expect(durations).toContain(180);
     expect(durations.every((duration) => duration <= 250)).toBe(true);
   }
@@ -130,7 +130,7 @@ test("era and date persist across sections; missing date shows closest in-era re
   await page.locator('.chronicle-record[href="#/chronicle/battle-jakku"]').click();
   await expect(page.locator(".chronicle-record[aria-current]")).toHaveAttribute("href", "#/chronicle/battle-jakku");
   if (!baseline) await page.evaluate(() => {
-    const w = window as Window & { eraLongTasks: number[] };
+    const w = window as unknown as Window & { eraLongTasks: number[] };
     w.eraLongTasks = [];
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) w.eraLongTasks.push(entry.duration);
@@ -156,7 +156,7 @@ test("era and date persist across sections; missing date shows closest in-era re
   const restored = await page.locator(".chronicle-record[aria-current]").getAttribute("href");
   if (!baseline) {
     expect(restored).toBe("#/chronicle/battle-jakku");
-    const tasks = await page.evaluate(() => (window as Window & { eraLongTasks: number[] }).eraLongTasks);
+    const tasks = await page.evaluate(() => (window as unknown as Window & { eraLongTasks: number[] }).eraLongTasks);
     await writeFile(output + "/" + info.project.name + "-date-navigation-longtasks.json", JSON.stringify(tasks));
     expect(tasks).toEqual([]);
   }

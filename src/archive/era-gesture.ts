@@ -1,4 +1,4 @@
-import { lockAxis, swipeStep } from "./selection";
+import { classifySwipe, lockAxis } from "./selection";
 import type { Axis } from "./selection";
 
 export function bindEraGestures(
@@ -20,7 +20,14 @@ export function bindEraGestures(
   }
   for (const surface of surfaces) {
     let start:
-      | { id: number; x: number; y: number; axis: Axis; track: boolean }
+      | {
+          id: number;
+          x: number;
+          y: number;
+          time: number;
+          axis: Axis;
+          track: boolean;
+        }
       | undefined;
     let suppress = false;
     surface.addEventListener("pointerdown", (event) => {
@@ -37,6 +44,7 @@ export function bindEraGestures(
         id: event.pointerId,
         x: event.clientX,
         y: event.clientY,
+        time: event.timeStamp,
         axis: undefined,
         track: target.classList.contains("era-touch-track"),
       };
@@ -58,10 +66,13 @@ export function bindEraGestures(
       const dx = event.clientX - start.x;
       const dy = event.clientY - start.y;
       const axis = lockAxis(dx, dy, start.axis);
-      const step = swipeStep(dx, axis);
-      if (step) {
+      const direction =
+        axis === "x"
+          ? classifySwipe(dx, 0, event.timeStamp - start.time)
+          : "none";
+      if (direction !== "none") {
         suppress = true;
-        select(current() + step);
+        select(current() + (direction === "next" ? 1 : -1));
       } else if (start.track && Math.abs(dx) < 8 && Math.abs(dy) < 8) {
         const { left, width } = slider.getBoundingClientRect();
         select(

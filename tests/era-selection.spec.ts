@@ -6,7 +6,7 @@ import {
   lockAxis,
   nearestRecord,
   rememberDate,
-  swipeStep,
+  classifySwipe,
 } from "../src/archive/selection";
 import type { Selection } from "../src/archive/selection";
 
@@ -14,12 +14,14 @@ test("swipe classifier locks vertical or horizontal axis and requires 40px", () 
   expect(lockAxis(5, 3, undefined)).toBeUndefined();
   expect(lockAxis(9, 12, undefined)).toBe("y");
   expect(lockAxis(65, 12, "y")).toBe("y");
-  expect(swipeStep(65, "y")).toBe(0);
+  expect(classifySwipe(65, 80, 140)).toBe("none");
   expect(lockAxis(12, 4, undefined)).toBe("x");
   expect(lockAxis(20, 50, "x")).toBe("x");
-  expect(swipeStep(-39, "x")).toBe(0);
-  expect(swipeStep(-40, "x")).toBe(1);
-  expect(swipeStep(40, "x")).toBe(-1);
+  expect(classifySwipe(-39, 0, 100)).toBe("none");
+  expect(classifySwipe(-40, 0, 100)).toBe("next");
+  expect(classifySwipe(40, 10, 100)).toBe("prev");
+  expect(classifySwipe(40, 35, 100)).toBe("none");
+  expect(classifySwipe(40, 0, -1)).toBe("none");
 });
 
 test("nearest record uses only same-era dates, exact events and stable ties", () => {

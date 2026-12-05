@@ -39,8 +39,19 @@ export function lockAxis(dx: number, dy: number, axis: Axis): Axis {
   if (x >= 8 && x > y * 1.25) return "x";
 }
 
-export function swipeStep(dx: number, axis: Axis) {
-  return axis === "x" && Math.abs(dx) >= 40 ? (dx < 0 ? 1 : -1) : 0;
+export function classifySwipe(
+  dx: number,
+  dy: number,
+  duration: number,
+): "prev" | "next" | "none" {
+  if (
+    !Number.isFinite(duration) ||
+    duration < 0 ||
+    Math.abs(dx) < 40 ||
+    Math.abs(dx) <= Math.abs(dy) * 1.25
+  )
+    return "none";
+  return dx < 0 ? "next" : "prev";
 }
 
 interface DatedRecord {

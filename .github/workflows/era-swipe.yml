@@ -30,6 +30,9 @@ jobs:
           (cd /tmp/era-baseline && npm run preview -- --host 127.0.0.1 --port 4174) > /tmp/era-baseline.log 2>&1 &
           for attempt in {1..30}; do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
           ERA_BASELINE=1 SITE_URL=http://127.0.0.1:4174/ npx playwright test tests/era-swipe.spec.ts --project=desktop --project=mobile --workers=1
+      - name: Typecheck
+        if: always()
+        run: npm run typecheck
       - name: Build candidate
         id: candidate
         if: always()
@@ -58,11 +61,12 @@ jobs:
       - name: Enforce timing budget
         if: always() && steps.candidate.outcome == 'success'
         run: node scripts/era-evidence.mjs --timing
-      - name: Lint and formatting
+      - name: Lint
         if: always()
-        run: |
-          npm run lint
-          npm run format:check
+        run: npm run lint
+      - name: Formatting
+        if: always()
+        run: npm run format:check
       - uses: actions/upload-artifact@v7
         if: always()
         with:
