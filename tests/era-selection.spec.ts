@@ -3,12 +3,11 @@ import { parseRoute } from "../src/archive/catalog";
 import {
   changeEra,
   dateForRoute,
-  lockAxis,
-  nearestRecord,
   rememberDate,
-  classifySwipe,
 } from "../src/archive/selection";
 import type { Selection } from "../src/archive/selection";
+import { classifySwipe, lockAxis } from "../src/archive/swipe";
+import { nearestRecord } from "../src/archive/nearest";
 
 test("swipe classifier locks vertical or horizontal axis and requires 40px", () => {
   expect(lockAxis(5, 3, undefined)).toBeUndefined();
@@ -47,26 +46,21 @@ test("nearest record uses only same-era dates, exact events and stable ties", ()
       dates: [{ id: "unknown", year: null }],
     },
   ] as const;
-  expect(nearestRecord(records, "rebellion", date)).toEqual({
-    record: records[1],
-    exact: false,
-  });
+  const inRebellion = { ...date, era: "rebellion" } as const;
+  expect(nearestRecord(inRebellion, records)).toEqual(records[1]);
   const exact = {
     id: "exact",
     name: "Exact",
     eras: ["rebellion"],
     dates: [date],
   } as const;
-  expect(nearestRecord([...records, exact], "rebellion", date)).toEqual({
-    record: exact,
-    exact: true,
-  });
+  expect(nearestRecord(inRebellion, [...records, exact])).toEqual(exact);
   expect(
-    nearestRecord(records, "rebellion", { id: "same-year", year: 4 }),
-  ).toEqual({ record: records[1], exact: true });
-  expect(nearestRecord(records, "dawn", date)).toBeUndefined();
+    nearestRecord({ ...inRebellion, id: "same-year", year: 4 }, records),
+  ).toEqual(records[1]);
+  expect(nearestRecord({ ...date, era: "dawn" }, records)).toBeUndefined();
   expect(
-    nearestRecord(records, "rebellion", { id: "missing", year: null }),
+    nearestRecord({ ...inRebellion, id: "missing", year: null }, records),
   ).toBeUndefined();
 });
 

@@ -1,5 +1,5 @@
-import { classifySwipe, lockAxis } from "./selection";
-import type { Axis } from "./selection";
+import { classifySwipe, lockAxis } from "./swipe";
+import type { Axis } from "./swipe";
 
 export function bindEraGestures(
   slider: HTMLInputElement,

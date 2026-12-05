@@ -1,7 +1,7 @@
 import type { Section } from "./catalog";
 import type { EraId } from "./eras";
 import type { SelectedDate } from "./selection";
-import { nearestRecord } from "./selection";
+import { nearestRecord } from "./nearest";
 import { getCollection } from "./records";
 import type { Entry } from "./records";
 import chronology from "./data/chronicle.json";
@@ -20,6 +20,7 @@ export async function resolveDate(
   );
   const inEra = moments.filter((moment) => moment.eras.includes(era));
   const result = nearestRecord(
+    { ...date, era },
     records.map((record) => ({
       ...record,
       dates: inEra.filter(
@@ -34,14 +35,18 @@ export async function resolveDate(
           ),
       ),
     })),
-    era,
-    date,
   );
-  if (result)
+  if (result) {
+    const exact = result.dates.some(
+      (moment) =>
+        moment.id === date.id ||
+        (date.year !== null && moment.year === date.year),
+    );
     return {
-      id: result.record.id,
-      note: result.exact ? "" : "Closest record: " + result.record.name,
+      id: result.id,
+      note: exact ? "" : "Closest record: " + result.name,
     };
+  }
   return {
     id: records[0]?.id,
     note: records.length ? "No dated records in this era." : "",
