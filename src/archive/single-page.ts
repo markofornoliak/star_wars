@@ -266,7 +266,6 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
   const revisions = new ResizeObserver(() => {
     if (eraAnchor) queueAnchor();
     else if (destination && !smoothArrival) settle();
-    else queueSpy();
   });
   for (const { root } of regions.values()) revisions.observe(root);
   window.addEventListener("scroll", queueSpy, { passive: true });
@@ -309,7 +308,7 @@ export function mountSinglePage(selection: Selection, motion: MediaQueryList) {
       body.addEventListener(type, dirty, { once: true });
     if (section === "galaxy") {
       const { mountMap } = await import("./map");
-      view.attach = mountMap(body, era, id);
+      mountMap(body, era, id);
     } else if (section === "worlds") {
       const { makeOrbit } = await import("./orbit");
       const orbit = await makeOrbit(body, era, id, motion);

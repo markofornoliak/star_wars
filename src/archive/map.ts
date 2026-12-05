@@ -218,10 +218,6 @@ function starChart(active: ReadonlySet<WorldEntry>, current?: WorldEntry) {
   return chart;
 }
 
-const compactChart = matchMedia("(max-width: 830px)");
-let updateCurrentSystemList: (() => void) | undefined;
-compactChart.addEventListener("change", () => updateCurrentSystemList?.());
-
 export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   body.classList.add("map-body");
   const active = worlds.filter((world) => world.eras.includes(era));
@@ -273,22 +269,6 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   select.addEventListener("change", () => {
     navigateRecord("galaxy", select.value);
   });
-  const systems = element("nav", "chart-system-list");
-  systems.setAttribute("aria-label", "Mapped systems and grid references");
-  function populateSystems() {
-    if (!compactChart.matches || systems.childElementCount) return;
-    for (const world of choices) {
-      const row = link(world.name, address("galaxy", world.id), "chart-system");
-      if (world === selected) row.setAttribute("aria-current", "location");
-      if (world.grid) row.append(element("span", "", world.grid));
-      systems.append(row);
-    }
-  }
-  populateSystems();
-  sidebar.append(panel, label, select, systems, key);
+  sidebar.append(panel, label, select, key);
   body.append(chart, sidebar);
-  return () => {
-    updateCurrentSystemList = populateSystems;
-    populateSystems();
-  };
 }

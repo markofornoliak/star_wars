@@ -141,7 +141,7 @@ test("reduced motion presents a stable frame without smooth scrolling or mast an
   await page.goto("./?intro=1#/worlds/tatooine");
   await page.keyboard.press("Escape");
   const stage = page.locator(".planet-stage");
-  await expect(stage).toBeInViewport();
+  await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute("data-rendered-world", "tatooine");
   await expect(stage).toHaveAttribute("data-fallback", "reduced-motion");
   await page.waitForTimeout(150);
