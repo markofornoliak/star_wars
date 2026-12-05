@@ -42,6 +42,32 @@ await writeFile(
 console.log("ENTRY_GZIP_BYTES", bytes, "STARTUP_GZIP_BYTES", startupBytes);
 if (!pass) process.exitCode = 1;
 
+const comparison = process.argv.indexOf("--compare");
+if (comparison >= 0) {
+  const directory = process.argv[comparison + 1];
+  const growthLimit = Number(process.argv[comparison + 2]);
+  const html = await readFile(directory + "/index.html", "utf8");
+  const file = html.match(/<script[^>]+src="([^"]+\.js)"/)?.[1];
+  if (!file || !Number.isFinite(growthLimit))
+    throw new Error("Missing comparison build or limit");
+  const baselineBytes = gzipSync(await readFile(directory + "/" + file)).length;
+  const deltaBytes = bytes - baselineBytes;
+  await writeFile(
+    "evidence/phase-bundle-size.json",
+    JSON.stringify(
+      {
+        baselineBytes,
+        candidateBytes: bytes,
+        deltaBytes,
+        growthLimit,
+      },
+      null,
+      2,
+    ),
+  );
+  if (deltaBytes > growthLimit) process.exitCode = 1;
+}
+
 if (process.argv.includes("--timing")) {
   const directory = "test-results/cinema-live";
   const files = await readdir(directory);

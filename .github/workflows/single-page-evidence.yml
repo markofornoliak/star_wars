@@ -1,0 +1,52 @@
+name: Single-page evidence
+on:
+  push:
+    branches: [feature/single-page-era-1]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact phase and search baselines
+        run: |
+          git worktree add --detach /tmp/single-baseline f580f89144345e32478f12439fffe3cee3521954
+          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/single-baseline/node_modules
+          (cd /tmp/single-baseline && GITHUB_SHA=f580f89144345e32478f12439fffe3cee3521954 npm run build)
+          git worktree add --detach /tmp/search-baseline f6d76e9735659f5c5e2a5cab2cf40886c34e36a1
+          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/search-baseline/node_modules
+          (cd /tmp/search-baseline && GITHUB_SHA=f6d76e9735659f5c5e2a5cab2cf40886c34e36a1 npm run build)
+      - name: Enforce entry bundle budgets
+        run: node scripts/era-evidence.mjs --compare /tmp/single-baseline/dist 1000
+      - name: Unit, original live, swipe and single-page checks
+        if: always()
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/single-preview.log 2>&1 &
+          (cd /tmp/search-baseline && npm run preview -- --host 127.0.0.1 --port 4174) > /tmp/search-preview.log 2>&1 &
+          for port in 4173 4174; do
+            for attempt in {1..30}; do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
+          done
+          SEARCH_BASELINE_URL=http://127.0.0.1:4174/ SITE_URL=http://127.0.0.1:4173/ npm run test:e2e -- --workers=1 --trace=on
+      - name: Enforce existing navigation timing budget
+        if: always()
+        run: node scripts/era-evidence.mjs --timing
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: single-page-evidence
+          path: |
+            evidence
+            test-results

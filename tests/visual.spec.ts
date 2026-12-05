@@ -18,10 +18,14 @@ test("capture the deployed scenes at the requested viewport", async ({
     await page.goto("./?intro=1#/" + route);
     await page.keyboard.press("Escape");
     await expect(page.locator("#opening")).toBeHidden();
-    await expect(page.locator("main h1:visible")).toBeVisible();
+    await expect(
+      page.locator(
+        route ? "#" + route.split("/")[0] + "-heading" : "#main-title",
+      ),
+    ).toBeVisible();
     if (route)
       await expect(
-        page.locator(".scene-body").locator("h2").first(),
+        page.locator("#" + route + " .scene-body h2").first(),
       ).toBeVisible();
     if (route === "worlds")
       await expect(page.locator(".planet-stage")).toHaveAttribute(

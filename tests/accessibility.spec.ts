@@ -12,9 +12,13 @@ test("the scene and keyboard search have no automated accessibility violations",
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("./#/" + path);
     await page.keyboard.press("Escape");
-    await expect(page.locator("main h1:visible")).toBeVisible();
+    await expect(
+      page.locator(path ? "#" + path + "-heading" : "#main-title"),
+    ).toBeVisible();
     if (path)
-      await expect(page.locator(".scene-body h2").first()).toBeVisible();
+      await expect(
+        page.locator("#" + path + " .scene-body h2").first(),
+      ).toBeVisible();
     await page.addScriptTag({ content: axe.source });
     const result = await page.evaluate(async () => {
       const engine = (globalThis as typeof globalThis & { axe: typeof axe })

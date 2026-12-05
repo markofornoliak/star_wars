@@ -1,5 +1,5 @@
 import data from "./data/worlds.json";
-import { address, element, link } from "./catalog";
+import { address, element, link, navigateRecord } from "./catalog";
 import type { RecordEntry } from "./catalog";
 import type { EraId } from "./eras";
 
@@ -277,7 +277,7 @@ export function mountMap(body: HTMLElement, era: EraId, id?: string) {
   for (const world of choices)
     select.add(new Option(world.name, world.id, false, world === selected));
   select.addEventListener("change", () => {
-    location.hash = address("galaxy", select.value);
+    navigateRecord("galaxy", select.value);
   });
   sidebar.append(panel, label, select, key);
   body.append(chart, sidebar);

@@ -200,3 +200,33 @@
     grid-row: 4;
   }
 }
+
+.directory-toggle {
+  justify-self: start;
+  min-height: 44px;
+  margin-top: 6px;
+}
+@media (max-width: 768px) {
+  .era-section .dossier-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .era-section .directory {
+    display: contents;
+  }
+  .era-section .directory .dossier-filter {
+    grid-row: 1;
+  }
+  .era-section .directory .filter-status {
+    grid-row: 2;
+  }
+  .era-section .directory .record-list {
+    grid-row: 3;
+    max-height: 44vh;
+  }
+  .era-section .directory-toggle {
+    grid-row: 4;
+  }
+  .era-section .dossier-view {
+    grid-row: 5;
+  }
+}

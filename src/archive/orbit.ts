@@ -1,4 +1,4 @@
-import { element, address, link } from "./catalog";
+import { element, address, link, navigateRecord } from "./catalog";
 import { describeDossier, getNames } from "./records";
 import type { EraId } from "./eras";
 import type { WorldEntry } from "./map";
@@ -28,7 +28,7 @@ export async function makeOrbit(
   const next = link("Next orbit", address("worlds"), "orbit-step");
   controls.append(label, picker, span, prev, next);
   picker.addEventListener("change", () => {
-    location.hash = address("worlds", picker.value);
+    navigateRecord("worlds", picker.value);
   });
   const image = element("figure", "orbit-frame");
   const stage = element("div", "planet-stage");
@@ -40,15 +40,44 @@ export async function makeOrbit(
   body.append(controls, image, dossier);
   let view: WorldsView | undefined;
   let previous: WorldEntry | undefined;
-  const visibility = new IntersectionObserver(([entry]) =>
-    view?.setVisible(entry.isIntersecting),
+  let inView = false;
+  let nearby = false;
+  let current: WorldEntry | undefined;
+  function syncView() {
+    if (!nearby || !current) {
+      if (!view) return;
+      view.dispose();
+      view = undefined;
+      stage.replaceChildren(element("canvas"));
+      stage.dataset.renderer = "idle";
+      delete stage.dataset.renderedWorld;
+      return;
+    }
+    if (!view)
+      view = new WorldsView(stage, motion, current.id, current.planetClass);
+    view.setVisible(inView);
+  }
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncView();
+  });
+  const proximity = new IntersectionObserver(
+    ([entry]) => {
+      nearby = entry.isIntersecting;
+      syncView();
+    },
+    { rootMargin: "600px 0px" },
   );
+  visibility.observe(stage);
+  proximity.observe(stage);
   let showing: readonly WorldEntry[] = collection;
   function select(id?: string) {
     const chosen = records.find((record) => record.id === id) ?? collection[0];
+    current = chosen;
     stage.hidden = !chosen;
     controls.hidden = !chosen;
     if (!chosen) {
+      syncView();
       dossier.replaceChildren(
         element("h2", "", "No worlds catalogued for this era"),
       );
@@ -80,16 +109,14 @@ export async function makeOrbit(
     caption.textContent = [chosen.name, chosen.grid, chosen.role + " terrain"]
       .filter(Boolean)
       .join(" / ");
-    if (!view) {
-      view = new WorldsView(stage, motion, chosen.id, chosen.planetClass);
-      visibility.observe(stage);
-    } else if (previous !== chosen) {
+    if (view && previous !== chosen) {
       view.select(
         chosen.id,
         i < options.indexOf(previous!) ? -1 : 1,
         chosen.planetClass,
       );
     }
+    syncView();
     previous = chosen;
     const details = element("dl", "orbit-spec");
     for (const [key, value] of [
@@ -112,6 +139,7 @@ export async function makeOrbit(
     select,
     dispose: () => {
       visibility.disconnect();
+      proximity.disconnect();
       view?.dispose();
     },
   };

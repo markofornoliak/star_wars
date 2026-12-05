@@ -15,7 +15,7 @@ export class WorldsView {
   private gpuBlocked = false;
   private quality = 1;
   private fpsSamples: number[] = [];
-  private slowWindows = 0;
+  private frames = 0;
   private previousAngle = 0;
   private gpuWarmup = 0;
   private nextCanvasDraw = -1;
@@ -116,8 +116,8 @@ export class WorldsView {
   }
 
   setVisible(visible: boolean) {
+    if (visible === this.visible) return;
     this.visible = visible;
-    if (!visible && this.gpu) this.useCanvas("offscreen");
     this.schedule();
   }
 
@@ -146,7 +146,6 @@ export class WorldsView {
 
   private resetTiming() {
     this.fpsSamples.length = 0;
-    this.slowWindows = 0;
     this.gpuWarmup = 8;
   }
 
@@ -213,7 +212,6 @@ export class WorldsView {
     if (!delta) return;
     this.fpsSamples.push(delta);
     if (this.fpsSamples.length < 36) return;
-    const slowFrames = this.fpsSamples.filter((time) => time > 20);
     const fps =
       (1000 * this.fpsSamples.length) /
       this.fpsSamples.reduce((sum, value) => sum + value, 0);
@@ -221,15 +219,13 @@ export class WorldsView {
     this.stage.dataset.renderScale = (this.gpuRatio() / this.ratio).toFixed(2);
     this.fpsSamples.length = 0;
 
-    // Repeated delays above 20 ms lower raster cost.
-    if (slowFrames.length >= 2 && fps < 59 && this.quality > minimumQuality) {
+    // An average frame interval over 20 ms lowers raster cost.
+    if (fps < 50 && this.quality > minimumQuality) {
       this.quality = Math.max(minimumQuality, this.quality * 0.8);
       this.resetTiming();
       this.resizeRenderer();
       return;
     }
-    this.slowWindows = fps < 30 ? this.slowWindows + 1 : 0;
-    if (this.slowWindows === 2) this.useCanvas("performance");
   }
 
   private makeScene(id: string): Scene {
@@ -274,6 +270,7 @@ export class WorldsView {
   private frame = (timestamp: number) => {
     this.tick = 0;
     if (!this.visible || document.hidden || !this.scene) return;
+    this.stage.dataset.frameCount = String(++this.frames);
     const delta = this.lastFrame ? timestamp - this.lastFrame : 0;
     this.lastFrame = timestamp;
     if (!this.motion.matches) this.clock += Math.min(55, delta);

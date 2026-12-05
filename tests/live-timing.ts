@@ -26,8 +26,10 @@ export async function collectLiveTiming(browser: Browser, baseURL: string, outpu
       observer.observe({ type: "longtask" });
       current.arm = (name, type, target, field) => {
         const read = () => field === ".record-list" ?
-          document.querySelectorAll(".directory .record-list a:not([hidden])").length :
-          document.querySelector(field)?.textContent;
+          document.querySelectorAll("#people .directory .record-list a:not([hidden])").length :
+          field === ".scene-body h2" ?
+            document.querySelector(document.querySelector(".sections a[aria-current]")?.getAttribute("href")?.replace("#/", "#") + " .scene-body h2")?.textContent :
+            document.querySelector(field)?.textContent;
         const listener = (event: Event) => {
           if (!(event.target as Element).closest(target)) return;
           document.removeEventListener(type, listener, true);
@@ -51,7 +53,7 @@ export async function collectLiveTiming(browser: Browser, baseURL: string, outpu
     const nav = page.getByRole("navigation", { name: "Main navigation" });
     const visit = async (label: string) => {
       await nav.getByRole("link", { name: label, exact: true }).click();
-      await page.locator(".scene-body h2").first().waitFor();
+      await page.locator("#" + label.toLowerCase() + " .scene-body h2").first().waitFor();
     };
     for (const section of ["Galaxy", "People", "Factions", "People"]) await visit(section);
     await context.tracing.start({ screenshots: false, snapshots: false });
@@ -75,13 +77,13 @@ export async function collectLiveTiming(browser: Browser, baseURL: string, outpu
         await sampled();
       }
       for (const person of ["Leia Organa", "Luke Skywalker"]) {
-        await arm("Entity select", "click", ".directory a", ".dossier-heading h2");
-        await page.locator(".directory").getByRole("link", { name: person, exact: true }).click();
+        await arm("Entity select", "click", "#people .directory a", "#people .dossier-heading h2");
+        await page.locator("#people .directory").getByRole("link", { name: person, exact: true }).click();
         await sampled();
       }
       for (const query of ["Luke", ""]) {
-        await arm("Search", "input", "#record-filter", ".record-list");
-        await page.locator("#record-filter").fill(query);
+        await arm("Search", "input", "#record-filter-people", ".record-list");
+        await page.locator("#record-filter-people").fill(query);
         await sampled();
       }
       await visit("Galaxy");
