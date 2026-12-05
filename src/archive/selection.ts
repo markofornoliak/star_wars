@@ -1,0 +1,65 @@
+import type { EraId } from "./eras";
+
+export interface SelectedDate {
+  id: string;
+  year: number | null;
+}
+
+export interface Selection {
+  era: number;
+  date?: SelectedDate;
+}
+
+export function changeEra(state: Selection, era: number) {
+  if (state.era !== era) {
+    state.era = era;
+    state.date = undefined;
+  }
+}
+
+export function rememberDate(state: Selection, date: SelectedDate) {
+  state.date = { id: date.id, year: date.year };
+}
+
+export type Axis = "x" | "y" | undefined;
+
+export function lockAxis(dx: number, dy: number, axis: Axis): Axis {
+  if (axis) return axis;
+  const x = Math.abs(dx);
+  const y = Math.abs(dy);
+  if (y >= 8 && y >= x) return "y";
+  if (x >= 8 && x > y * 1.25) return "x";
+}
+
+export function swipeStep(dx: number, axis: Axis) {
+  return axis === "x" && Math.abs(dx) >= 40 ? (dx < 0 ? 1 : -1) : 0;
+}
+
+interface DatedRecord {
+  id: string;
+  name: string;
+  eras: readonly EraId[];
+  dates: readonly SelectedDate[];
+}
+
+export function nearestRecord<T extends DatedRecord>(
+  records: readonly T[],
+  era: EraId,
+  date: SelectedDate,
+) {
+  let best: T | undefined;
+  let distance = Infinity;
+  for (const record of records) {
+    if (!record.eras.includes(era)) continue;
+    for (const moment of record.dates) {
+      if (moment.id === date.id) return { record, exact: true };
+      if (date.year === null || moment.year === null) continue;
+      const gap = Math.abs(moment.year - date.year);
+      if (gap < distance) {
+        best = record;
+        distance = gap;
+      }
+    }
+  }
+  return best ? { record: best, exact: distance === 0 } : undefined;
+}

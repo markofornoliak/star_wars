@@ -1,6 +1,8 @@
 import { address, element, link } from "./catalog";
 import { eras, galacticYear } from "./eras";
 import type { EraId } from "./eras";
+import { rememberDate } from "./selection";
+import type { Selection } from "./selection";
 import { describeDossier, getNames } from "./records";
 import type { Entry } from "./records";
 import data from "./data/chronicle.json";
@@ -29,6 +31,7 @@ export async function makeChronicle(
   body: HTMLElement,
   era: EraId,
   initial: string | undefined,
+  selection: Selection,
 ) {
   const names = await getNames();
   if (!body.isConnected) return;
@@ -135,8 +138,10 @@ export async function makeChronicle(
   function select(id?: string) {
     selected =
       moments.find((moment) => moment.id === id) ??
+      moments.find((moment) => moment.id === selection.date?.id) ??
       eraMoments.find((moment) => moment.id === "battle-yavin") ??
       eraMoments[0];
+    if (selected && (id || !selection.date)) rememberDate(selection, selected);
     updateTrack();
   }
   select(initial);
